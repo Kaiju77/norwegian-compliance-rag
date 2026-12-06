@@ -2,7 +2,11 @@
 
 ## What it is
 
-A compliance assistant that answers questions about Norwegian laws and regulations, built as a retrieval-augmented (RAG) system. You ask in Bokmål, Nynorsk or English ("Hvor lenge kan en ansatt jobbe overtid per uke?"). It finds the relevant paragraphs in the law and answers with exact citations (law, chapter, §, paragraph). When the sources do not cover the question, it says so instead of guessing.
+A RAG engine for Norwegian companies whose quality can be shown, not just claimed. It uses public Norwegian laws and regulations as its demo data.
+
+**Showpiece, the gap check:** you give it a company's own procedures, for example an HMS handbook. It lists which legal requirements (for example in internkontrollforskriften and arbeidsmiljøloven) those procedures cover, partly cover or miss, with a citation on both sides: the § in the law and the passage in the handbook. Today this is done by hand or by consultants. We found no dedicated tool for it (searched 2026-12-06).
+
+**Also:** a compliance assistant that answers questions about Norwegian laws and regulations, built as a retrieval-augmented (RAG) system. You ask in Bokmål, Nynorsk or English ("Hvor lenge kan en ansatt jobbe overtid per uke?"). It finds the relevant paragraphs in the law and answers with exact citations (law, chapter, §, paragraph). When the sources do not cover the question, it says so instead of guessing.
 
 It sets itself apart from generic "chat with your documents" tools in four ways:
 
@@ -13,17 +17,18 @@ It sets itself apart from generic "chat with your documents" tools in four ways:
 
 ## Who it is for
 
-- First, people who handle compliance, HR and safety (HMS) at large Norwegian companies, and anyone else who needs a quick, sourced answer about Norwegian regulation.
+- First, people who handle compliance, HR and safety (HMS) at large Norwegian companies, and the consultancies who help them (such as Sopra Steria). They need to know where their own procedures fall short of the law.
 - Second, Kai's CV: a project that technical interviewers and Norwegian employers recognise as serious work.
 
 ## Decided
 
 - 2026-12-06: The product is a RAG system aimed at large Norwegian companies, and it should also work as a strong CV piece.
 - 2026-12-06: The first version is a compliance assistant over public Norwegian laws and regulations. It starts with Lovdata's free data and needs no company data. A company's own documents may come later.
+- 2026-12-06: Framing changed after checking the market. Plain legal Q&A over Norwegian law is already sold by Harvey, Legora and Saga (all via Rettsdata) and by Karnov (buying Juridika). AI tender tools exist too (Mercell). Kai's rule: attempt a gap that hasn't been done well, if we are capable. So the product is a provable-quality RAG engine with the **gap check** as its showpiece, and Q&A with citations as the base it is built on. Its demo company documents are made-up (synthetic) HMS handbooks with known gaps, clearly labelled as invented.
 
 ## Still open
 
 - Which language model generates the answers: a hosted API (costs money, sends text abroad unless EU-hosted) or an open model run locally or in Norway/EU. To be asked before the answering step is built.
-- Which laws to include in the first version (suggestion: arbeidsmiljøloven, internkontrollforskriften, other HMS rules, then Finanstilsynet circulars).
+- Which laws to include in the first version. Suggestion: internkontrollforskriften and the HMS parts of arbeidsmiljøloven, because the gap check starts there. Finanstilsynet circulars could follow.
 - Whether it will ever be put on the internet as a public demo (needs Kai's yes).
 - Interface: web page, Teams/Slack bot, or both.

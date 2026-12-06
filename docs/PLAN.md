@@ -32,19 +32,28 @@
 
 **Done when:** `python -m unittest` passes, and `build_chunks.py` runs on the real archives with the arbeidsmiljøloven chunks looking right by spot-check (§ 10-6 on overtime is present and correctly cited).
 
-### 2. Norwegian test set (designed after item 1)
+### 2. Test sets (designed after item 1)
 
-About 100 questions with the correct paragraphs and short reference answers. They cover Bokmål, Nynorsk and English, plus questions the law does not answer, where the right response is "not covered". This is written before retrieval is built, so every retrieval choice can be measured.
+- **Questions:** about 100 questions with the correct paragraphs and short reference answers. They cover Bokmål, Nynorsk and English, plus questions the law does not answer, where the right response is "not covered".
+- **Gap check:** 2–3 made-up HMS handbooks (clearly labelled synthetic). Each has a known answer sheet saying, for every requirement in internkontrollforskriften § 5 and selected parts of arbeidsmiljøloven, whether the handbook covers it, partly covers it or misses it.
 
-### 3. Retrieval with scores (designed after item 2)
+Both are written before retrieval is built, so every choice can be measured.
 
-Compare keyword search (BM25), Norwegian embeddings and a hybrid of both, and report hit rate and MRR on the test set. Needs Kai's approval for any new library or model download.
+### 3. Requirement list (designed after item 2)
 
-### 4. Answering with citations (designed after item 3)
+Turn the chosen paragraphs into a list of individual, checkable requirements, each with its citation. Example: "Arbeidsgiver skal kartlegge farer og problemer…" → internkontrollforskriften § 5 andre ledd nr. 6. The first version can be hand-curated for the HMS scope; automatic extraction comes after we have scores to compare against.
 
-Needs Kai's choice of language model first (see VISION "Still open").
+### 4. Retrieval with scores (designed after item 3)
 
-### 5. Simple web interface (designed after item 4)
+Compare keyword search (BM25), Norwegian embeddings and a hybrid of both, and report hit rate and MRR on both test sets. Needs Kai's approval for any new library or model download.
+
+### 5. Gap check and answering with citations (designed after item 4)
+
+For each requirement, find the matching handbook passages and judge covered / partly / missing, with citations on both sides. Score it against the answer sheets. Needs Kai's choice of language model first (see VISION "Still open").
+
+### 6. Simple web interface (designed after item 5)
+
+Upload a handbook, get a gap report, and click any finding to see both the § and the handbook passage. A question box is included too.
 
 ## Later ideas (not scheduled)
 
