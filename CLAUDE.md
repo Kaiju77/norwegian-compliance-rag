@@ -1,0 +1,38 @@
+# Norwegian compliance assistant (RAG)
+
+Read `docs/VISION.md`, `docs/PLAN.md` and `docs/HANDOFF.md` first.
+
+## Run and test
+
+- Test: `python -m unittest`
+- Build the chunk file: `python scripts/download_lovdata.py; python scripts/build_chunks.py`
+
+## Layout
+
+| Path | What it is | Rule of thumb |
+|---|---|---|
+| `rag/` | The library: ingest, retrieval, answering | No network calls inside; scripts do the I/O |
+| `scripts/` | Command-line entry points | Thin wrappers around `rag/` |
+| `tests/` | unittest tests; `tests/fixtures/` holds small sample law files | Every module gets tests on fixtures, never on the full dataset |
+| `data/` | Downloaded and generated data | Git-ignored; can always be rebuilt from the scripts |
+| `docs/` | Vision, plan, handoff, testing notes | Keep them current |
+
+## Conventions
+
+- Python 3.12, standard library first. A new dependency needs Kai's approval.
+- Every answer the system gives must be traceable to chunk ids. Keep citation metadata intact through every step.
+- Code and identifiers are in English, while user-facing text and test questions may be in Norwegian.
+- Keep commits small, with messages that say what changed for the user.
+
+## Things that have bitten us
+
+(None yet.)
+
+## Ask Kai before
+
+- Changing a decision in VISION.md
+- Adding a dependency or an external service (including language model APIs and model downloads)
+- Anything that costs money
+- Exposing anything to the internet (public demo, hosting)
+- Deleting user data
+- Choosing the answering language model
