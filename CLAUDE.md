@@ -20,7 +20,7 @@ Read `docs/VISION.md`, `docs/PLAN.md` and `docs/HANDOFF.md` first.
 
 ## Conventions
 
-- Python 3.12, standard library first. A new dependency needs Kai's approval.
+- Python 3.12, standard library first. A new dependency needs Kai's approval. Approved packages: numpy, and `sentence-transformers` (with its torch, CPU only) for embeddings; only `rag/embed.py` imports it. The models NbAiLab/nb-sbert-base and BAAI/bge-m3 are downloaded into the Hugging Face cache (`~/.cache/huggingface`), not into the project.
 - Every answer the system gives must be traceable to chunk ids. Keep citation metadata intact through every step.
 - Code and identifiers are in English, while user-facing text and test questions may be in Norwegian.
 - Keep commits small, with messages that say what changed for the user.
