@@ -170,6 +170,16 @@ Compare keyword search (BM25), Norwegian embeddings and a hybrid of both, and re
 
 **Built 2026-12-11 (4a):** `rag/text.py` (tokenizer, light stemmer), `rag/bm25.py`, `rag/handbooks.py`, `rag/retrieval.py` (law chunk text), `rag/evaluate.py`, `scripts/build_bm25.py` (about 25 s, writes `data/bm25_law.json.gz`) and `scripts/evaluate_retrieval.py`. 12 new tests (67 total). BM25 scores for both sets are in `docs/RESULTS.md`; no tuning was done (k1, b at defaults). Left for 4b: embeddings, hybrid, and choosing the method for item 5.
 
+**Code built 2026-12-11 (4b, no scores yet):** `rag/embed.py`, `scripts/build_embeddings.py`, new `--method` values and `--weight`/`--tune` in `scripts/evaluate_retrieval.py`, 9 new tests (76 total, fake encoder). Both models download and load. Still to do: run the two full builds, evaluate, tune the hybrid weight on dev, add rows to `docs/RESULTS.md`, choose the method for item 5.
+
+Measured on 500 random chunks, CPU, 12 cores: nb-sbert 5.9 chunks/s (4.9 windows per chunk), full build about 4.3 h; bge-m3 1.6 chunks/s (1.18 windows per chunk), full build about 15.6 h.
+
+Decisions inside item 4b:
+1. bge-m3 windows are capped at 510 tokens (it accepts 8192; 512 keeps cost and quality sane). nb-sbert windows are 73 tokens (its limit is 75 with two special tokens). Overlap is one fifth of the window.
+2. Vectors are stored as float16 in 500-chunk batch files in `data/emb_<model>/` (resume works at batch level; settings changes refuse to resume).
+3. Hybrid fuses the top 100 of each side; the weighted variant weights only the embedding side (BM25 = 1), scanned with `--tune` on dev only.
+4. Handbook passages are embedded at evaluation time with the same windowing.
+
 Decisions inside item 4a:
 1. The stemmer strips up to two suffixes from -ene, -ane, -er, -en, -et, -a, -e (min stem 4 letters), so "arbeidstakere" and "arbeidstaker" meet. No stripping of -s.
 2. Tokens keep `10-6`-style references as one token; `§` itself is dropped, so "§ 10-6" matches on "10-6".
