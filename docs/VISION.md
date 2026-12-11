@@ -26,9 +26,10 @@ It sets itself apart from generic "chat with your documents" tools in four ways:
 - 2026-12-06: The first version is a compliance assistant over public Norwegian laws and regulations. It starts with Lovdata's free data and needs no company data. A company's own documents may come later.
 - 2026-12-06: Framing changed after checking the market. Plain legal Q&A over Norwegian law is already sold by Harvey, Legora and Saga (all via Rettsdata) and by Karnov (buying Juridika). AI tender tools exist too (Mercell). Kai's rule: attempt a gap that hasn't been done well, if we are capable. So the product is a provable-quality RAG engine with the **gap check** as its showpiece, and Q&A with citations as the base it is built on. Its demo company documents are made-up (synthetic) HMS handbooks with known gaps, clearly labelled as invented.
 
+- 2026-12-11: The first test questions and the gap check cover internkontrollforskriften and arbeidsmiljøloven only. Search still runs over all of Lovdata's laws and regulations.
+
 ## Still open
 
 - Which language model generates the answers: a hosted API (costs money, sends text abroad unless EU-hosted) or an open model run locally or in Norway/EU. To be asked before the answering step is built.
-- Which laws to include in the first version. Suggestion: internkontrollforskriften and the HMS parts of arbeidsmiljøloven, because the gap check starts there. Finanstilsynet circulars could follow.
 - Whether it will ever be put on the internet as a public demo (needs Kai's yes).
 - Interface: web page, Teams/Slack bot, or both.

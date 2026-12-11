@@ -1,0 +1,274 @@
+{
+ "handbook": "A",
+ "company": "Bygg Eksempel AS",
+ "employees": 120,
+ "sector": "bygg og anlegg",
+ "requirements": [
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 1",
+   "status": "covered",
+   "passages": [
+    "A-5.1"
+   ],
+   "note": "Lovoversikt oppdateres to ganger i året og viser særlig viktige krav."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 2",
+   "status": "covered",
+   "passages": [
+    "A-4.1"
+   ],
+   "note": "Opplæringsplan, sjekkliste og informasjon ved endringer."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 3",
+   "status": "covered",
+   "passages": [
+    "A-2.2",
+    "A-2.3"
+   ],
+   "note": "Verneombud, AMU, allmøter og medarbeidersamtaler."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 4",
+   "status": "covered",
+   "passages": [
+    "A-3.1"
+   ],
+   "note": "Årlige HMS-mål, skriftlig og fulgt opp i AMU."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 5",
+   "status": "covered",
+   "passages": [
+    "A-2.1"
+   ],
+   "note": "Skriftlig ansvarsfordeling og organisasjonskart."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 6",
+   "status": "partial",
+   "passages": [
+    "A-3.2",
+    "A-3.3"
+   ],
+   "note": "Farer kartlegges og risiko vurderes, men det finnes ingen plan med tiltak, frister og ansvarlige (A-3.3)."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 7",
+   "status": "covered",
+   "passages": [
+    "A-6.1"
+   ],
+   "note": "Avviksrutine som også omfatter brudd på krav og forebygging."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 8",
+   "status": "covered",
+   "passages": [
+    "A-6.2"
+   ],
+   "note": "Årlig ledelsesgjennomgang og intern revisjon."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "skriftlig dokumentasjon nr. 4-8",
+   "status": "partial",
+   "passages": [
+    "A-13.1"
+   ],
+   "note": "Mål, organisasjon, risikovurdering, avvik og gjennomgang er skriftlig, men det finnes ingen dokumentert tiltaksplan for nr. 6."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) a",
+   "status": "covered",
+   "passages": [
+    "A-3.1"
+   ],
+   "note": "Mål for helse, miljø og sikkerhet fastsettes hvert år."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) b",
+   "status": "covered",
+   "passages": [
+    "A-2.1"
+   ],
+   "note": "Ansvar, oppgaver og myndighet er fordelt skriftlig."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) c",
+   "status": "partial",
+   "passages": [
+    "A-3.2",
+    "A-3.3"
+   ],
+   "note": "Kartlegging og risikovurdering finnes, men ikke planer og tiltak for å redusere risikoen."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) d",
+   "status": "partial",
+   "passages": [
+    "A-4.1",
+    "A-2.3"
+   ],
+   "note": "Opplæring ved endringer og AMU-behandling av planer er omtalt, men ingen vurdering av om arbeidsmiljøet er i samsvar med lovens krav når endringer planlegges."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) e",
+   "status": "covered",
+   "passages": [
+    "A-6.1"
+   ],
+   "note": "Rutine for å avdekke, rette opp og forebygge brudd på krav."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) f",
+   "status": "covered",
+   "passages": [
+    "A-11.1"
+   ],
+   "note": "Månedlig oppfølging, tilrettelegging og forebyggende tiltak mot fravær."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) g",
+   "status": "partial",
+   "passages": [
+    "A-10.2"
+   ],
+   "note": "Støy og støv måles, men det er ingen fast ordning for helseundersøkelser av utsatte grupper."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) h",
+   "status": "covered",
+   "passages": [
+    "A-6.2"
+   ],
+   "note": "Systematisk gjennomgang og intern revisjon hvert år."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-2",
+   "point": "(1) a",
+   "status": "covered",
+   "passages": [
+    "A-4.1"
+   ],
+   "note": "Opplæring i farer, maskiner og verneutstyr før arbeidsstart."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-2",
+   "point": "(1) b",
+   "status": "covered",
+   "passages": [
+    "A-4.2"
+   ],
+   "note": "Ledere og byggeplassledere får kompetanse til å kontrollere arbeidet."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-2",
+   "point": "(1) c",
+   "status": "covered",
+   "passages": [
+    "A-10.1"
+   ],
+   "note": "Bedriftshelsetjeneste og andre sakkyndige brukes ved behov."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-2",
+   "point": "(2)",
+   "status": "covered",
+   "passages": [
+    "A-4.3"
+   ],
+   "note": "Verneutstyr stilles til rådighet, med opplæring og kontroll."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-2",
+   "point": "(3)",
+   "status": "covered",
+   "passages": [
+    "A-4.4"
+   ],
+   "note": "Skriftlig instruks (SJA) for arbeid med særlig fare."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§2A-6",
+   "point": "(1)",
+   "status": "covered",
+   "passages": [
+    "A-7.1"
+   ],
+   "note": "Skriftlig rutine med oppfordring, fremgangsmåte og saksbehandling, utarbeidet med tillitsvalgte."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-3",
+   "point": "(1)",
+   "status": "covered",
+   "passages": [
+    "A-10.1"
+   ],
+   "note": "Tilknyttet godkjent bedriftshelsetjeneste."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-5",
+   "point": "(1)",
+   "status": "covered",
+   "passages": [
+    "A-4.2"
+   ],
+   "note": "Daglig leder har gjennomført HMS-kurs for ledere."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§4-3",
+   "point": "(1), (5)",
+   "status": "partial",
+   "passages": [
+    "A-8.1",
+    "A-8.2"
+   ],
+   "note": "Trakassering og vold er dekket, men ingen systematisk kartlegging av psykososiale faktorer som arbeidsmengde og tidspress."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§5-1",
+   "point": "(1)",
+   "status": "partial",
+   "passages": [
+    "A-9.1"
+   ],
+   "note": "Personskader registreres, men det finnes ingen rutine for sykdom som antas å skyldes arbeidet."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§6-1",
+   "point": "(1)",
+   "status": "covered",
+   "passages": [
+    "A-2.2"
+   ],
+   "note": "Ti verneombud og hovedverneombud, kunngjort ved oppslag."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§7-1",
+   "point": "(1)",
+   "status": "covered",
+   "passages": [
+    "A-2.3"
+   ],
+   "note": "AMU med arbeidsgiver, ansatte og bedriftshelsetjeneste (120 ansatte)."
+  }
+ ]
+}

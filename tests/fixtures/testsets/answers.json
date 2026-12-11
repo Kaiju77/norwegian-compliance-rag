@@ -1,0 +1,265 @@
+{
+ "handbook": "T",
+ "company": "Test Eksempel AS",
+ "employees": 10,
+ "sector": "test",
+ "requirements": [
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 1",
+   "status": "missing",
+   "passages": [],
+   "note": "Ikke omtalt."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 2",
+   "status": "partial",
+   "passages": [
+    "T-2.1"
+   ],
+   "note": "Kartlegging finnes, men ingen plan."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 3",
+   "status": "not_applicable",
+   "passages": [],
+   "note": "Ikke relevant."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 4",
+   "status": "covered",
+   "passages": [
+    "T-1"
+   ],
+   "note": "Fixture."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 5",
+   "status": "covered",
+   "passages": [
+    "T-1"
+   ],
+   "note": "Fixture."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 6",
+   "status": "covered",
+   "passages": [
+    "T-1"
+   ],
+   "note": "Fixture."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 7",
+   "status": "covered",
+   "passages": [
+    "T-1"
+   ],
+   "note": "Fixture."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 8",
+   "status": "covered",
+   "passages": [
+    "T-1"
+   ],
+   "note": "Fixture."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "skriftlig dokumentasjon nr. 4-8",
+   "status": "covered",
+   "passages": [
+    "T-1"
+   ],
+   "note": "Fixture."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) a",
+   "status": "covered",
+   "passages": [
+    "T-1"
+   ],
+   "note": "Fixture."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) b",
+   "status": "covered",
+   "passages": [
+    "T-1"
+   ],
+   "note": "Fixture."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) c",
+   "status": "covered",
+   "passages": [
+    "T-1"
+   ],
+   "note": "Fixture."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) d",
+   "status": "covered",
+   "passages": [
+    "T-1"
+   ],
+   "note": "Fixture."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) e",
+   "status": "covered",
+   "passages": [
+    "T-1"
+   ],
+   "note": "Fixture."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) f",
+   "status": "covered",
+   "passages": [
+    "T-1"
+   ],
+   "note": "Fixture."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) g",
+   "status": "covered",
+   "passages": [
+    "T-1"
+   ],
+   "note": "Fixture."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) h",
+   "status": "covered",
+   "passages": [
+    "T-1"
+   ],
+   "note": "Fixture."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-2",
+   "point": "(1) a",
+   "status": "covered",
+   "passages": [
+    "T-1"
+   ],
+   "note": "Fixture."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-2",
+   "point": "(1) b",
+   "status": "covered",
+   "passages": [
+    "T-1"
+   ],
+   "note": "Fixture."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-2",
+   "point": "(1) c",
+   "status": "covered",
+   "passages": [
+    "T-1"
+   ],
+   "note": "Fixture."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-2",
+   "point": "(2)",
+   "status": "covered",
+   "passages": [
+    "T-1"
+   ],
+   "note": "Fixture."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-2",
+   "point": "(3)",
+   "status": "covered",
+   "passages": [
+    "T-1"
+   ],
+   "note": "Fixture."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§2A-6",
+   "point": "(1)",
+   "status": "covered",
+   "passages": [
+    "T-1"
+   ],
+   "note": "Fixture."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-3",
+   "point": "(1)",
+   "status": "covered",
+   "passages": [
+    "T-1"
+   ],
+   "note": "Fixture."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-5",
+   "point": "(1)",
+   "status": "covered",
+   "passages": [
+    "T-1"
+   ],
+   "note": "Fixture."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§4-3",
+   "point": "(1), (5)",
+   "status": "covered",
+   "passages": [
+    "T-1"
+   ],
+   "note": "Fixture."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§5-1",
+   "point": "(1)",
+   "status": "covered",
+   "passages": [
+    "T-1"
+   ],
+   "note": "Fixture."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§6-1",
+   "point": "(1)",
+   "status": "covered",
+   "passages": [
+    "T-1"
+   ],
+   "note": "Fixture."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§7-1",
+   "point": "(1)",
+   "status": "covered",
+   "passages": [
+    "T-1"
+   ],
+   "note": "Fixture."
+  }
+ ]
+}

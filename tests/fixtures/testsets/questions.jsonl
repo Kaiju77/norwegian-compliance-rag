@@ -1,0 +1,4 @@
+{"id": "q001", "question": "Hva er maksimal alminnelig arbeidstid per dag?", "language": "nb", "kind": "lookup", "relevant_ids": ["LOV-2005-06-17-62/§10-4"], "answer": "Ni timer i løpet av 24 timer, jf. aml. § 10-4 (1).", "split": "dev"}
+{"id": "q002", "question": "Kan sjefen min kreve at jeg jobbar på søndagar?", "language": "nn", "kind": "plain", "relevant_ids": ["LOV-2005-06-17-62/§10-10"], "answer": "Berre når arbeidet gjer det naudsynt, jf. aml. § 10-10 (2).", "split": "test"}
+{"id": "q003", "question": "What must an internal control system include?", "language": "en", "kind": "multi", "relevant_ids": ["FOR-1996-12-06-1127/§5", "LOV-2005-06-17-62/§3-1"], "answer": "The items in ikf § 5 and aml § 3-1 (2).", "split": "dev"}
+{"id": "q004", "question": "Hvor mange ansatte har Equinor?", "language": "nb", "kind": "not_covered", "relevant_ids": [], "answer": "Ingen norsk lov svarer på dette.", "split": "dev"}

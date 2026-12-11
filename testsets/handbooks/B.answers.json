@@ -1,0 +1,242 @@
+{
+ "handbook": "B",
+ "company": "Kafé Eksempel AS",
+ "employees": 12,
+ "sector": "kafé og catering",
+ "requirements": [
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 1",
+   "status": "partial",
+   "passages": [
+    "B-5.1"
+   ],
+   "note": "Bare regler for mat og hygiene er nevnt; ingen oversikt over arbeidsmiljølovgivningen."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 2",
+   "status": "covered",
+   "passages": [
+    "B-4.1",
+    "B-4.2"
+   ],
+   "note": "Opplæring med sjekkliste og gjennomgang ved nye maskiner."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 3",
+   "status": "partial",
+   "passages": [
+    "B-2.2",
+    "B-8.1"
+   ],
+   "note": "Personalmøte og verneombud finnes, men HMS er ikke fast punkt og medvirkning er ikke systematisk."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 4",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingen HMS-mål er fastsatt."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 5",
+   "status": "partial",
+   "passages": [
+    "B-2.1"
+   ],
+   "note": "Daglig leder og kjøkkensjef har ansvar, men det er ikke skriftlig fordelt og myndighet er uklar."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 6",
+   "status": "partial",
+   "passages": [
+    "B-3.1"
+   ],
+   "note": "Farer er listet, men risiko er ikke vurdert og det finnes ingen plan eller tiltak."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 7",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingen rutine for avvik eller brudd på krav."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 8",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingen overvåking eller gjennomgang av HMS-arbeidet."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "skriftlig dokumentasjon nr. 4-8",
+   "status": "partial",
+   "passages": [
+    "B-2.1",
+    "B-3.1"
+   ],
+   "note": "Bare organisering og farelisten er skrevet ned; mål, avviksrutine og gjennomgang mangler."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) a",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingen mål."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) b",
+   "status": "partial",
+   "passages": [
+    "B-2.1"
+   ],
+   "note": "Ansvar er nevnt kort, men ikke fordelt systematisk for HMS."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) c",
+   "status": "partial",
+   "passages": [
+    "B-3.1"
+   ],
+   "note": "Farer er kartlagt, men ingen risikovurdering, plan eller tiltak."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) d",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingen vurdering av arbeidsmiljøet ved endringer."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) e",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingen rutine for å avdekke og rette opp brudd på krav."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) f",
+   "status": "partial",
+   "passages": [
+    "B-9.1"
+   ],
+   "note": "Oppfølgingsplan og tilrettelegging finnes, men ingen forebygging og ingen sykefraværstall."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) g",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingen kontroll av arbeidsmiljø eller helse."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) h",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingen overvåking eller gjennomgang."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-2",
+   "point": "(1) a",
+   "status": "covered",
+   "passages": [
+    "B-4.1"
+   ],
+   "note": "Nyansatte får gjennomgang av farer og praktisk opplæring."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-2",
+   "point": "(1) b",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingen opplæring av ledere i kontroll av arbeidet (B-4.2 sier det uttrykkelig)."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-2",
+   "point": "(1) c",
+   "status": "missing",
+   "passages": [],
+   "note": "Sakkyndig bistand er ikke omtalt."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-2",
+   "point": "(2)",
+   "status": "covered",
+   "passages": [
+    "B-3.3"
+   ],
+   "note": "Hansker, sko og vernebriller stilles til rådighet, med forklaring av bruk."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-2",
+   "point": "(3)",
+   "status": "not_applicable",
+   "passages": [],
+   "note": "Kafeen har ikke arbeid som innebærer særlig fare for liv eller helse."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§2A-6",
+   "point": "(1)",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingen varslingsrutine, selv om kafeen har over fem ansatte."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-3",
+   "point": "(1)",
+   "status": "missing",
+   "passages": [],
+   "note": "Ikke vurdert om bedriftshelsetjeneste er påkrevd."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-5",
+   "point": "(1)",
+   "status": "missing",
+   "passages": [],
+   "note": "Daglig leder har ikke tatt HMS-opplæring (B-4.2)."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§4-3",
+   "point": "(1), (5)",
+   "status": "partial",
+   "passages": [
+    "B-7.1"
+   ],
+   "note": "Nulltoleranse for trakassering, men ingen rutine for behandling og ingen kartlegging av arbeidsmengde."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§5-1",
+   "point": "(1)",
+   "status": "partial",
+   "passages": [
+    "B-6.1"
+   ],
+   "note": "Ulykkesbok for personskader, men ingen registrering av sykdom som skyldes arbeidet."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§6-1",
+   "point": "(1)",
+   "status": "covered",
+   "passages": [
+    "B-8.1"
+   ],
+   "note": "Verneombud er valgt og kunngjort ved oppslag."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§7-1",
+   "point": "(1)",
+   "status": "not_applicable",
+   "passages": [],
+   "note": "12 ansatte (under 30), og ingen part har krevd AMU (aml. § 7-1 første ledd)."
+  }
+ ]
+}

@@ -58,12 +58,66 @@
 8. A single ledd longer than the limit stays whole, so the longest chunk is 11,849 words. **Left for item 4:** split these at sentence or line level before embedding.
 9. For `lang="no"`, the language is guessed from a small word list, and ties go to Bokmål.
 
-### 2. Test sets (designed after item 1)
+### 2. Test sets
 
-- **Questions:** about 100 questions with the correct paragraphs and short reference answers. They cover Bokmål, Nynorsk and English, plus questions the law does not answer, where the right response is "not covered".
-- **Gap check:** 2–3 made-up HMS handbooks (clearly labelled synthetic). Each has a known answer sheet saying, for every requirement in internkontrollforskriften § 5 and selected parts of arbeidsmiljøloven, whether the handbook covers it, partly covers it or misses it.
+**Goal:** Fixed, hand-checked test sets that every later step is scored against. Written before retrieval exists, so they are not tuned to it.
 
-Both are written before retrieval is built, so every choice can be measured.
+**Scope (Kai, 2026-12-11):** internkontrollforskriften (`FOR-1996-12-06-1127`) and arbeidsmiljøloven (`LOV-2005-06-17-62`). Search later runs over all 91,570 chunks, so wrong hits from other laws count as misses.
+
+**Layout:** a new top-level folder `testsets/`, committed to git (not in `data/`, because it is hand-made and cannot be rebuilt).
+
+- `testsets/questions.jsonl`: one question per line.
+- `testsets/handbooks/<id>.md`: the made-up handbooks.
+- `testsets/handbooks/<id>.answers.json`: one answer sheet per handbook.
+- `testsets/README.md`: what is in the folder, how it was made, and that the companies are invented.
+
+**Question format** (`questions.jsonl`):
+- `id`: `q001` … 
+- `question`: the question as a user would type it.
+- `language`: `nb`, `nn` or `en`.
+- `kind`: `lookup` (one fact or number), `plain` (everyday words with no legal terms, e.g. "kan sjefen min kreve at jeg jobber søndag?"), `multi` (needs two or more paragraphs), `not_covered`.
+- `relevant_ids`: chunk ids that answer it, most important first. A hit on any of them counts for hit rate, and MRR uses the first one found. Empty for `not_covered`.
+- `answer`: a short reference answer in the question's language, with the § cited in the text.
+- `split`: `dev` or `test`. About 30 % are `test`. They are only used for the final published scores and are never looked at while tuning.
+
+**Mix (about 100):** about 60 nb, 20 nn and 20 en. About 15 are `not_covered`, meaning questions that no Norwegian law answers (company-specific facts, statistics, other countries' law, opinions). They must not have a near-answer in aml. About 15 are `multi` and about 20 are `plain`. Spread the questions over all of aml (chapters 1–19, weighted towards chapters 2–7, 10, 12, 14 and 15) and ikf §§ 1–7. Use ids exactly as they appear in `data/chunks.jsonl`, including `#1`/`#2` parts for split paragraphs.
+
+**Handbooks:** three, written in Norwegian, each 1,500–3,000 words, and each starting with the line "SYNTETISK EKSEMPEL – oppdiktet virksomhet, laget for testing." Company names contain "Eksempel" so they can never be mistaken for real firms.
+- `A`: Bygg Eksempel AS, construction, 120 employees, Bokmål. Thorough, with a few partial or missing points.
+- `B`: Kafé Eksempel AS, café/catering, 12 employees, Bokmål. Thin, so many points are missing.
+- `C`: Havbruk Eksempel AS, fish farming, 45 employees, **Nynorsk**. Mixed coverage.
+Every section heading starts with a passage id, e.g. `## A-3.2 Risikovurdering`. The passage id is what the gap check cites on the handbook side. Gaps should be realistic and sometimes subtle, such as a risk assessment that exists but has no follow-up plan (partial), not only missing sections.
+
+**Answer sheet** (`<id>.answers.json`): `handbook`, `company`, `employees`, `sector`, and a `requirements` list. Each requirement entry holds:
+- `chunk_id` and `point` (e.g. `FOR-1996-12-06-1127/§5`, `nr. 6`, or `LOV-2005-06-17-62/§3-1`, `(2) c`).
+- `status`: `covered`, `partial`, `missing` or `not_applicable` (e.g. a working environment committee (AMU) for a firm under 30 employees where no party has asked for one, aml § 7-1).
+- `passages`: handbook passage ids that support the status (empty for `missing`).
+- `note`: one line on why, especially for `partial`.
+
+**Requirements on every sheet (the same list for all three, about 30):**
+- ikf § 5 second ledd nr. 1–8, plus "skriftlig dokumentasjon" of nr. 4–8.
+- aml § 3-1 (2) a–h.
+- aml § 3-2 (1) a–c, (2) and (3).
+- aml § 2A-6 (routines for internal whistleblowing), § 3-3 (occupational health service), § 3-5 (HMS training for the employer/leaders), § 4-3 (psychosocial work environment, harassment), § 5-1 (recording injuries), § 6-1 (safety representative) and § 7-1 (AMU).
+These pairs of chunk id and point become the keys for item 3's requirement list.
+
+**Code:**
+- `rag/testsets.py`: `load_questions(path)`, `load_answer_sheet(path)`, `handbook_passage_ids(markdown_text)`, and `validate_questions(questions, chunk_ids)` and `validate_answer_sheet(sheet, passage_ids, chunk_ids)`, which return a list of error strings (unknown chunk id, duplicate question id, bad language/kind/split/status, `not_covered` with ids, other kinds without ids, `missing` with passages, unknown passage id, and a requirement key missing from the agreed list).
+- `scripts/check_testsets.py`: loads `data/chunks.jsonl`, validates everything and prints counts by language, kind, split and status. Exits non-zero on any error.
+- Tests on small fixtures in `tests/fixtures/testsets/`.
+
+**Done when:** the tests pass, `check_testsets.py` reports 0 errors, and a spot-check of 15 questions and one full answer sheet against the law text finds no wrong ids or wrong statuses.
+
+**Built 2026-12-11:** `rag/testsets.py`, `scripts/check_testsets.py`, 25 new tests (41 in total) on fixtures in `tests/fixtures/testsets/`, and the data in `testsets/`: 100 questions (nb 60, nn 20, en 20; lookup 50, plain 20, multi 15, not_covered 15; dev 70, test 30), handbooks A (1,727 words), B (1,552) and C (1,622) with answer sheets, and a README. `check_testsets.py` reports 0 errors. Statuses: A covered 22, partial 7; B covered 4, partial 10, missing 13, not_applicable 2; C covered 20, partial 8, missing 1. All relevant ids were read from the chunk text of the two laws. Decisions taken while building:
+1. The agreed requirement list is the constant `REQUIRED_KEYS` in `rag/testsets.py` (29 keys, item 3 starts from it). Points are written as `nr. 1`..`nr. 8` and `skriftlig dokumentasjon nr. 4-8` for ikf § 5, `(2) a`..`(2) h` for aml § 3-1, `(1) a`, `(1) b`, `(1) c`, `(2)`, `(3)` for aml § 3-2, and `(1)` for aml §§ 2A-6, 3-3, 3-5, 5-1, 6-1 and 7-1. For § 4-3 the point is `(1), (5)` (the duty to organise a sound psychosocial environment, and the ban on harassment).
+2. `validate_answer_sheet` reports both a key that is not on the agreed list and a listed key that is missing from the sheet, and also flags a duplicate key, `covered`/`partial` without passages, and `partial` without a note. These checks go beyond the list in the design.
+3. A new `validate_handbook` checks the SYNTETISK EKSEMPEL first line, that "Eksempel" appears, 1,500–3,000 words and unique passage ids. `check_testsets.py` runs it on every handbook.
+4. A passage id is any heading of the form `X-n` or `X-n.n`, at any heading level, so a parent heading such as `A-2` counts as a passage id as well as `A-2.1`.
+5. The split is fixed by position: question numbers ending in 2, 5 or 8 are `test`, which gives exactly 30 and spreads them over all kinds and languages.
+6. Handbook A has no `missing` requirement. Its gaps are all `partial` (risk assessment without action plan, no assessment of the working environment when changes are planned, noise measured but no health examinations, no psychosocial survey, injuries but not illness registered). Handbook B has `not_applicable` for aml § 3-2 (3) (no work with special danger) and § 7-1 (under 30 employees). aml § 3-3 is `missing` in B, because the law asks the employer to assess the need for a company health service, and B has no such assessment.
+7. The questions cover ikf §§ 1–6 and aml chapters 1, 2, 2A, 3–7, 9–12, 14, 15 and 17–19. Chapters 8, 13 and 16 have no question of their own, which is thinner than the design asks for ("spread over all of aml"). They can be added later without touching the rest.
+8. **Open, for Kai:** handbook C is a salmon farm. aml § 1-2 (2) a exempts "fangst og fiske" and seafaring. I treated land and cage-based fish farming (oppdrett) as covered, so the requirements apply. I have not checked how Arbeidstilsynet reads this for work on board vessels. If that matters, say so and I will make the answer sheet reflect it.
+9. The answer sheet statuses were judged by me alone, once. The spot-check by Kai (TESTING-NOTES) is the second look.
 
 ### 3. Requirement list (designed after item 2)
 

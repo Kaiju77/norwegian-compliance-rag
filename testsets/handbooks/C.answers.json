@@ -1,0 +1,270 @@
+{
+ "handbook": "C",
+ "company": "Havbruk Eksempel AS",
+ "employees": 45,
+ "sector": "havbruk (oppdrett av laks)",
+ "requirements": [
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 1",
+   "status": "covered",
+   "passages": [
+    "C-5.1"
+   ],
+   "note": "Lovoversikt oppdateres halvårlig."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 2",
+   "status": "covered",
+   "passages": [
+    "C-4.1"
+   ],
+   "note": "Opplæringsmappe og opplæring ved endringer."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 3",
+   "status": "covered",
+   "passages": [
+    "C-2.3"
+   ],
+   "note": "AMU, tryggleiksmøte, HMS-gruppe og medarbeidarsamtalar."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 4",
+   "status": "partial",
+   "passages": [
+    "C-3.1"
+   ],
+   "note": "Mål finnes bare for skader og melding av hendelser; ingen mål for arbeidsmiljø, fravær eller støy."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 5",
+   "status": "covered",
+   "passages": [
+    "C-2.1",
+    "C-2.2"
+   ],
+   "note": "Skriftlig ansvarsfordeling og organisasjonskart."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 6",
+   "status": "covered",
+   "passages": [
+    "C-3.2",
+    "C-3.3"
+   ],
+   "note": "Kartlegging, risikovurdering og tiltaksplan med ansvarlig og frist."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 7",
+   "status": "partial",
+   "passages": [
+    "C-6.1"
+   ],
+   "note": "Avvik gjelder hendelser, men ingen rutine for å avdekke og rette brudd på lovkrav."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "nr. 8",
+   "status": "covered",
+   "passages": [
+    "C-6.2"
+   ],
+   "note": "Årlig gjennomgang og internrevisjon etter treårsplan."
+  },
+  {
+   "chunk_id": "FOR-1996-12-06-1127/§5",
+   "point": "skriftlig dokumentasjon nr. 4-8",
+   "status": "covered",
+   "passages": [
+    "C-14.1"
+   ],
+   "note": "Mål, organisasjon, risikovurdering, tiltaksplan, avvik og gjennomgang er skriftlig."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) a",
+   "status": "partial",
+   "passages": [
+    "C-3.1"
+   ],
+   "note": "Bare mål om skader; mangler mål for helse og arbeidsmiljø."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) b",
+   "status": "covered",
+   "passages": [
+    "C-2.1"
+   ],
+   "note": "Ansvar og myndighet er fordelt skriftlig."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) c",
+   "status": "covered",
+   "passages": [
+    "C-3.2",
+    "C-3.3"
+   ],
+   "note": "Kartlegging, vurdering og tiltaksplan."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) d",
+   "status": "covered",
+   "passages": [
+    "C-9.1"
+   ],
+   "note": "Endringsanalyse med vurdering av arbeidsmiljøet før større endringer."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) e",
+   "status": "partial",
+   "passages": [
+    "C-6.1"
+   ],
+   "note": "Avviksrutine finnes, men uten rutine for brudd på lovkrav."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) f",
+   "status": "covered",
+   "passages": [
+    "C-8.1"
+   ],
+   "note": "Månedlig oppfølging, tilrettelegging og forebyggende tiltak."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) g",
+   "status": "covered",
+   "passages": [
+    "C-7.1"
+   ],
+   "note": "Støymåling, kjemikalievurdering og helseundersøkelse for utsatte."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-1",
+   "point": "(2) h",
+   "status": "covered",
+   "passages": [
+    "C-6.2"
+   ],
+   "note": "Årlig gjennomgang og internrevisjon."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-2",
+   "point": "(1) a",
+   "status": "covered",
+   "passages": [
+    "C-4.1"
+   ],
+   "note": "Opplæring i farer og instruksjon på lokalitet."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-2",
+   "point": "(1) b",
+   "status": "partial",
+   "passages": [
+    "C-4.2"
+   ],
+   "note": "Lokalitetssjefer har lederkurs, men skiftledere får opplæring bare ved behov og det mangler plan."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-2",
+   "point": "(1) c",
+   "status": "covered",
+   "passages": [
+    "C-10.2"
+   ],
+   "note": "Sakkyndig hjelp utenfra ved behov."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-2",
+   "point": "(2)",
+   "status": "covered",
+   "passages": [
+    "C-4.3"
+   ],
+   "note": "Flytevest og annet verneutstyr, med opplæring og kontroll."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-2",
+   "point": "(3)",
+   "status": "covered",
+   "passages": [
+    "C-4.4"
+   ],
+   "note": "Skriftlig instruks for farlig arbeid på sjø, i tanker og med kran."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§2A-6",
+   "point": "(1)",
+   "status": "partial",
+   "passages": [
+    "C-11.1"
+   ],
+   "note": "Rutinen er skriftlig og laget med tillitsvalgte, men har ingen oppfordring til å varsle og beskriver ikke arbeidsgivers saksbehandling."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-3",
+   "point": "(1)",
+   "status": "covered",
+   "passages": [
+    "C-10.1"
+   ],
+   "note": "Godkjent bedriftshelsetjeneste."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§3-5",
+   "point": "(1)",
+   "status": "missing",
+   "passages": [],
+   "note": "Daglig leder og styret er ikke nevnt i HMS-opplæringen (C-4.2 gjelder bare lokalitetssjefer og driftsleder)."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§4-3",
+   "point": "(1), (5)",
+   "status": "covered",
+   "passages": [
+    "C-12.1"
+   ],
+   "note": "Årlig kartlegging, rutine mot trakassering og tilbud om samtale."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§5-1",
+   "point": "(1)",
+   "status": "partial",
+   "passages": [
+    "C-13.1"
+   ],
+   "note": "Personskader registreres, men ingen registrering av sykdom som skyldes arbeidet."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§6-1",
+   "point": "(1)",
+   "status": "covered",
+   "passages": [
+    "C-2.2"
+   ],
+   "note": "Fire verneombud og hovedverneombud, kunngjort."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§7-1",
+   "point": "(1)",
+   "status": "partial",
+   "passages": [
+    "C-2.3"
+   ],
+   "note": "AMU finnes (45 ansatte), men bedriftshelsetjenesten er ikke representert."
+  }
+ ]
+}
