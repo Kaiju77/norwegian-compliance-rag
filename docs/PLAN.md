@@ -168,6 +168,17 @@ Compare keyword search (BM25), Norwegian embeddings and a hybrid of both, and re
 
 **Done when:** 4a: tests pass and `docs/RESULTS.md` has the BM25 row for both test sets. 4b: the embedding and hybrid rows are added, and the method that item 5 will use is chosen from `dev` scores.
 
+**Built 2026-12-11 (4a):** `rag/text.py` (tokenizer, light stemmer), `rag/bm25.py`, `rag/handbooks.py`, `rag/retrieval.py` (law chunk text), `rag/evaluate.py`, `scripts/build_bm25.py` (about 25 s, writes `data/bm25_law.json.gz`) and `scripts/evaluate_retrieval.py`. 12 new tests (67 total). BM25 scores for both sets are in `docs/RESULTS.md`; no tuning was done (k1, b at defaults). Left for 4b: embeddings, hybrid, and choosing the method for item 5.
+
+Decisions inside item 4a:
+1. The stemmer strips up to two suffixes from -ene, -ane, -er, -en, -et, -a, -e (min stem 4 letters), so "arbeidstakere" and "arbeidstaker" meet. No stripping of -s.
+2. Tokens keep `10-6`-style references as one token; `§` itself is dropped, so "§ 10-6" matches on "10-6".
+3. Requirement queries join `requirement` and all `evidence` phrases. Requirements are matched to answer-sheet entries by (chunk_id, point), not by list order.
+4. A handbook passage is indexed as heading + body; each handbook is its own index.
+5. Law ranking is cut to the top 50 chunks, `#n` suffixes removed and repeats dropped before scoring, so hit@10 counts ten distinct paragraphs.
+6. Law questions report 60 dev and 25 test (not_covered left out); handbook runs are over all 71 covered/partial requirements, with no dev/test split (the plan gives none for them).
+7. The report also prints top-score ranges for `not_covered` vs answerable questions, as input to item 5.
+
 ### 5. Gap check and answering with citations (designed after item 4)
 
 For each requirement, find the matching handbook passages and judge covered / partly / missing, with citations on both sides. Score it against the answer sheets. Needs Kai's choice of language model first (see VISION "Still open").

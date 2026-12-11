@@ -28,6 +28,8 @@ It sets itself apart from generic "chat with your documents" tools in four ways:
 
 - 2026-12-11: The first test questions and the gap check cover internkontrollforskriften and arbeidsmiljøloven only. Search still runs over all of Lovdata's laws and regulations.
 
+- 2026-12-11: Embeddings run locally on open models, free: the `sentence-transformers` library with NbAiLab nb-sbert-base and BAAI bge-m3, compared against keyword search (BM25).
+
 ## Still open
 
 - Which language model generates the answers: a hosted API (costs money, sends text abroad unless EU-hosted) or an open model run locally or in Norway/EU. To be asked before the answering step is built.
