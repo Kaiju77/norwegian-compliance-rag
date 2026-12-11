@@ -123,6 +123,15 @@ These pairs of chunk id and point become the keys for item 3's requirement list.
 
 Turn the chosen paragraphs into a list of individual, checkable requirements, each with its citation. Example: "Arbeidsgiver skal kartlegge farer og problemer…" → internkontrollforskriften § 5 andre ledd nr. 6. The first version can be hand-curated for the HMS scope; automatic extraction comes after we have scores to compare against.
 
+**Design (2026-12-11):**
+- One hand-curated file, `requirements/hms.json` (committed; hand-made, cannot be rebuilt). Exactly one entry per key in `REQUIRED_KEYS` (29), in that order, so the answer sheets line up one to one.
+- Each entry: `id` (`hms-01`..`hms-29`), `chunk_id`, `point` (as in `REQUIRED_KEYS`), `citation` (display text, e.g. "internkontrollforskriften § 5 andre ledd nr. 6"), `law_text` (the exact words from the chunk that state the duty; must be a substring of the chunk text, so it is always traceable), `requirement` (one short Bokmål sentence saying what the handbook must show, e.g. "Handboka beskriver hvordan farer kartlegges og risiko vurderes."), `evidence` (2–4 short phrases a reviewer would look for), `applies_when` (null, or a rule: `{"min_employees": 30}`, `{"special_danger": true}`; with a `note`), and `url` (copied from the chunk).
+- `rag/requirements.py`: `load_requirements(path)`, `validate_requirements(reqs, chunks_by_id)` returning error strings (unknown chunk id, `law_text` not found in the chunk, key set not equal to `REQUIRED_KEYS`, duplicate id, url mismatch, bad `applies_when`), and `applies(req, company)` taking `employees` and flags from an answer sheet.
+- `scripts/check_requirements.py`: validates against `data/chunks.jsonl`, prints the count and any errors, and checks that `applies()` gives `not_applicable` exactly where the three answer sheets say so. Exits non-zero on error.
+- Tests on a small fixture list and fixture chunks in `tests/fixtures/requirements/`.
+
+**Done when:** tests pass, `check_requirements.py` reports 29 requirements and 0 errors, and a TESTING-NOTES line asks the tester to read five `law_text`s against lovdata.no.
+
 ### 4. Retrieval with scores (designed after item 3)
 
 Compare keyword search (BM25), Norwegian embeddings and a hybrid of both, and report hit rate and MRR on both test sets. Needs Kai's approval for any new library or model download.
