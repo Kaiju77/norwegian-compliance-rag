@@ -3,6 +3,7 @@
  "company": "Kafé Eksempel AS",
  "employees": 12,
  "sector": "kafé og catering",
+ "special_danger": false,
  "requirements": [
   {
    "chunk_id": "FOR-1996-12-06-1127/§5",

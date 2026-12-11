@@ -132,6 +132,14 @@ Turn the chosen paragraphs into a list of individual, checkable requirements, ea
 
 **Done when:** tests pass, `check_requirements.py` reports 29 requirements and 0 errors, and a TESTING-NOTES line asks the tester to read five `law_text`s against lovdata.no.
 
+**Built 2026-12-11:** `requirements/hms.json` (29 entries `hms-01`..`hms-29`, in the order of `REQUIRED_KEYS`; 2 with `applies_when`: aml § 3-2 (3) and § 7-1), `rag/requirements.py` (`load_requirements`, `validate_requirements`, `applies`), `scripts/check_requirements.py` and 14 new tests (55 in total) on fixtures in `tests/fixtures/requirements/`. `check_requirements.py` reports 29 requirements, 0 errors, and `applies()` matches the `not_applicable` entries of all three sheets (B: 2, A and C: 0). Every `law_text` excerpt was copied from the chunk text and is checked as a substring. Decisions taken while building:
+1. `law_text` is a list of one or more verbatim excerpts (not one string), so § 4-3 (1), (5) can quote both ledd. Each excerpt must be a substring of the chunk text; numbering and letters ("6.", "c.") are left out of the excerpts.
+2. aml § 7-1: the AMU duty starts at 30 employees (the text says 30, not 50). Rule `{"min_employees": 30}`. The text also requires an AMU between 10 and 30 employees if a party demands it, and the authority can order one below 30; the rule does not model these, and the `note` says so.
+3. aml § 3-2 (3) uses `{"special_danger": true}`. The sheets had no such field, so `applies()` reads an optional `special_danger` flag from the company info, and a missing flag counts as true (a requirement is never dropped by accident). I added `"special_danger": false` to `testsets/handbooks/B.answers.json` (the cafe); A and C rely on the default. This is the only change to the answer sheets, and no status was touched.
+4. `applies_when` must be null or an object with `min_employees` and/or `special_danger` and a non-empty `note`; all given rules must hold. `validate_requirements` also checks 2–4 evidence phrases, the order of the entries, and takes an optional `keys` argument so tests can use a small key list.
+5. `citation` for the written-documentation entry is "internkontrollforskriften § 5 tredje ledd (skriftlig dokumentasjon av nr. 4 til 8)"; its `law_text` is the sentence "Skriftlig dokumentasjon etter denne forskrift skal minst omfatte annet ledd nr. 4) til og med nr. 8) i denne paragraf."
+6. Left for later: the 10–30 AMU case, a real definition of "særlig fare" (now a flag set by hand per company), and `requirement` wording is mine alone until the TESTING-NOTES check.
+
 ### 4. Retrieval with scores (designed after item 3)
 
 Compare keyword search (BM25), Norwegian embeddings and a hybrid of both, and report hit rate and MRR on both test sets. Needs Kai's approval for any new library or model download.

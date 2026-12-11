@@ -1,0 +1,504 @@
+[
+  {
+    "id": "hms-01",
+    "chunk_id": "FOR-1996-12-06-1127/§5",
+    "point": "nr. 1",
+    "citation": "internkontrollforskriften § 5 andre ledd nr. 1",
+    "law_text": [
+      "sørge for at de lover og forskrifter i helse-, miljø- og sikkerhetslovgivningen som gjelder for virksomheten er tilgjengelig, og ha oversikt over de krav som er av særlig viktighet for virksomheten"
+    ],
+    "requirement": "Handboka viser hvilke lover og forskrifter som gjelder, hvor de er tilgjengelige og hvilke krav som er særlig viktige.",
+    "evidence": [
+      "oversikt over gjeldende lover og forskrifter",
+      "hvor regelverket finnes",
+      "særlig viktige krav"
+    ],
+    "applies_when": null,
+    "url": "https://lovdata.no/forskrift/1996-12-06-1127/§5"
+  },
+  {
+    "id": "hms-02",
+    "chunk_id": "FOR-1996-12-06-1127/§5",
+    "point": "nr. 2",
+    "citation": "internkontrollforskriften § 5 andre ledd nr. 2",
+    "law_text": [
+      "sørge for at arbeidstakerne har tilstrekkelig kunnskaper og ferdigheter i det systematiske helse-, miljø- og sikkerhetsarbeidet, herunder informasjon om endringer"
+    ],
+    "requirement": "Handboka viser hvordan arbeidstakerne får opplæring og informasjon om HMS-arbeidet og om endringer.",
+    "evidence": [
+      "opplæringsplan",
+      "informasjon om endringer",
+      "kompetansekrav"
+    ],
+    "applies_when": null,
+    "url": "https://lovdata.no/forskrift/1996-12-06-1127/§5"
+  },
+  {
+    "id": "hms-03",
+    "chunk_id": "FOR-1996-12-06-1127/§5",
+    "point": "nr. 3",
+    "citation": "internkontrollforskriften § 5 andre ledd nr. 3",
+    "law_text": [
+      "sørge for at arbeidstakerne medvirker slik at samlet kunnskap og erfaring utnyttes"
+    ],
+    "requirement": "Handboka viser hvordan arbeidstakerne medvirker i HMS-arbeidet.",
+    "evidence": [
+      "medvirkning fra ansatte",
+      "møter og forslag fra de ansatte",
+      "verneombud og tillitsvalgte involveres"
+    ],
+    "applies_when": null,
+    "url": "https://lovdata.no/forskrift/1996-12-06-1127/§5"
+  },
+  {
+    "id": "hms-04",
+    "chunk_id": "FOR-1996-12-06-1127/§5",
+    "point": "nr. 4",
+    "citation": "internkontrollforskriften § 5 andre ledd nr. 4",
+    "law_text": [
+      "fastsette mål for helse, miljø og sikkerhet"
+    ],
+    "requirement": "Handboka inneholder skriftlige mål for helse, miljø og sikkerhet.",
+    "evidence": [
+      "HMS-mål",
+      "målbare mål",
+      "oppfølging av målene"
+    ],
+    "applies_when": null,
+    "url": "https://lovdata.no/forskrift/1996-12-06-1127/§5"
+  },
+  {
+    "id": "hms-05",
+    "chunk_id": "FOR-1996-12-06-1127/§5",
+    "point": "nr. 5",
+    "citation": "internkontrollforskriften § 5 andre ledd nr. 5",
+    "law_text": [
+      "ha oversikt over virksomhetens organisasjon, herunder hvordan ansvar, oppgaver og myndighet for arbeidet med helse, miljø og sikkerhet er fordelt"
+    ],
+    "requirement": "Handboka viser hvordan ansvar, oppgaver og myndighet for HMS er fordelt i organisasjonen.",
+    "evidence": [
+      "organisasjonskart",
+      "ansvarsfordeling",
+      "roller og myndighet"
+    ],
+    "applies_when": null,
+    "url": "https://lovdata.no/forskrift/1996-12-06-1127/§5"
+  },
+  {
+    "id": "hms-06",
+    "chunk_id": "FOR-1996-12-06-1127/§5",
+    "point": "nr. 6",
+    "citation": "internkontrollforskriften § 5 andre ledd nr. 6",
+    "law_text": [
+      "kartlegge farer og problemer og på denne bakgrunn vurdere risiko, samt utarbeide tilhørende planer og tiltak for å redusere risikoforholdene"
+    ],
+    "requirement": "Handboka beskriver hvordan farer kartlegges, risiko vurderes og planer og tiltak lages.",
+    "evidence": [
+      "kartlegging av farer",
+      "risikovurdering",
+      "handlingsplan med tiltak"
+    ],
+    "applies_when": null,
+    "url": "https://lovdata.no/forskrift/1996-12-06-1127/§5"
+  },
+  {
+    "id": "hms-07",
+    "chunk_id": "FOR-1996-12-06-1127/§5",
+    "point": "nr. 7",
+    "citation": "internkontrollforskriften § 5 andre ledd nr. 7",
+    "law_text": [
+      "iverksette rutiner for å avdekke, rette opp og forebygge overtredelser av krav fastsatt i eller i medhold av helse-, miljø- og sikkerhets- lovgivningen"
+    ],
+    "requirement": "Handboka har rutiner for å avdekke, rette opp og forebygge brudd på HMS-kravene.",
+    "evidence": [
+      "avvikshåndtering",
+      "rutine for å melde avvik",
+      "korrigerende og forebyggende tiltak"
+    ],
+    "applies_when": null,
+    "url": "https://lovdata.no/forskrift/1996-12-06-1127/§5"
+  },
+  {
+    "id": "hms-08",
+    "chunk_id": "FOR-1996-12-06-1127/§5",
+    "point": "nr. 8",
+    "citation": "internkontrollforskriften § 5 andre ledd nr. 8",
+    "law_text": [
+      "foreta systematisk overvåkning og gjennomgang av internkontrollen for å sikre at den fungerer som forutsatt"
+    ],
+    "requirement": "Handboka viser hvordan internkontrollen følges opp og gjennomgås jevnlig.",
+    "evidence": [
+      "årlig gjennomgang",
+      "revisjon eller intern kontroll",
+      "ledelsens gjennomgang"
+    ],
+    "applies_when": null,
+    "url": "https://lovdata.no/forskrift/1996-12-06-1127/§5"
+  },
+  {
+    "id": "hms-09",
+    "chunk_id": "FOR-1996-12-06-1127/§5",
+    "point": "skriftlig dokumentasjon nr. 4-8",
+    "citation": "internkontrollforskriften § 5 tredje ledd (skriftlig dokumentasjon av nr. 4 til 8)",
+    "law_text": [
+      "Skriftlig dokumentasjon etter denne forskrift skal minst omfatte annet ledd nr. 4) til og med nr. 8) i denne paragraf."
+    ],
+    "requirement": "Handboka dokumenterer skriftlig målene, ansvarsfordelingen, kartleggingen og risikovurderingen, rutinene mot brudd og oppfølgingen.",
+    "evidence": [
+      "skriftlige mål",
+      "skriftlig ansvarsfordeling",
+      "skriftlig risikovurdering",
+      "skriftlig oppfølging"
+    ],
+    "applies_when": null,
+    "url": "https://lovdata.no/forskrift/1996-12-06-1127/§5"
+  },
+  {
+    "id": "hms-10",
+    "chunk_id": "LOV-2005-06-17-62/§3-1",
+    "point": "(2) a",
+    "citation": "arbeidsmiljøloven § 3-1 andre ledd bokstav a",
+    "law_text": [
+      "fastsette mål for helse, miljø og sikkerhet"
+    ],
+    "requirement": "Handboka inneholder mål for helse, miljø og sikkerhet.",
+    "evidence": [
+      "HMS-mål",
+      "målbare mål",
+      "oppfølging av målene"
+    ],
+    "applies_when": null,
+    "url": "https://lovdata.no/lov/2005-06-17-62/§3-1"
+  },
+  {
+    "id": "hms-11",
+    "chunk_id": "LOV-2005-06-17-62/§3-1",
+    "point": "(2) b",
+    "citation": "arbeidsmiljøloven § 3-1 andre ledd bokstav b",
+    "law_text": [
+      "ha oversikt over virksomhetens organisasjon, herunder hvordan ansvar, oppgaver og myndighet for arbeidet med helse, miljø og sikkerhet er fordelt"
+    ],
+    "requirement": "Handboka viser hvordan ansvar, oppgaver og myndighet for HMS er fordelt.",
+    "evidence": [
+      "organisasjonskart",
+      "ansvarsfordeling",
+      "roller og myndighet"
+    ],
+    "applies_when": null,
+    "url": "https://lovdata.no/lov/2005-06-17-62/§3-1"
+  },
+  {
+    "id": "hms-12",
+    "chunk_id": "LOV-2005-06-17-62/§3-1",
+    "point": "(2) c",
+    "citation": "arbeidsmiljøloven § 3-1 andre ledd bokstav c",
+    "law_text": [
+      "kartlegge farer og problemer og på denne bakgrunn vurdere risikoforholdene i virksomheten, utarbeide planer og iverksette tiltak for å redusere risikoen"
+    ],
+    "requirement": "Handboka beskriver hvordan farer kartlegges, risikoen vurderes og tiltak settes i verk.",
+    "evidence": [
+      "kartlegging av farer",
+      "risikovurdering",
+      "handlingsplan med tiltak"
+    ],
+    "applies_when": null,
+    "url": "https://lovdata.no/lov/2005-06-17-62/§3-1"
+  },
+  {
+    "id": "hms-13",
+    "chunk_id": "LOV-2005-06-17-62/§3-1",
+    "point": "(2) d",
+    "citation": "arbeidsmiljøloven § 3-1 andre ledd bokstav d",
+    "law_text": [
+      "under planlegging og gjennomføring av endringer i virksomheten, vurdere om arbeidsmiljøet vil være i samsvar med lovens krav, og iverksette de nødvendige tiltak"
+    ],
+    "requirement": "Handboka viser at arbeidsmiljøet vurderes når endringer planlegges og gjennomføres.",
+    "evidence": [
+      "rutine for endringer",
+      "vurdering av arbeidsmiljø ved omorganisering",
+      "tiltak ved endringer"
+    ],
+    "applies_when": null,
+    "url": "https://lovdata.no/lov/2005-06-17-62/§3-1"
+  },
+  {
+    "id": "hms-14",
+    "chunk_id": "LOV-2005-06-17-62/§3-1",
+    "point": "(2) e",
+    "citation": "arbeidsmiljøloven § 3-1 andre ledd bokstav e",
+    "law_text": [
+      "iverksette rutiner for å avdekke, rette opp og forebygge overtredelser av krav fastsatt i eller i medhold av denne lov"
+    ],
+    "requirement": "Handboka har rutiner for å avdekke, rette opp og forebygge brudd på arbeidsmiljølovens krav.",
+    "evidence": [
+      "avvikshåndtering",
+      "rutine for å melde avvik",
+      "forebyggende tiltak"
+    ],
+    "applies_when": null,
+    "url": "https://lovdata.no/lov/2005-06-17-62/§3-1"
+  },
+  {
+    "id": "hms-15",
+    "chunk_id": "LOV-2005-06-17-62/§3-1",
+    "point": "(2) f",
+    "citation": "arbeidsmiljøloven § 3-1 andre ledd bokstav f",
+    "law_text": [
+      "sørge for systematisk arbeid med forebygging og oppfølging av sykefravær"
+    ],
+    "requirement": "Handboka viser hvordan sykefravær forebygges og følges opp systematisk.",
+    "evidence": [
+      "rutine for sykefraværsoppfølging",
+      "oppfølgingssamtaler",
+      "tilrettelegging"
+    ],
+    "applies_when": null,
+    "url": "https://lovdata.no/lov/2005-06-17-62/§3-1"
+  },
+  {
+    "id": "hms-16",
+    "chunk_id": "LOV-2005-06-17-62/§3-1",
+    "point": "(2) g",
+    "citation": "arbeidsmiljøloven § 3-1 andre ledd bokstav g",
+    "law_text": [
+      "sørge for løpende kontroll med arbeidsmiljøet og arbeidstakernes helse når risikoforholdene i virksomheten tilsier det, jf. bokstav c"
+    ],
+    "requirement": "Handboka viser hvordan arbeidsmiljøet og de ansattes helse kontrolleres løpende der risikoen tilsier det.",
+    "evidence": [
+      "måling av støy eller kjemikalier",
+      "helseundersøkelser",
+      "arbeidsmiljøkartlegging"
+    ],
+    "applies_when": null,
+    "url": "https://lovdata.no/lov/2005-06-17-62/§3-1"
+  },
+  {
+    "id": "hms-17",
+    "chunk_id": "LOV-2005-06-17-62/§3-1",
+    "point": "(2) h",
+    "citation": "arbeidsmiljøloven § 3-1 andre ledd bokstav h",
+    "law_text": [
+      "foreta systematisk overvåking og gjennomgang av det systematiske helse-, miljø- og sikkerhetsarbeidet for å sikre at det fungerer som forutsatt"
+    ],
+    "requirement": "Handboka viser hvordan HMS-arbeidet overvåkes og gjennomgås jevnlig.",
+    "evidence": [
+      "årlig gjennomgang",
+      "revisjon",
+      "ledelsens gjennomgang"
+    ],
+    "applies_when": null,
+    "url": "https://lovdata.no/lov/2005-06-17-62/§3-1"
+  },
+  {
+    "id": "hms-18",
+    "chunk_id": "LOV-2005-06-17-62/§3-2",
+    "point": "(1) a",
+    "citation": "arbeidsmiljøloven § 3-2 første ledd bokstav a",
+    "law_text": [
+      "at arbeidstaker gjøres kjent med ulykkes- og helsefarer som kan være forbundet med arbeidet, og at arbeidstaker får den opplæring, øvelse og instruksjon som er nødvendig"
+    ],
+    "requirement": "Handboka viser at de ansatte får kjennskap til farene i arbeidet og nødvendig opplæring, øvelse og instruksjon.",
+    "evidence": [
+      "opplæring i farer",
+      "instrukser",
+      "introduksjon av nyansatte"
+    ],
+    "applies_when": null,
+    "url": "https://lovdata.no/lov/2005-06-17-62/§3-2"
+  },
+  {
+    "id": "hms-19",
+    "chunk_id": "LOV-2005-06-17-62/§3-2",
+    "point": "(1) b",
+    "citation": "arbeidsmiljøloven § 3-2 første ledd bokstav b",
+    "law_text": [
+      "at arbeidstaker som har til oppgave å lede eller kontrollere andre arbeidstakere har nødvendig kompetanse til å føre kontroll med at arbeidet blir utført på en helse- og sikkerhetsmessig forsvarlig måte"
+    ],
+    "requirement": "Handboka viser at ledere og kontrollører har nødvendig HMS-kompetanse.",
+    "evidence": [
+      "kompetansekrav til ledere",
+      "lederopplæring i HMS",
+      "kontroll av arbeidet"
+    ],
+    "applies_when": null,
+    "url": "https://lovdata.no/lov/2005-06-17-62/§3-2"
+  },
+  {
+    "id": "hms-20",
+    "chunk_id": "LOV-2005-06-17-62/§3-2",
+    "point": "(1) c",
+    "citation": "arbeidsmiljøloven § 3-2 første ledd bokstav c",
+    "law_text": [
+      "sakkyndig bistand når dette er nødvendig for å gjennomføre lovens krav"
+    ],
+    "requirement": "Handboka viser når og hvordan sakkyndig bistand hentes inn.",
+    "evidence": [
+      "bruk av bedriftshelsetjeneste eller ekstern rådgiver",
+      "kriterier for ekstern hjelp",
+      "kontaktpersoner"
+    ],
+    "applies_when": null,
+    "url": "https://lovdata.no/lov/2005-06-17-62/§3-2"
+  },
+  {
+    "id": "hms-21",
+    "chunk_id": "LOV-2005-06-17-62/§3-2",
+    "point": "(2)",
+    "citation": "arbeidsmiljøloven § 3-2 andre ledd",
+    "law_text": [
+      "skal arbeidsgiver sørge for at tilfredsstillende personlig verneutstyr stilles til arbeidstakers rådighet, at arbeidstaker gis opplæring i bruken av utstyret og at det tas i bruk"
+    ],
+    "requirement": "Handboka viser at nødvendig verneutstyr stilles til rådighet, at de ansatte læres opp i bruken og at det brukes.",
+    "evidence": [
+      "oversikt over verneutstyr",
+      "opplæring i bruk",
+      "kontroll av at utstyret brukes"
+    ],
+    "applies_when": null,
+    "url": "https://lovdata.no/lov/2005-06-17-62/§3-2"
+  },
+  {
+    "id": "hms-22",
+    "chunk_id": "LOV-2005-06-17-62/§3-2",
+    "point": "(3)",
+    "citation": "arbeidsmiljøloven § 3-2 tredje ledd",
+    "law_text": [
+      "Hvis det skal utføres arbeid som kan innebære særlig fare for liv eller helse, skal det utarbeides en skriftlig instruks om hvordan arbeidet skal utføres og hvilke sikkerhetstiltak som skal iverksettes."
+    ],
+    "requirement": "Handboka har skriftlige instrukser for arbeid med særlig fare for liv eller helse, med sikkerhetstiltak.",
+    "evidence": [
+      "skriftlig instruks",
+      "sikkerhetstiltak",
+      "liste over farlig arbeid"
+    ],
+    "applies_when": {
+      "special_danger": true,
+      "note": "Gjelder bare når virksomheten har arbeid som kan innebære særlig fare for liv eller helse."
+    },
+    "url": "https://lovdata.no/lov/2005-06-17-62/§3-2"
+  },
+  {
+    "id": "hms-23",
+    "chunk_id": "LOV-2005-06-17-62/§2A-6",
+    "point": "(1)",
+    "citation": "arbeidsmiljøloven § 2A-6 første ledd",
+    "law_text": [
+      "Virksomheter som jevnlig sysselsetter minst fem arbeidstakere, plikter å ha rutiner for intern varsling."
+    ],
+    "requirement": "Handboka har rutiner for intern varsling om kritikkverdige forhold.",
+    "evidence": [
+      "varslingsrutine",
+      "fremgangsmåte for varsling",
+      "saksbehandling av varsler"
+    ],
+    "applies_when": null,
+    "url": "https://lovdata.no/lov/2005-06-17-62/§2A-6"
+  },
+  {
+    "id": "hms-24",
+    "chunk_id": "LOV-2005-06-17-62/§3-3",
+    "point": "(1)",
+    "citation": "arbeidsmiljøloven § 3-3 første ledd",
+    "law_text": [
+      "Arbeidsgiver plikter å knytte virksomheten til en bedriftshelsetjeneste godkjent av Arbeidstilsynet når risikoforholdene i virksomheten tilsier det."
+    ],
+    "requirement": "Handboka viser at behovet for bedriftshelsetjeneste er vurdert, og at den er knyttet til virksomheten der risikoen krever det.",
+    "evidence": [
+      "vurdering av behov",
+      "avtale med bedriftshelsetjeneste",
+      "godkjent av Arbeidstilsynet"
+    ],
+    "applies_when": null,
+    "url": "https://lovdata.no/lov/2005-06-17-62/§3-3"
+  },
+  {
+    "id": "hms-25",
+    "chunk_id": "LOV-2005-06-17-62/§3-5",
+    "point": "(1)",
+    "citation": "arbeidsmiljøloven § 3-5 første ledd",
+    "law_text": [
+      "Arbeidsgiver skal gjennomgå opplæring i helse-, miljø- og sikkerhetsarbeid."
+    ],
+    "requirement": "Handboka viser at arbeidsgiveren og ledelsen har gjennomgått HMS-opplæring.",
+    "evidence": [
+      "HMS-kurs for ledere",
+      "dokumentert opplæring",
+      "oppfriskning"
+    ],
+    "applies_when": null,
+    "url": "https://lovdata.no/lov/2005-06-17-62/§3-5"
+  },
+  {
+    "id": "hms-26",
+    "chunk_id": "LOV-2005-06-17-62/§4-3",
+    "point": "(1), (5)",
+    "citation": "arbeidsmiljøloven § 4-3 første og femte ledd",
+    "law_text": [
+      "Arbeidet skal organiseres, planlegges og gjennomføres slik at de psykososiale arbeidsmiljøfaktorene i virksomheten er fullt forsvarlige ut fra hensynet til arbeidstakernes helse, sikkerhet og velferd.",
+      "Arbeidstaker skal ikke utsettes for trakassering, herunder seksuell trakassering, eller annen utilbørlig opptreden."
+    ],
+    "requirement": "Handboka viser hvordan det psykososiale arbeidsmiljøet ivaretas og hvordan trakassering forebygges og håndteres.",
+    "evidence": [
+      "psykososial kartlegging",
+      "varsling om trakassering",
+      "rutine for konflikter",
+      "arbeidsmengde og støtte"
+    ],
+    "applies_when": null,
+    "url": "https://lovdata.no/lov/2005-06-17-62/§4-3"
+  },
+  {
+    "id": "hms-27",
+    "chunk_id": "LOV-2005-06-17-62/§5-1",
+    "point": "(1)",
+    "citation": "arbeidsmiljøloven § 5-1 første ledd",
+    "law_text": [
+      "Arbeidsgiver skal sørge for registrering av alle personskader som oppstår under utførelse av arbeid. Det samme gjelder sykdom som antas å ha sin grunn i arbeidet eller forholdene på arbeidsplassen."
+    ],
+    "requirement": "Handboka viser at personskader og arbeidsrelatert sykdom registreres.",
+    "evidence": [
+      "skademelding",
+      "register over personskader",
+      "registrering av arbeidsrelatert sykdom"
+    ],
+    "applies_when": null,
+    "url": "https://lovdata.no/lov/2005-06-17-62/§5-1"
+  },
+  {
+    "id": "hms-28",
+    "chunk_id": "LOV-2005-06-17-62/§6-1",
+    "point": "(1)",
+    "citation": "arbeidsmiljøloven § 6-1 første ledd",
+    "law_text": [
+      "Ved hver virksomhet som går inn under loven, skal det velges verneombud."
+    ],
+    "requirement": "Handboka viser at det er valgt verneombud og hvilken rolle det har.",
+    "evidence": [
+      "navn på verneombud",
+      "valg av verneombud",
+      "verneombudets oppgaver"
+    ],
+    "applies_when": null,
+    "url": "https://lovdata.no/lov/2005-06-17-62/§6-1"
+  },
+  {
+    "id": "hms-29",
+    "chunk_id": "LOV-2005-06-17-62/§7-1",
+    "point": "(1)",
+    "citation": "arbeidsmiljøloven § 7-1 første ledd",
+    "law_text": [
+      "I virksomhet hvor det jevnlig sysselsettes minst 30 arbeidstakere, skal det være arbeidsmiljøutvalg, der arbeidsgiveren, arbeidstakerne og bedriftshelsetjenesten er representert."
+    ],
+    "requirement": "Handboka viser at det er et arbeidsmiljøutvalg med representanter for arbeidsgiver, arbeidstakere og bedriftshelsetjenesten.",
+    "evidence": [
+      "AMU med sammensetning",
+      "møteplan",
+      "representasjon fra bedriftshelsetjenesten"
+    ],
+    "applies_when": {
+      "min_employees": 30,
+      "note": "Krav fra 30 arbeidstakere. Mellom 10 og 30 bare når en av partene krever det (ikke vurdert her)."
+    },
+    "url": "https://lovdata.no/lov/2005-06-17-62/§7-1"
+  }
+]

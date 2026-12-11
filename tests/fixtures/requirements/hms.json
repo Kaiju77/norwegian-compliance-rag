@@ -1,0 +1,11 @@
+[
+  {"id": "t-01", "chunk_id": "T/§1", "point": "(1)", "citation": "testloven § 1 første ledd",
+   "law_text": ["Arbeidsgiver skal ha rutiner."], "requirement": "Handboka viser rutiner.",
+   "evidence": ["rutine", "ansvar"], "applies_when": null, "url": "https://example.test/§1"},
+  {"id": "t-02", "chunk_id": "T/§1", "point": "(2)", "citation": "testloven § 1 andre ledd",
+   "law_text": ["Virksomhet med minst 30 ansatte skal ha utvalg."], "requirement": "Handboka viser utvalg.",
+   "evidence": ["utvalg", "møter"], "applies_when": {"min_employees": 30, "note": "Fra 30 ansatte."}, "url": "https://example.test/§1"},
+  {"id": "t-03", "chunk_id": "T/§2", "point": "(1)", "citation": "testloven § 2",
+   "law_text": ["skriftlig instruks"], "requirement": "Handboka har instrukser.",
+   "evidence": ["instruks", "sikkerhetstiltak"], "applies_when": {"special_danger": true, "note": "Bare ved farlig arbeid."}, "url": "https://example.test/§2"}
+]
