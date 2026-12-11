@@ -144,6 +144,30 @@ Turn the chosen paragraphs into a list of individual, checkable requirements, ea
 
 Compare keyword search (BM25), Norwegian embeddings and a hybrid of both, and report hit rate and MRR on both test sets. Needs Kai's approval for any new library or model download.
 
+**Design (2026-12-11):** two parts. 4a uses only the standard library and is built first. 4b needs Kai's approval.
+
+*The two test sets:*
+- **Law questions:** each question in `testsets/questions.jsonl` is searched against all 91,570 chunks. A hit is a retrieved chunk whose id, with any `#n` part suffix removed, is in `relevant_ids`. `not_covered` questions are left out of hit rate and MRR. For them the report gives the top score, which item 5 can use to set a "not covered" threshold.
+- **Requirements → handbook:** each of the 29 requirements in `requirements/hms.json` is used as a query (`requirement` + `evidence` phrases) against the passages of handbooks A, B and C (the text under each heading that carries an id such as `B-4.1`, up to the next heading, is one passage with that id). A hit is a passage listed in that requirement's `passages` on the answer sheet. Requirements that are `missing` or `not_applicable` are left out, because they have nothing to find.
+- Metrics: hit@1, hit@5, hit@10 and MRR@10, given for each split (`dev`, `test`) and language for the questions, and for each handbook for the requirements. Tuning is done on `dev` only, and `test` is reported but never tuned on.
+
+*4a: keyword search and the scoring harness (standard library only):*
+- `rag/text.py`: `tokenize(text)` lowercases, splits on letters and digits (keeping æøå and `§`-references such as `10-6` as tokens), and drops a short Norwegian/English stopword list. `stem(token)` is a light Norwegian suffix stripper (‑ene, ‑ane, ‑er, ‑en, ‑et, ‑a, ‑e…; minimum stem length 4), so "arbeidstakere" and "arbeidstaker" match. It is kept small and tested on word pairs.
+- `rag/bm25.py`: `BM25Index(docs, k1=1.2, b=0.75)` with an inverted index, `search(query, k) -> list[(id, score)]`, and `save(path)`/`load(path)` (gzip JSON in `data/`).
+- Document text for the law index is `short_title` + `paragraph` + `paragraph_title` + `chapter` + `text`, so a query that names a § or a law ("aml. § 10-6") can match.
+- `rag/handbooks.py`: `split_passages(markdown)` returns `(passage_id, heading, text)` for every heading with an id (skipping passages with no body text), using the heading pattern in `rag/testsets.py`.
+- `rag/evaluate.py`: `score(ranked_ids_per_query, relevant_per_query, ks=(1,5,10))` returns hit@k and MRR. `law_runs(search_fn, questions)` and `handbook_runs(search_fn, reqs, sheets)` build the runs. Any retriever with a `search(query, k)` method can be scored.
+- `scripts/build_bm25.py` builds `data/bm25_law.json.gz`. `scripts/evaluate_retrieval.py --method bm25 [--split dev|test|all]` prints one table and writes `data/results/<method>.json`. The numbers are also added to a committed `docs/RESULTS.md` (date, method, metric table), so every change has published scores (VISION point 4).
+- Tests on fixture chunks and a tiny handbook: tokenizer and stemmer, BM25 ranking order on a toy corpus, metric arithmetic on hand-worked cases, part-suffix matching and passage splitting.
+
+*4b: embeddings and hybrid (needs Kai's approval of the library and model download):*
+- `rag/embed.py` wraps the embedding model behind `encode(texts) -> list[vector]`. The model is the only part that uses a new library. Vectors are stored as a numpy `.npy` file in `data/` (numpy is already installed), and search is a cosine top‑k.
+- Long chunks are cut into windows of the model's maximum length with overlap. A chunk's score is its best window, which handles the 2,139 chunks over 400 words (longest 11,849).
+- Hybrid: reciprocal rank fusion of BM25 and embeddings (`1/(60+rank)`, summed). A weighted variant is tried on `dev` only.
+- `scripts/build_embeddings.py` runs in the background on CPU and can resume after a stop.
+
+**Done when:** 4a: tests pass and `docs/RESULTS.md` has the BM25 row for both test sets. 4b: the embedding and hybrid rows are added, and the method that item 5 will use is chosen from `dev` scores.
+
 ### 5. Gap check and answering with citations (designed after item 4)
 
 For each requirement, find the matching handbook passages and judge covered / partly / missing, with citations on both sides. Score it against the answer sheets. Needs Kai's choice of language model first (see VISION "Still open").
