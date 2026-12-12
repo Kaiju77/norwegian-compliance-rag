@@ -1,0 +1,246 @@
+"use strict";
+
+const byId = id => document.getElementById(id);
+const labels = {
+  missing: "Mangler", partial: "Delvis", error: "Feil",
+  covered: "Dekket", not_applicable: "Gjelder ikke"
+};
+const order = Object.keys(labels);
+let examples = [], running = false, report, asking = false;
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+async function api(path, body) {
+  let response, data;
+  try {
+    response = await fetch("/api/" + path, body ? {
+      method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)
+    } : {});
+    data = await response.json();
+  } catch {
+    throw new Error("Ingen kontakt med den lokale serveren. Kontroller at den kjører.");
+  }
+  if (!response.ok) throw new Error(data.error);
+  return data;
+}
+
+for (const tab of ["gap", "ask"]) {
+  byId(tab + "Tab").onclick = () => {
+    for (const id of ["gap", "ask"]) {
+      byId(id).hidden = id !== tab;
+      byId(id + "Tab").setAttribute("aria-pressed", String(id === tab));
+    }
+  };
+}
+
+api("examples").then(data => {
+  examples = data.examples;
+  for (const e of examples) {
+    byId("source").add(new Option("Syntetisk eksempel " + e.id + " · " + e.name, e.id));
+  }
+}).catch(e => byId("gapError").textContent = e.message);
+
+byId("source").onchange = () => {
+  const e = examples.find(item => item.id === byId("source").value);
+  byId("upload").hidden = byId("file").disabled = byId("company").disabled = Boolean(e);
+  byId("synthetic").hidden = !e;
+  byId("name").value = e ? e.name : "";
+  byId("employees").value = e ? e.employees : "";
+  byId("danger").value = e ? (e.special_danger ? "yes" : "no") : "";
+};
+
+byId("file").onchange = () => {
+  byId("filename").textContent = byId("file").files[0]?.name || "Ingen fil valgt";
+};
+
+function readFile(file) {
+  if (!file || file.size > 2 * 1024 * 1024) throw new Error("Velg en fil på høyst 2 MB.");
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(",")[1]);
+    reader.onerror = () => reject(new Error("Kan ikke lese filen."));
+    reader.readAsDataURL(file);
+  });
+}
+
+function showLaw(box, chunk) {
+  box.replaceChildren(element("h3", chunk.citation), element("p", chunk.text, "text"));
+  if (/^https:\/\/(www\.)?lovdata\.no\//i.test(chunk.url)) {
+    const link = element("a", "Åpne i Lovdata ↗");
+    link.href = chunk.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    box.append(link);
+  }
+}
+
+function finding(f) {
+  const row = element("details", null, "finding " + f.status);
+  row.dataset.status = f.status;
+  const summary = element("summary");
+  const badge = element("span", labels[f.status], "badge");
+  const description = element("span", f.requirement);
+  description.append(element("small", f.citation));
+  if (f.expected && f.expected !== f.status) {
+    description.append(element("strong", "Fasit: " + labels[f.expected], "expected"));
+  }
+  summary.append(badge, description);
+  const panel = element("div", null, "columns detail");
+  const law = element("div");
+  law.append(element("h3", f.citation));
+  for (const excerpt of f.law_text) law.append(element("blockquote", excerpt));
+  const full = element("div", "Henter lovtekst …");
+  law.append(full);
+  const book = element("div");
+  book.append(element("h3", "Vurdering"), element("p", f.error || f.reason, "text"));
+  for (const flag of f.flags) {
+    book.append(element("p", flag === "no valid passage cited" ? "Ingen gyldige utdrag ble oppgitt." : flag, "warning"));
+  }
+  if (f.dropped.length) book.append(element("p", "Ukjente utdrag utelatt: " + f.dropped.join(", "), "warning"));
+  for (const p of f.passages) {
+    const title = p.heading.startsWith(p.id + " ") ? p.heading : (p.id + " " + p.heading).trim();
+    book.append(element("h3", "Håndbok · " + title), element("p", p.text, "text"));
+  }
+  panel.append(law, book);
+  row.append(summary, panel);
+  row.ontoggle = async () => {
+    if (!row.open || full.dataset.loaded) return;
+    full.dataset.loaded = "true";
+    try {
+      showLaw(full, await api("chunk/" + encodeURIComponent(f.chunk_id)));
+    } catch (e) {
+      full.textContent = e.message;
+      delete full.dataset.loaded;
+    }
+  };
+  return row;
+}
+
+for (const status of order) byId("filter").add(new Option(labels[status], status));
+function filterRows() {
+  const filter = byId("filter").value;
+  for (const row of byId("rows").children) row.hidden = Boolean(filter && row.dataset.status !== filter);
+  byId("empty").hidden = running || Boolean(document.querySelector(".finding:not([hidden])"));
+}
+byId("filter").onchange = filterRows;
+
+function render(job) {
+  const rows = byId("rows");
+  for (const f of job.findings.slice(rows.childElementCount)) {
+    const next = Array.from(rows.children).find(row => order.indexOf(row.dataset.status) > order.indexOf(f.status));
+    rows.insertBefore(finding(f), next || null);
+  }
+  filterRows();
+  byId("counts").replaceChildren();
+  for (const status of order) {
+    const count = job.findings.filter(f => f.status === status).length;
+    if (status === "error" && !count) continue;
+    const item = element("div", labels[status], status);
+    item.prepend(element("b", count));
+    byId("counts").append(item);
+  }
+  const prefix = {queued: "I kø", running: "Analyserer", done: "Ferdig", error: "Avbrutt"};
+  byId("progress").textContent = prefix[job.status] + " · " + job.progress + " av " + job.total + " krav";
+  byId("meter").max = job.total;
+  byId("meter").value = job.progress;
+  if (job.scores) {
+    const percent = n => n.toLocaleString("nb-NO", {style: "percent", maximumFractionDigits: 1});
+    byId("scores").textContent = "Andel riktige vurderinger: " + percent(job.scores.accuracy)
+      + " · Andel avvik funnet: " + percent(job.scores.gap_recall);
+  }
+}
+
+function waiting() {
+  byId("wait").textContent = !asking ? "" : running ?
+    "Gapanalysen pågår. Spørsmålet venter på tur." : "Søker i lovene …";
+}
+
+byId("analysis").onsubmit = async event => {
+  event.preventDefault();
+  byId("run").disabled = true;
+  byId("actions").hidden = true;
+  byId("gapError").textContent = "";
+  try {
+    const example = byId("source").value;
+    const company = {name: byId("name").value.trim(), employees: byId("employees").valueAsNumber,
+                     special_danger: byId("danger").value === "yes"};
+    const file = byId("file").files[0];
+    if (!example && !file) throw new Error("Velg en håndbok.");
+    if (!example && (!company.name || !byId("analysis").checkValidity())) {
+      throw new Error("Fyll ut navn, antall ansatte (heltall) og om det er særlig fare for liv eller helse.");
+    }
+    const body = example ? {example} : {company, filename: file.name, file: await readFile(file)};
+    const {job} = await api("gap", body);
+    running = true;
+    report = null;
+    byId("report").hidden = false;
+    byId("progress").textContent = "Starter analysen …";
+    byId("counts").replaceChildren();
+    byId("meter").value = 0;
+    byId("title").textContent = (example ? "Syntetisk eksempel " + example + " · " : "") + company.name;
+    byId("rows").replaceChildren();
+    byId("filter").value = byId("scores").textContent = "";
+    byId("report").scrollIntoView();
+    while (running) {
+      const data = await api("gap/" + job);
+      render(data);
+      if (data.status === "error") throw new Error(data.error);
+      if (data.status === "done") {
+        report = data.report;
+        break;
+      }
+      await new Promise(resolve => setTimeout(resolve, 1000));
+    }
+  } catch (e) {
+    byId("gapError").textContent = e.message;
+    byId("gapError").scrollIntoView({block: "nearest"});
+  } finally {
+    running = false;
+    byId("actions").hidden = !report;
+    byId("run").disabled = false;
+    waiting();
+    filterRows();
+  }
+};
+
+byId("download").onclick = () => {
+  const link = element("a");
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2)], {type: "application/json"}));
+  link.download = "gapanalyse.json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+byId("print").onclick = () => window.print();
+
+byId("questionForm").onsubmit = async event => {
+  event.preventDefault();
+  const button = event.currentTarget.querySelector("button");
+  asking = button.disabled = true;
+  waiting();
+  byId("askError").textContent = "";
+  const answer = byId("answer");
+  answer.replaceChildren();
+  const question = byId("question").value;
+  try {
+    const result = await api("ask", {question});
+    answer.append(element("h2", result.question), element("p",
+      result.not_covered ? "Kildene dekker ikke spørsmålet" : result.answer, "text"));
+    for (const citation of result.citations) {
+      const row = element("details");
+      const box = element("div", null, "detail");
+      showLaw(box, citation);
+      row.append(element("summary", citation.citation), box);
+      answer.append(row);
+    }
+  } catch (e) {
+    byId("askError").textContent = e.message;
+  } finally {
+    asking = button.disabled = false;
+    waiting();
+  }
+};

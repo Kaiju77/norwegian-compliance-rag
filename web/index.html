@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HMS-kontroll</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <strong class="brand"><svg viewBox="0 0 32 36" width="32" height="36" aria-hidden="true">
+    <path d="M3 3h19l7 7v23H3Z" fill="none" stroke="currentColor" stroke-width="2.5"/>
+    <path d="M9 18l5 5 10-11" stroke="#6fe3c7" stroke-width="3" fill="none"/>
+  </svg> HMS-kontroll</strong>
+  <nav aria-label="Velg verktøy">
+    <button aria-pressed="true" id="gapTab">Gapanalyse</button>
+    <button aria-pressed="false" id="askTab">Spør om loven</button>
+  </nav>
+  <span class="local">Kjører lokalt</span>
+</div></header>
+<main class="wrap">
+<section id="gap">
+  <div id="setup">
+    <h1>Gapanalyse</h1>
+    <p>Sammenlign HMS-håndboken med krav i arbeidsmiljøloven og internkontrollforskriften.</p>
+    <form id="analysis" class="card" novalidate>
+      <div class="columns">
+        <div>
+          <h2>Håndbok</h2>
+          <label>Velg kilde
+            <select id="source"><option value="">Egen fil</option></select>
+          </label>
+          <label id="upload">Last opp håndbok
+            <span class="picker">
+              <input id="file" type="file" required accept=".txt,.md,.docx">
+              <span>Velg fil</span><span id="filename">Ingen fil valgt</span>
+            </span>
+            <small>Word (.docx), .md eller .txt · Maks 2 MB</small>
+          </label>
+          <p id="synthetic" hidden>Syntetisk eksempel med oppdiktet virksomhet. Rapporten sammenlignes med fasiten.</p>
+        </div>
+        <fieldset id="company">
+          <legend>Virksomhet</legend>
+          <label>Navn<input required id="name" maxlength="200" autocomplete="organization"></label>
+          <div class="pair">
+            <label>Antall ansatte<input type="number" min="0" required id="employees"></label>
+            <label>Særlig fare for liv eller helse?
+              <select id="danger" required>
+                <option value="">Velg</option><option value="yes">Ja</option><option value="no">Nei</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="bar action">
+        <small>Håndboken blir på denne maskinen.</small>
+        <button class="primary" id="run">Kjør gapanalyse</button>
+      </div>
+    </form>
+  </div>
+  <p role="alert" id="gapError"></p>
+  <section id="report" hidden>
+    <div class="bar">
+      <h1 id="title"></h1>
+      <div id="actions" hidden>
+        <button id="download">Last ned rapport</button>
+        <button id="print">Skriv ut</button>
+      </div>
+    </div>
+    <p id="progress" role="status"></p>
+    <progress id="meter"></progress>
+    <div id="counts"></div>
+    <strong id="scores"></strong>
+    <p>Vurderingene kommer fra en språkmodell og må kontrolleres.</p>
+    <div class="bar filters">
+      <h2>Lovkrav</h2>
+      <label>Vis <select id="filter"><option value="">Alle statuser</option></select></label>
+    </div>
+    <div id="rows"></div>
+    <p id="empty" hidden>Ingen krav med denne statusen.</p>
+  </section>
+</section>
+<section id="ask" hidden>
+  <h1>Spør om loven</h1>
+  <p>Still et spørsmål på bokmål, nynorsk eller engelsk. Søket omfatter alle lover og forskrifter i samlingen.</p>
+  <form class="card" id="questionForm" novalidate>
+    <label>Spørsmål<textarea rows="3" id="question" required maxlength="4000"
+      placeholder="Hvor mange timer kan den alminnelige arbeidstiden være per uke?"></textarea></label>
+    <button class="primary">Still spørsmål</button>
+  </form>
+  <p role="status" id="wait"></p><p role="alert" id="askError"></p>
+  <div id="answer"></div>
+</section>
+</main>
+</body>
+</html>
