@@ -30,8 +30,8 @@ It sets itself apart from generic "chat with your documents" tools in four ways:
 
 - 2026-12-11: Embeddings run locally on open models, free: the `sentence-transformers` library with NbAiLab nb-sbert-base and BAAI bge-m3, compared against keyword search (BM25).
 
-## Still open
+- 2026-12-12: The answers and gap judgments come from an open model run locally through Ollama, on Kai's PC (Intel Arc B580 GPU, 12 GB), free. Use the best model the machine can handle. The model stays swappable, so a paid API run can be added later as a comparison.
 
-- Which language model generates the answers: a hosted API (costs money, sends text abroad unless EU-hosted) or an open model run locally or in Norway/EU. To be asked before the answering step is built.
+## Still open
 - Whether it will ever be put on the internet as a public demo (needs Kai's yes).
 - Interface: web page, Teams/Slack bot, or both.

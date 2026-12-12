@@ -64,3 +64,47 @@ The handbook set has no dev/test split (it is small and was not tuned on; only f
 Top score for `not_covered` questions with bge-m3: max 0.63; answerable questions: min 0.54. The ranges still overlap, so "not covered" must be judged in item 5, not by a score cut-off alone.
 
 **Choice for item 5 (from dev scores):** law search uses **bge-m3 alone**. Handbook passage search uses **hybrid-bge-m3** (equal weight): it finds every passage within the top 10 and needs only the one embedding model. Weak spot: English questions (dev hit@10 0.667).
+
+## 2026-12-12 - Gap check and answering (item 5), qwen3.5:9b through Ollama
+
+Model: qwen3.5:9b (Q4, Intel Arc B580 via Vulkan, thinking off, temperature 0, num_ctx 8192). Gap check: hybrid-bge-m3 passage search, top 8 shown. Answering: bge-m3 law search, top 8 chunks shown. First-pass prompts for the gap check were not tuned (A scored 100% on the first run). Answer prompt was changed twice on dev (see PLAN item 5).
+
+Gap check against the answer sheets (applicable requirements only; gap = partial or missing):
+
+| handbook | n | accuracy | gap recall | gap precision | passage precision | passage recall | errors | time |
+|---|---|---|---|---|---|---|---|---|
+| A (tuned on) | 29 | 1.000 | 1.000 (7/7) | 1.000 | 0.806 | 0.853 | 0 | 619 s* |
+| B (tuned on) | 27 | 0.852 | 1.000 (23/23) | 0.920 | 0.867 | 0.765 | 0 | 115 s |
+| C (held out, never tuned) | 29 | 0.793 | 0.778 (7/9) | 0.700 | 0.806 | 0.935 | 0 | 130 s |
+
+*A ran while another model trial shared the GPU; alone it is about 2 minutes per handbook (about 1.5 s per requirement).
+
+Confusion (gold row, predicted column: covered / partial / missing):
+
+| | A | B | C |
+|---|---|---|---|
+| gold covered | 22 / 0 / 0 | 2 / 2 / 0 | 17 / 2 / 1 |
+| gold partial | 0 / 7 / 0 | 0 / 9 / 1 | 2 / 6 / 0 |
+| gold missing | - | 0 / 1 / 12 | 0 / 1 / 0 |
+
+Reading: no gap on A or B is missed; on held-out C two of the nine gaps are called covered, which is the error that matters for a compliance tool.
+
+Answers to law questions, `dev` split (70 questions: 60 answerable, 10 not_covered):
+
+| group | n | not_covered precision | not_covered recall | citation hit | citation precision |
+|---|---|---|---|---|---|
+| all | 70 | 0.750 | 0.900 | 0.767 | 0.384 |
+| nb | 42 | 1.000 | 0.833 | 0.833 | 0.381 |
+| nn | 14 | 0.667 | 1.000 | 0.667 | 0.400 |
+| en | 14 | 0.500 | 1.000 | 0.667 | 0.381 |
+
+Run time 458 s for 70 questions (6.5 s each). Citation hit = a cited id (without `#n`) is in `relevant_ids`; the ceiling is bge-m3 hit@8 on these questions (about 0.8). Citation precision counts every cited chunk, and the model often cites a related chunk besides the right one. `test` run once at the end (2026-12-12, 30 questions, 198 s, final prompt, no tuning after):
+
+| group | n | answerable | not_covered precision | not_covered recall | citation hit | citation precision |
+|---|---|---|---|---|---|---|
+| test all | 30 | 25 | 1.000 | 1.000 | 0.880 | 0.490 |
+| test nb | 18 | 15 | 1.000 | 1.000 | 0.933 | 0.517 |
+| test nn | 6 | 5 | 1.000 | 1.000 | 1.000 | 0.667 |
+| test en | 6 | 5 | 1.000 | 1.000 | 0.600 | 0.273 |
+
+Prompt iterations on dev (answers): first prompt: not_covered precision 0.455 / recall 1.000, citation hit 0.700, citation precision 0.259 (it refused 12 answerable questions and cited many chunks). Final prompt (cite only 2-3 chunks, ids without brackets): the table above.

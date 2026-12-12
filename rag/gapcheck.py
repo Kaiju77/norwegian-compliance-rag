@@ -1,0 +1,99 @@
+"""Gap check: judge each HMS requirement against a handbook's passages (PLAN item 5a).
+
+No network: the model is a ``complete_json(system, user) -> dict`` callable and
+the searcher is any object with ``search(query, k) -> [(passage_id, score)]``.
+"""
+
+from rag.embed import EmbeddingIndex, Hybrid
+from rag.bm25 import BM25Index
+from rag.evaluate import requirement_query
+from rag.handbooks import split_passages
+from rag.llm import ask_checked
+from rag.requirements import applies
+
+STATUSES = ("covered", "partial", "missing")
+MAX_PASSAGE_CHARS = 1500
+
+SYSTEM = (
+    "Du er en nøyaktig HMS-revisor. Du vurderer om utdrag fra en HMS-håndbok oppfyller ett lovkrav. "
+    "Svar bare med JSON: {\"status\": \"covered\"|\"partial\"|\"missing\", \"passages\": [id, ...], "
+    "\"reason\": \"én setning på bokmål\"}. "
+    "covered = kravet er oppfylt i sin helhet; partial = noe av kravet mangler; "
+    "missing = utdragene oppfyller ikke kravet. "
+    "I \"passages\" skal du bare ta med id-ene til utdragene som faktisk viser at kravet er oppfylt "
+    "(tom liste ved missing). Bruk bare id-er fra utdragene du får."
+)
+
+
+def handbook_searcher(encoder, passages):
+    """Hybrid-bge-m3 at equal weight (PLAN item 4 choice) over [(id, heading, text)]."""
+    items = [(pid, f"{heading} {text}") for pid, heading, text in passages]
+    return Hybrid([BM25Index(items), EmbeddingIndex.from_items(encoder, items)])
+
+
+def build_prompt(req, shown):
+    """shown: list of (passage_id, heading, text)."""
+    parts = "\n\n".join(f"[{pid}] {heading}\n{text[:MAX_PASSAGE_CHARS]}" for pid, heading, text in shown)
+    return (
+        f"Lovkrav ({req['citation']}): {' … '.join(req['law_text'])}\n"
+        f"Hva håndboka må vise: {req['requirement']}\n"
+        f"Se etter: {', '.join(req['evidence'])}\n\n"
+        f"Utdrag fra håndboka:\n{parts}"
+    )
+
+
+def _check(reply):
+    if reply.get("status") not in STATUSES:
+        return f"status {reply.get('status')!r} is not one of {STATUSES}"
+    if not isinstance(reply.get("passages", []), list):
+        return "passages is not a list"
+    return None
+
+
+def judge_requirement(req, shown, complete_json):
+    """Returns the finding for one requirement (without not_applicable handling)."""
+    finding = {
+        "req_id": req["id"], "chunk_id": req["chunk_id"], "point": req["point"],
+        "citation": req["citation"], "url": req["url"], "law_text": list(req["law_text"]),
+        "shown": [pid for pid, _, _ in shown],
+    }
+    reply, error = ask_checked(complete_json, SYSTEM, build_prompt(req, shown), _check)
+    if reply is None:
+        return {**finding, "status": "error", "passages": [], "reason": "", "error": error,
+                "dropped": [], "flags": []}
+    headings = {pid: h for pid, h, _ in shown}
+    given = [str(p).strip().strip("[]").strip() for p in reply.get("passages", [])]
+    valid, dropped = [], []
+    for p in given:
+        if p in headings and p not in valid:
+            valid.append(p)
+        elif p not in headings:
+            dropped.append(p)
+    status, flags = reply["status"], []
+    if status == "missing":
+        valid = []
+    elif not valid:
+        status = "partial"
+        flags.append("no valid passage cited")
+    return {**finding, "status": status, "passages": [{"id": p, "heading": headings[p]} for p in valid],
+            "reason": str(reply.get("reason", "")), "dropped": dropped, "flags": flags}
+
+
+def check_handbook(markdown, company, reqs, searcher, complete_json, k=8):
+    """Returns {'company', 'findings': [...]} with one finding per requirement."""
+    passages = split_passages(markdown)
+    by_id = {pid: (pid, h, t) for pid, h, t in passages}
+    findings = []
+    for req in reqs:
+        if not applies(req, company):
+            findings.append({
+                "req_id": req["id"], "chunk_id": req["chunk_id"], "point": req["point"],
+                "citation": req["citation"], "url": req["url"], "law_text": list(req["law_text"]),
+                "status": "not_applicable", "passages": [], "reason": "", "shown": [],
+                "dropped": [], "flags": [],
+            })
+            continue
+        hits = searcher.search(requirement_query(req), k)
+        shown = [by_id[pid] for pid, _ in hits if pid in by_id]
+        findings.append(judge_requirement(req, shown, complete_json))
+    return {"company": company, "findings": findings}

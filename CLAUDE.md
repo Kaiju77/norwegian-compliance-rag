@@ -11,7 +11,7 @@ Read `docs/VISION.md`, `docs/PLAN.md` and `docs/HANDOFF.md` first.
 
 | Path | What it is | Rule of thumb |
 |---|---|---|
-| `rag/` | The library: ingest, retrieval, answering | No network calls inside; scripts do the I/O |
+| `rag/` | The library: ingest, retrieval, gap check, answering | No calls to outside services; the local model server (Ollama) is reached only through `rag/llm.py`, and everything else gets a `complete_json` callable. Scripts do the I/O |
 | `scripts/` | Command-line entry points | Thin wrappers around `rag/` |
 | `tests/` | unittest tests; `tests/fixtures/` holds small sample law files | Every module gets tests on fixtures, never on the full dataset |
 | `testsets/` | Hand-made test questions, three synthetic handbooks and their answer sheets | Committed to git, cannot be rebuilt. Never tune to the `test` split. Check with `python scripts/check_testsets.py` |

@@ -201,6 +201,49 @@ Decisions inside item 4a:
 
 For each requirement, find the matching handbook passages and judge covered / partly / missing, with citations on both sides. Score it against the answer sheets. Needs Kai's choice of language model first (see VISION "Still open").
 
+**Design (2026-12-12):** Kai chose a local open model through Ollama (VISION 2026-12-12). Two parts: 5a gap check (the showpiece, built first), 5b answering law questions.
+
+*Model choice (trial 2026-12-12):* three models that fit the 12 GB B580 were given the 85 applicable requirement/handbook pairs, each with its gold passages plus filler passages, and asked for covered / partial / missing (thinking off, temperature 0). This tests the judgment only, not retrieval.
+
+| model | right (of 85) | speed |
+|---|---|---|
+| qwen3.5:9b | 77 | 60 tok/s |
+| gemma4:12b | 72 | 60 tok/s |
+| ministral-3:14b | 62 | 26 tok/s (does not fit fully on the GPU) |
+
+qwen3.5:9b is the default. All runs go through one `--model` flag, so any Ollama model (or a paid API later) can be scored the same way. The trial looked at all three handbooks once to pick a model; prompt tuning after this uses A and B only (below).
+
+*Shared: the model client.*
+- `rag/llm.py`: `OllamaChat(model, url="http://localhost:11434", num_ctx=8192)` with `complete_json(system, user) -> dict` (stdlib `urllib`, `format: "json"`, temperature 0). It records the model name and Ollama's token counts. Everything else takes a `complete_json` callable, so tests use a fake model. The CLAUDE.md rule "no network calls inside `rag/`" becomes "no calls to outside services; the local model server is passed in".
+- One retry if the answer is not valid JSON or not in the allowed shape; after that the result is `status: "error"`, which is never silently counted as right.
+
+*5a: gap check.*
+- `rag/gapcheck.py`: `check_handbook(markdown, company, reqs, searcher, complete_json, k=8) -> report`. For each requirement: if `applies(req, company)` is false → `not_applicable` without asking the model. Otherwise search the passages with hybrid-bge-m3 (item 4 choice; hit@5 0.958, hit@10 1.000, so top 8 is shown) using `requirement_query(req)`, show the model the law citation, `law_text`, `requirement`, `evidence` and the 8 passages with their ids, and ask for `{"status", "passages", "reason"}` with `reason` in Bokmål.
+- Traceability: each finding carries `req_id`, `chunk_id`, `citation`, `url`, the `law_text` excerpts and the cited passage ids with their headings. Passage ids that the model gives but were not shown are dropped and counted. A `covered`/`partial` finding with no valid passage id becomes `partial` with a flag, so no "covered" finding exists without a passage to click.
+- Scoring, `rag/evaluate.py` `gap_scores(report, sheet)`: status accuracy over applicable requirements, a 3×3 confusion table, and recall and precision for gaps (a finding of `partial` or `missing`, against the sheet's), because missing a gap is the worst error for a compliance tool. Passage citation precision and recall against the sheet's `passages` for covered/partial.
+- `scripts/gap_check.py --handbook A|B|C|all [--model] [--k]` prints the report (one line per requirement: status, §, passage ids, reason) and writes `data/results/gap_<model>_<handbook>.json`; with an answer sheet present it prints the scores. Results go into `docs/RESULTS.md`.
+- No dev/test split exists for handbooks. Rule from now on: prompt wording is tuned only on A and B; C is the held-out handbook and is reported but never tuned on.
+
+*5b: answering law questions.*
+- `rag/answer.py`: `answer_question(question, searcher, chunks_by_id, complete_json, k=8)`. Search all chunks with bge-m3 (item 4 choice), show the model the top 8 chunks with an id, citation line (law short title, §, ledd) and text, and ask for `{"answer", "sources": [ids], "not_covered": bool}`. The answer is in the question's language, uses only the sources, and says so when they don't cover it. Sources not in the shown set are dropped; an answer with no valid source becomes `not_covered`.
+- Scoring on `dev` only while building, `test` reported once at the end: not_covered precision and recall (the 15 not_covered questions), citation hit (a cited id, without `#n`, is in `relevant_ids`) and citation precision. Answer wording is checked by a person, not a model: a TESTING-NOTES line asks the tester to read 10 answers against their reference answers.
+- `scripts/ask.py "spørsmål"` prints the answer with its citations and lovdata.no links. `scripts/evaluate_answers.py --split dev|test [--model]` writes `data/results/answers_<model>.json` and prints the table.
+
+*Tests:* fake `complete_json` returning fixed and broken JSON; prompt contains citation, law text and passage ids; not_applicable skips the model; unknown passage ids dropped; covered with no passage downgraded; retry then error; gap_scores and answer scores on hand-worked cases; `OllamaChat` request body built correctly (no server needed).
+
+**Done when:** tests pass; `gap_check.py --handbook all` and `evaluate_answers.py --split dev` run end to end on the GPU; scores for both are in `docs/RESULTS.md`; TESTING-NOTES has lines for reading five gap findings against the handbook and lovdata.no, and for reading 10 answers.
+
+**Built 2026-12-12:** `rag/llm.py` (OllamaChat, `ask_checked` with one retry), `rag/gapcheck.py`, `rag/answer.py`, `gap_scores` and `answer_scores` in `rag/evaluate.py`, and scripts `gap_check.py`, `evaluate_answers.py`, `ask.py`. CLAUDE.md rule for `rag/` updated. 17 new tests (93 in all). Scores are in `docs/RESULTS.md`: gap accuracy A 1.000, B 0.852, C (held out) 0.793; gap recall 1.000 / 1.000 / 0.778; dev answers not_covered precision 0.750 / recall 0.900, citation hit 0.767. `--split test` has not been run. Left: no model comparison run yet (ministral-3:14b and gemma4:12b can be scored with `--model`); English and nynorsk answers are the weakest groups; citation precision (0.384) is low because the model cites a related chunk beside the right one.
+
+Decisions inside item 5:
+1. Passage and chunk text shown to the model is cut at 1500 characters (passages) and 1800 characters (law chunks) so 8 of them fit in `num_ctx` 8192.
+2. The model's ids are stripped of whitespace and `[ ]` before checking against the shown ids (the model sometimes copies the brackets from the prompt).
+3. The answer prompt was tuned on dev only, in three steps (cite at most two or three chunks; ids written exactly as shown, without brackets). Its first version cited too many chunks and refused 12 answerable questions (not_covered precision 0.455, citation precision 0.259). The gap prompt was not changed after the first run.
+4. Scoring details not in the design: gap accuracy counts `error` as wrong; passage precision/recall are micro-averaged over requirements that are covered or partial on the sheet (a requirement judged `missing` cites nothing, so it lowers recall); citation precision is over all ids cited on answerable questions; `not_covered` precision/recall treat an `error` answer as not saying not_covered.
+5. `special_danger` defaults to true for handbooks (the answer sheets have no such field), as `applies` already does.
+6. Answer results are written per split: `data/results/answers_<model>_<split>.json`, so a later `test` run does not overwrite the dev run.
+7. Run times: gap check about 2 minutes per handbook (about 1.5 s per requirement), dev answers 7.5 minutes for 70 questions. These were measured with nothing else using the GPU, except handbook A (619 s), which shared the GPU with another model trial.
+
 ### 6. Simple web interface (designed after item 5)
 
 Upload a handbook, get a gap report, and click any finding to see both the § and the handbook passage. A question box is included too.
