@@ -71,6 +71,15 @@ class LlmTests(unittest.TestCase):
 
 
 class GapCheckTests(unittest.TestCase):
+    def test_progress_includes_skipped_requirements_without_changing_report(self):
+        reply = {"status": "missing", "passages": [], "reason": "Ingen treff"}
+        seen = []
+        report = check_handbook(HANDBOOK, {"employees": 10}, REQS, FakeSearcher(), Fake(reply),
+                                k=2, on_finding=seen.append)
+        self.assertEqual(report, self.run_check(reply)[0])
+        self.assertEqual(seen, report["findings"])
+        self.assertEqual(len(seen), len(REQS))
+
     def run_check(self, *replies, employees=10):
         fake = Fake(*replies)
         report = check_handbook(HANDBOOK, {"employees": employees}, REQS, FakeSearcher(), fake, k=2)

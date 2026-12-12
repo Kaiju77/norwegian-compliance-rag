@@ -7,7 +7,7 @@ the searcher is any object with ``search(query, k) -> [(passage_id, score)]``.
 from rag.embed import EmbeddingIndex, Hybrid
 from rag.bm25 import BM25Index
 from rag.evaluate import requirement_query
-from rag.handbooks import split_passages
+from rag.handbooks import split_any
 from rag.llm import ask_checked
 from rag.requirements import applies
 
@@ -93,9 +93,9 @@ def judge_requirement(req, shown, complete_json):
             "reason": str(reply.get("reason", "")), "dropped": dropped, "flags": flags}
 
 
-def check_handbook(markdown, company, reqs, searcher, complete_json, k=8):
+def check_handbook(markdown, company, reqs, searcher, complete_json, k=8, on_finding=None):
     """Returns {'company', 'findings': [...]} with one finding per requirement."""
-    passages = split_passages(markdown)
+    passages = split_any(markdown)
     by_id = {pid: (pid, h, t) for pid, h, t in passages}
     findings = []
     for req in reqs:
@@ -106,8 +106,10 @@ def check_handbook(markdown, company, reqs, searcher, complete_json, k=8):
                 "status": "not_applicable", "passages": [], "reason": not_applicable_reason(req, company), "shown": [],
                 "dropped": [], "flags": [],
             })
-            continue
-        hits = searcher.search(requirement_query(req), k)
-        shown = [by_id[pid] for pid, _ in hits if pid in by_id]
-        findings.append(judge_requirement(req, shown, complete_json))
+        else:
+            hits = searcher.search(requirement_query(req), k)
+            shown = [by_id[pid] for pid, _ in hits if pid in by_id]
+            findings.append(judge_requirement(req, shown, complete_json))
+        if on_finding is not None:
+            on_finding(findings[-1])
     return {"company": company, "findings": findings}
