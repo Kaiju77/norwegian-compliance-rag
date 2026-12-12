@@ -19,6 +19,8 @@ SYSTEM = (
     "Bruk bare kilder som selv sier det svaret ditt sier. "
     "I \"sources\" tar du bare med id-ene til kildene (høyst to eller tre) som svaret ditt faktisk bygger på, "
     "skrevet nøyaktig som foran hver kilde, men uten hakeparentesene. "
+    "Kildene er norsk lov. Spør spørsmålet om et annet lands regler, eller om forholdene i én bestemt bedrift, "
+    "dekker kildene det ikke. "
     "Hvis kildene ikke inneholder svaret, sett not_covered til true, la sources være tom, "
     "og si i answer at kildene ikke dekker spørsmålet. Ikke gjett og ikke bruk kunnskap utenfor kildene."
 )
@@ -36,6 +38,23 @@ LANGUAGE_LINES = {
 }
 RRF_K = 60
 SEARCH_DEPTH = 50
+# Core laws (VISION 2026-12-12): arbeidsmiljøloven and internkontrollforskriften.
+CORE_DOCS = ("LOV-2005-06-17-62", "FOR-1996-12-06-1127")
+CORE_SLOTS = 3
+
+
+def prefer_core(hits, k, slots=CORE_SLOTS, core_docs=CORE_DOCS):
+    """Top k of ranked [(id, score)], with up to ``slots`` places kept for the best core-law chunks.
+
+    Order stays the search order, so a core chunk only moves up, never past a better one.
+    """
+    is_core = lambda i: i.split("/")[0] in core_docs
+    keep = {i for i, _ in [h for h in hits if is_core(h[0])][:slots]}
+    for i, _ in hits:
+        if len(keep) >= k:
+            break
+        keep.add(i)
+    return [h for h in hits if h[0] in keep][:k]
 
 
 def citation_line(chunk):
@@ -82,16 +101,18 @@ def _check(reply):
     return None
 
 
-def answer_question(question, searcher, chunks_by_id, complete_json, k=8, rewrite=True):
-    """``rewrite``: for nynorsk and English questions, also search a Bokmål rewrite and fuse."""
+def answer_question(question, searcher, chunks_by_id, complete_json, k=8, rewrite=True, core=True):
+    """``rewrite``: for nynorsk and English questions, also search a Bokmål rewrite and fuse.
+    ``core``: keep CORE_SLOTS of the k places for the core laws (``prefer_core``)."""
     language = detect_language(question)
     search_query = None
     if rewrite and language != "nb":
         search_query = rewrite_query(question, complete_json)
     if search_query:
-        hits = fuse([searcher.search(question, SEARCH_DEPTH), searcher.search(search_query, SEARCH_DEPTH)], k)
+        hits = fuse([searcher.search(question, SEARCH_DEPTH), searcher.search(search_query, SEARCH_DEPTH)], SEARCH_DEPTH)
     else:
-        hits = searcher.search(question, k)
+        hits = searcher.search(question, SEARCH_DEPTH)
+    hits = prefer_core(hits, k) if core else hits[:k]
     shown = [chunks_by_id[i] for i, _ in hits if i in chunks_by_id]
     shown_ids = [c["id"] for c in shown]
     base = {"question": question, "language": language, "search_query": search_query, "shown": shown_ids}

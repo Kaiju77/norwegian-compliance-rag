@@ -32,6 +32,8 @@ It sets itself apart from generic "chat with your documents" tools in four ways:
 
 - 2026-12-12: The answers and gap judgments come from an open model run locally through Ollama, on Kai's PC (Intel Arc B580 GPU, 12 GB), free. Use the best model the machine can handle. The model stays swappable, so a paid API run can be added later as a comparison.
 
+- 2026-12-12: Law search favours the core laws (arbeidsmiljøloven and internkontrollforskriften) over sector regulations that say similar things, so the general rule is found first. Other laws are still searched and can still be cited.
+
 ## Still open
 - Whether it will ever be put on the internet as a public demo (needs Kai's yes).
 - Interface: web page, Teams/Slack bot, or both.

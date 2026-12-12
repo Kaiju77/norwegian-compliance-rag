@@ -273,3 +273,20 @@ class BracketTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CoreLawTests(unittest.TestCase):
+    def test_core_slots_keep_order(self):
+        from rag.answer import prefer_core
+        hits = [("S/§1", .9), ("S/§2", .8), ("A/§5", .7), ("S/§3", .6), ("A/§6", .5), ("A/§7", .4)]
+        self.assertEqual(prefer_core(hits, 3, slots=2, core_docs=("A",)), [("S/§1", .9), ("A/§5", .7), ("A/§6", .5)])
+
+    def test_no_core_chunks_means_plain_top_k(self):
+        from rag.answer import prefer_core
+        hits = [("S/§1", .9), ("S/§2", .8), ("S/§3", .7)]
+        self.assertEqual(prefer_core(hits, 2, core_docs=("A",)), hits[:2])
+
+    def test_many_core_chunks_fill_normally(self):
+        from rag.answer import prefer_core
+        hits = [("A/§1", .9), ("A/§2", .8), ("S/§1", .7), ("A/§3", .6)]
+        self.assertEqual(prefer_core(hits, 3, slots=2, core_docs=("A",)), hits[:3])

@@ -123,3 +123,20 @@ Answers, `dev` (same 70 questions; test not run again). New: the answer prompt e
 Run time 589 s (8.4 s per question; the rewrite adds a call for nn/en). The rewrite helped nynorsk; English citation hit did not move. Citation precision is still low: the model still cites sector paragraphs (skipsarbeidsloven, household-work regulation) beside the general one.
 
 Gap check: two stricter prompt rules (cite every helping passage; `covered` only if the duty is met in general) were tried on B and lowered accuracy (0.704, then 0.778 with the first rule removed), so the prompt is unchanged. A and B rerun with the final code: same scores as before (A 1.000, B 0.852). `not_applicable` findings now carry a reason. C was not rerun (prompt unchanged).
+
+## 2026-12-12 - Core-law preference (VISION 2026-12-12), qwen3.5:9b
+
+Law search keeps 3 of the 8 places for the best chunks from arbeidsmiljøloven and internkontrollforskriften (from the top 50, search order kept). Measured first on dev search alone (answerable questions, original question only, hit@8): none 49/60; reserve 1/2/3/4 places 54/57/59/59; score bonus 0.01/0.02/0.05/0.08 → 51/57/58/59. Reserve 3 chosen: best hit with about 3 core chunks per 8, leaving 5 places for other laws.
+
+Answers, `dev` (70 questions; test not run again), with one prompt rule added (questions about another country or one company are not covered by the sources):
+
+| group | n | not_covered precision | not_covered recall | citation hit | citation precision | language match |
+|---|---|---|---|---|---|---|
+| all | 70 | 1.000 | 0.900 | 0.933 | 0.492 | 1.000 |
+| nb | 42 | 1.000 | 0.833 | 0.944 | 0.494 | 1.000 |
+| nn | 14 | 1.000 | 1.000 | 0.917 | 0.520 | 1.000 |
+| en | 14 | 1.000 | 1.000 | 0.917 | 0.458 | 1.000 |
+
+Before this step: 0.900 / 0.900 / 0.800 / 0.388. Without the new prompt rule, core places alone gave citation hit 0.900 but answered the Denmark holiday question from Norwegian law. Run time 584 s.
+
+**Caveat:** every relevant id in the dev and test questions is in these two documents (the test set was built on them, VISION 2026-12-11), so these scores reward the preference more than questions about other laws would. Questions outside the core laws still get 5 of 8 places.

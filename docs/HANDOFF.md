@@ -2,6 +2,7 @@
 
 ## Where things stand
 
+- 2026-12-12: law search keeps 3 of 8 places for arbeidsmiljøloven and internkontrollforskriften (VISION 2026-12-12). Dev answers: citation hit 0.933, not_covered precision 1.000, language match 1.000 (RESULTS.md). 104 tests pass.
 - 2026-12-12: fixes after the item 5 read-through are built (PLAN item 5, "Fixes after testing"); 101 tests pass. Answers are now in the question's language (dev 1.000, was 0.714), keep conditions, and nynorsk/English questions are also searched with a Bokmål rewrite. The gap check prompt is unchanged (stricter rules lowered B); `not_applicable` findings now give a reason.
 - 2026-12-12: PLAN item 5 is built and scored with qwen3.5:9b, run locally through Ollama on the Arc B580 GPU (VISION 2026-12-12); 93 tests pass. Gap check: every gap found in A and B, 7 of 9 in held-out C (two gaps judged covered). Answers, test split: not_covered 5/5, citation hit 0.88, citation precision 0.49 (cites extra chunks); English is weakest.
 - 2026-12-12: PLAN item 4 is done. Embedding builds are complete in `data/emb_nb_sbert/` and `data/emb_bge_m3/` (git-ignored; a rebuild takes about 14 h on CPU). All five methods are scored in `docs/RESULTS.md`. Chosen for item 5: bge-m3 for law search (dev MRR 0.62 against 0.22 for BM25) and hybrid-bge-m3 for handbook passages (every passage within the top 10). 76 tests pass.
@@ -11,8 +12,8 @@
 ## Next
 
 - Run the two recheck lines in TESTING-NOTES (Ollama must be running: `ollama serve` or the tray app). The two older item 5 lines stay unticked; their findings are answered by the rechecks or listed as weaknesses.
-- Biggest open problem: law search misses the general paragraph when many sector regulations say similar things (weekly hours: aml. § 10-4 not in the top 8). A fix would favour the core laws (arbeidsmiljøloven, internkontrollforskriften) in search; needs a design and Kai's yes, since it decides which laws count as general.
-- Known weaknesses: nynorsk answers mix in Bokmål forms; sector paragraphs cited beside the general one (citation precision 0.39); English search; gap hms-09/hms-21 judgments on B.
+- Run the core-law TESTING-NOTES line (needs Ollama; Codex's sandbox can't reach it, so run it here or by hand).
+- Known weaknesses: nynorsk answers mix in Bokmål forms; sector paragraphs still sometimes cited beside the general one (citation precision 0.49); q059 (a question about one company) still answered; gap hms-09/hms-21 judgments on B.
 - Then PLAN item 6 (web interface).
 
 ## Known loose ends

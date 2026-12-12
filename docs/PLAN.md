@@ -267,6 +267,14 @@ Decisions inside the fixes:
 10. Point 6 dropped: both stricter gap rules lowered B accuracy (0.852 → 0.704 / 0.778), mostly by turning `missing` into `partial`.
 11. The `not_applicable` reason is built in code from `applies_when`, not by the model.
 
+**Core-law preference (design 2026-12-12, VISION 2026-12-12):** the weekly-hours question fails because aml. § 10-4 is not in the top 8; sector regulations that repeat it rank higher. `rag/answer.py` re-ranks the search's top 50: chunks whose document is in `CORE_DOCS` (LOV-2005-06-17-62 arbeidsmiljøloven, FOR-1996-12-06-1127 internkontrollforskriften) are favoured. Two forms are measured on dev search only (hit@8, no model): (a) reserve r of the 8 slots for the best core chunks, (b) add a bonus b to their score. The best on dev is built, with `--no-core` to switch it off; then dev answers are rerun. Caveat for the scores: 83 of the 83 relevant ids in dev are in these two documents, so the test set rewards this choice more than real use would; RESULTS.md says so. Not_covered precision must not fall.
+
+**Built 2026-12-12:** `prefer_core` in `rag/answer.py` with 3 reserved places (`CORE_DOCS`, `CORE_SLOTS`), `--no-core` on `ask.py` and `evaluate_answers.py`, 3 tests (104 in all). Dev: citation hit 0.800 → 0.933, citation precision 0.388 → 0.492, not_covered precision 0.900 → 1.000. The weekly-hours answer now builds on aml. § 10-4.
+
+Decisions:
+12. Reserve places rather than a score bonus: same hit at 3 places, fewer core chunks crowding out other laws (2.9 of 8 against 4.8 for bonus 0.08).
+13. Added one answer-prompt rule after the first dev run: questions about another country's rules or about one company are not covered. Without it, the Denmark holiday question (q056) was answered from Norwegian ferieloven. q059 (about Kafé Eksempel AS) is still answered from general law.
+
 ### 6. Simple web interface (designed after item 5)
 
 Upload a handbook, get a gap report, and click any finding to see both the § and the handbook passage. A question box is included too.

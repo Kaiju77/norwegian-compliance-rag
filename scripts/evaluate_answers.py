@@ -38,6 +38,7 @@ def main():
     p.add_argument("--model", default="qwen3.5:9b")
     p.add_argument("--k", type=int, default=8)
     p.add_argument("--no-rewrite", action="store_true", help="do not rewrite nn/en questions for search")
+    p.add_argument("--no-core", action="store_true", help="do not keep places for the core laws")
     p.add_argument("--limit", type=int, default=None)
     args = p.parse_args()
 
@@ -53,7 +54,7 @@ def main():
     results = []
     for i, q in enumerate(questions, start=1):
         res = answer_question(q["question"], searcher, chunks, llm.complete_json, k=args.k,
-                              rewrite=not args.no_rewrite)
+                              rewrite=not args.no_rewrite, core=not args.no_core)
         res["id"] = q["id"]
         results.append(res)
         flag = "NOT_COVERED" if res["not_covered"] else ",".join(res["sources"])
@@ -83,7 +84,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     safe = args.model.replace(":", "-").replace("/", "-")
     with open(out / f"answers_{safe}_{args.split}.json", "w", encoding="utf-8") as f:
-        json.dump({"model": args.model, "split": args.split, "k": args.k, "rewrite": not args.no_rewrite, "scores": scores,
+        json.dump({"model": args.model, "split": args.split, "k": args.k, "rewrite": not args.no_rewrite, "core": not args.no_core, "scores": scores,
                    "seconds": round(time.time() - t0, 1), "tokens": [llm.prompt_tokens, llm.output_tokens],
                    "results": results}, f, ensure_ascii=False, indent=1)
 
