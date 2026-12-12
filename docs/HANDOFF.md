@@ -13,7 +13,7 @@
 
 - 2026-12-12: all rechecks and the core-law line were run live and pass (TESTING-NOTES). The two older item 5 lines stay unticked; their findings are answered by the rechecks or listed as weaknesses.
 - Known weaknesses: nynorsk answers mix in Bokmål forms; sector paragraphs still sometimes cited beside the general one (citation precision 0.49); answers sometimes carry an exception from one ledd over to the next (q081: says the 3–6 month notice periods can be shortened by agreement); q059 (a question about one company) still answered; gap hms-09/hms-21 judgments on B.
-- Next: design PLAN item 6 (web interface) in the main session.
+- Next: PLAN item 6 (web interface) is designed (2026-12-12). Uploads: .docx, .md, .txt, no PDF (VISION 2026-12-12). Build handed to Codex in worktree `../rag-project-web` (branch `web-interface`).
 
 ## Known loose ends
 

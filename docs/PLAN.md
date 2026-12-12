@@ -279,6 +279,35 @@ Decisions:
 
 Upload a handbook, get a gap report, and click any finding to see both the § and the handbook passage. A question box is included too.
 
+**Design (2026-12-12):** one local web page, served from Kai's PC on `127.0.0.1` only (nothing reaches the internet; a public demo needs Kai's yes, VISION "Still open"). Standard library only: `http.server.ThreadingHTTPServer`, one HTML file with plain JavaScript and CSS, no build step, no new package. User-facing text in Bokmål.
+
+*The page, two tabs:*
+1. **Gapanalyse** (opens first). Choose a file or one of the three example handbooks (labelled "Syntetisk eksempel"). Fill in the company: name, number of employees, "særlig fare for liv eller helse" (yes/no); for an example these come from its answer sheet. Press "Kjør gapanalyse". A progress line counts requirements (n of 29); findings appear as they are judged (about 2 minutes in all).
+   - Top: counts per status (dekket / delvis / mangler / gjelder ikke) and a one-line note that the judgments come from a language model and must be checked.
+   - A list, one row per requirement: status badge (colour plus word, so it reads without colour), the requirement sentence, the § citation. Filter by status; gaps first by default.
+   - Click a row → a detail panel with both sides: left, the law (citation, the `law_text` excerpts, the whole paragraph from the chunk, the lovdata.no link); right, the handbook passages the finding cites (id, heading, full text), and the model's reason. `not_applicable` shows its rule reason. Flags ("no valid passage cited", dropped ids) are shown, not hidden.
+   - For an example handbook: each row also shows the answer sheet's status where it disagrees, and the scores (accuracy, gap recall) are shown on top. This is the "quality shown, not claimed" point.
+   - "Last ned rapport" saves the report as JSON (the same shape `gap_check.py` writes) and "Skriv ut" gives a clean print view.
+2. **Spør om loven.** A question box (Bokmål, nynorsk or English). The answer, then its citations as a list; click one to see the paragraph text and the lovdata.no link. A `not_covered` answer is shown as "Kildene dekker ikke spørsmålet". Search goes over all laws, as `ask.py`.
+
+*Upload and passages:*
+- Accepted files (VISION 2026-12-12): `.md`, `.txt`, `.docx`; no PDF. A `.docx` is read with `zipfile` and `xml.etree` (paragraphs, and Heading 1–6 styles become `#` headings), so it needs no package. Max 2 MB.
+- `rag/handbooks.py` `split_any(markdown) -> [(id, heading, text)]`: if the text has the test sets' ids (B-4.1), use `split_passages` as now. Otherwise passages are made from headings: each heading's body gets an id from its position (`1`, `1.2`, `1.2.3`); a body longer than about 1,500 characters is cut at paragraph breaks into `1.2a`, `1.2b`. A text with no headings is cut into paragraphs of about 800 characters, ids `P1`, `P2`. Every passage keeps its id, heading and full text, so every cited id can be shown.
+- Uploaded handbooks and reports live in memory only, for as long as the server runs; nothing is written to disk unless the user downloads it.
+
+*Server, `rag/web.py` (logic) and `scripts/serve.py` (start-up):*
+- `scripts/serve.py [--port 8000] [--model qwen3.5:9b]` loads chunks, requirements, the bge-m3 encoder and the law index once (about 1 minute), checks that Ollama answers, then prints the address. Binds to `127.0.0.1` only.
+- Routes: `GET /` the page; `GET /api/examples`; `POST /api/gap` (file or example id, company) → job id; `GET /api/gap/<job>` → status, progress, findings so far, and scores for an example; `POST /api/ask` → the `answer_question` result plus each cited chunk's text; `GET /api/chunk/<id>` → paragraph text, citation, url.
+- Gap checks run in a background thread. One lock around the model, so a question and a gap check never use the GPU at once; a question asked during a gap check waits its turn and the page says so. `check_handbook` gets an optional `on_finding` callback for the progress; its results are otherwise unchanged.
+- Errors are shown in plain Bokmål on the page: Ollama not running, file not readable, no passages found, a finding with `status: error`.
+- Static files in `web/` (`index.html`, `app.js`, `style.css`). All model and file text is inserted as text, never as HTML.
+
+*Tests (no server, no model, no network):* `split_any` on headings, long bodies, no headings, test-set ids; `.docx` reading on a small fixture made in the test with `zipfile`; `on_finding` called once per requirement; the route handlers called directly with a fake model and fake searchers (gap job runs to the end, ask returns citations with text, unknown chunk id → 404, file too large → 400); bind address is `127.0.0.1`.
+
+**Done when:** tests pass; `python scripts/serve.py` starts, and in a browser: example B gives the same statuses as `gap_check.py --handbook B` with its scores; an uploaded `.docx` copy of handbook A without its ids gets a full report with clickable passages; the weekly-hours question gives 40 h with aml. § 10-4. TESTING-NOTES gets a line for this play-through. CLAUDE.md gets the run command.
+
+Not in this item: login, more than one user at a time, storing reports, PDF, English page text, hosting.
+
 ## Later ideas (not scheduled)
 
 - Show the version of the law in force on a given date.
