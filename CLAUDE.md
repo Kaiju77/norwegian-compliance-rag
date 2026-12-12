@@ -5,6 +5,7 @@ Read `docs/VISION.md`, `docs/PLAN.md` and `docs/HANDOFF.md` first.
 ## Run and test
 
 - Test: `python -m unittest`
+- Local web page: `python scripts/serve.py` (optional `--port 8000 --model qwen3.5:9b`). Run in the checkout with `data/chunks.jsonl`, `data/emb_bge_m3/`, cached bge-m3 and Ollama running with the model installed. Wait for `http://127.0.0.1:8000/`. Ctrl+C stops the server and clears uploaded handbooks and reports.
 - Build the chunk file: `python scripts/download_lovdata.py; python scripts/build_chunks.py`
 
 ## Layout
@@ -13,6 +14,7 @@ Read `docs/VISION.md`, `docs/PLAN.md` and `docs/HANDOFF.md` first.
 |---|---|---|
 | `rag/` | The library: ingest, retrieval, gap check, answering | No calls to outside services; the local model server (Ollama) is reached only through `rag/llm.py`, and everything else gets a `complete_json` callable. Scripts do the I/O |
 | `scripts/` | Command-line entry points | Thin wrappers around `rag/` |
+| `web/` | Local Bokmål page | Static files served by `rag/web.py`. Use text nodes for model and file content |
 | `tests/` | unittest tests; `tests/fixtures/` holds small sample law files | Every module gets tests on fixtures, never on the full dataset |
 | `testsets/` | Hand-made test questions, three synthetic handbooks and their answer sheets | Committed to git, cannot be rebuilt. Never tune to the `test` split. Check with `python scripts/check_testsets.py` |
 | `data/` | Downloaded and generated data | Git-ignored; can always be rebuilt from the scripts |

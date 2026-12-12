@@ -308,6 +308,15 @@ Upload a handbook, get a gap report, and click any finding to see both the § an
 
 Not in this item: login, more than one user at a time, storing reports, PDF, English page text, hosting.
 
+**Built 2026-12-13:** `python scripts/serve.py` serves the two Bokmål tabs on loopback. Findings stream into a filterable report via one-second polling. Law details are fetched when opened. The download keeps the CLI report shape, separate from display fields. Print includes every requirement and its status, regardless of the filter. The model and search use the existing item 5 code. 118 tests pass.
+
+1. Example company fields are read-only so the answer sheet always applies. Uploaded reports include the entered company name, use the filename as handbook id and have null scores.
+2. Uploads use base64 in JSON, UTF-8 for text (optional BOM), a 2 MiB file limit and a 16 MiB decompressed Word XML limit. Duplicate passage ids are rejected to keep citations unambiguous.
+3. Introductory text gets P ids. Skipped heading levels nest under the previous shallower heading. If no paragraph break fits, split at a line, word or character boundary.
+4. One lock covers a whole analysis or question, including search. Token counts are per job. The server holds reports in memory until exit. The local encoder loads offline.
+
+Live browser check with the adjacent checkout's data and local Ollama: B matched every status and score in the saved CLI report (accuracy 85.2%, gap recall 100%). The queued weekly-hours answer gave 40 hours and cited aml. § 10-4. A Word copy of A without ids returned 29 findings with clickable passages. The manual play-through remains open in TESTING-NOTES.
+
 ## Later ideas (not scheduled)
 
 - Show the version of the law in force on a given date.
