@@ -11,10 +11,9 @@
 
 ## Next
 
-- Run the two recheck lines in TESTING-NOTES (Ollama must be running: `ollama serve` or the tray app). The two older item 5 lines stay unticked; their findings are answered by the rechecks or listed as weaknesses.
-- Run the core-law TESTING-NOTES line (needs Ollama; Codex's sandbox can't reach it, so run it here or by hand).
-- Known weaknesses: nynorsk answers mix in Bokmål forms; sector paragraphs still sometimes cited beside the general one (citation precision 0.49); q059 (a question about one company) still answered; gap hms-09/hms-21 judgments on B.
-- Then PLAN item 6 (web interface).
+- 2026-12-12: all rechecks and the core-law line were run live and pass (TESTING-NOTES). The two older item 5 lines stay unticked; their findings are answered by the rechecks or listed as weaknesses.
+- Known weaknesses: nynorsk answers mix in Bokmål forms; sector paragraphs still sometimes cited beside the general one (citation precision 0.49); answers sometimes carry an exception from one ledd over to the next (q081: says the 3–6 month notice periods can be shortened by agreement); q059 (a question about one company) still answered; gap hms-09/hms-21 judgments on B.
+- Next: design PLAN item 6 (web interface) in the main session.
 
 ## Known loose ends
 
