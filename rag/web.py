@@ -39,8 +39,11 @@ def upload(body):
     if len(data) > MAX_FILE:
         raise ValueError(TOO_LARGE)
     try:
-        return read_docx(data) if ext == ".docx" else data.decode("utf-8-sig")
-    except Exception as e:
+        text = read_docx(data) if ext == ".docx" else data.decode("utf-8-sig")
+        if "\0" in text:
+            raise ValueError
+        return text
+    except ValueError as e:
         raise ValueError("Kan ikke lese filen. Bruk Word eller tekst i UTF-8.") from e
 
 

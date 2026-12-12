@@ -26,6 +26,11 @@ class HandbookTests(unittest.TestCase):
         self.assertEqual(split_any("x" * 801), [("P1", "", "x" * 800), ("P2", "", "x")])
         self.assertEqual(split_any(" \n"), [])
 
+    def test_short_paragraph_before_a_long_one(self):
+        block = "x" * 1450
+        self.assertEqual(split_any("# HMS\n" + "a" * 100 + "\n\n" + block),
+                         [("1a", "HMS", "a" * 100), ("1b", "HMS", block)])
+
     def test_word(self):
         data = io.BytesIO()
         with zipfile.ZipFile(data, "w") as z:

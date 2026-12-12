@@ -72,6 +72,7 @@ class RouteTests(unittest.TestCase):
 
     def test_invalid_inputs(self):
         for body in [upload(b"x" * (MAX_FILE + 1)), upload(b""), upload(b"\xff"), upload(b"x", "x.pdf"),
+                     upload(b"x\0x"), upload(b"# B-1 A\nA\n# B-1 B\nB"),
                      upload(b"x", "x.docx"), {"example": "../A"}, {"file": "!", "filename": "x.md"}]:
             self.assertEqual(self.app.route("POST", "/api/gap", body)[0], 400)
         self.assertEqual(self.app.route("POST", "/api/ask", {"question": " "})[0], 400)

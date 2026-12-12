@@ -32,7 +32,7 @@ def _parts(body, limit):
     while start + limit < len(body):
         end = start + limit
         for sep in ("\n\n", "\n", " "):
-            cut = body.rfind(sep, start + limit // 2, end + 1)
+            cut = body.rfind(sep, start, end + 1)
             if cut > start:
                 end = cut
                 break
