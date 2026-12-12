@@ -244,6 +244,29 @@ Decisions inside item 5:
 6. Answer results are written per split: `data/results/answers_<model>_<split>.json`, so a later `test` run does not overwrite the dev run.
 7. Run times: gap check about 2 minutes per handbook (about 1.5 s per requirement), dev answers 7.5 minutes for 70 questions. These were measured with nothing else using the GPU, except handbook A (619 s), which shared the GPU with another model trial.
 
+**Fixes after testing (design 2026-12-12):** the TESTING-NOTES read-through found: answers in Bokmål to nynorsk and English questions; sector rules (ships, household work) presented as the general rule, with their paragraphs cited; conditions dropped (written agreement); one English question refused because search never found the paragraph (aml. § 6-1 was not in the top 8); in the gap check, a `not_applicable` finding with no reason, a passage overlooked and a narrow passage taken as covering a general duty.
+
+*Answers (tuned on dev only; test is not run again):*
+1. `rag/language.py` `detect_language(text) -> "nb"|"nn"|"en"`: word lists (English function words; nynorsk markers such as ikkje, kva, korleis, eg, frå, berre, vere, dei, ein, eit, mykje, kor). Checked against the 100 labelled test questions (target: all right) in a unit test on a sample.
+2. The answer prompt ends with a line in the question's language: "Skriv svaret på bokmål." / "Skriv svaret på nynorsk." / "Write the answer in English." `scripts/evaluate_answers.py` adds a column: share of answers whose detected language equals the question's.
+3. Prompt rules added: give the general rule first, with its conditions; if a source is limited to a sector or group (ships, household work, a named industry), say so or leave it out, never present it as the general rule; cite only sources that state the rule the answer gives.
+4. Search for nynorsk and English questions: the model first rewrites the question as a Bokmål search query (one extra short call, JSON `{"query": "..."}`); the law search runs on both and fuses with reciprocal rank fusion (`Hybrid` logic, equal weight). Bokmål questions are searched as now. If the rewrite fails, the original question alone is used. Kept only if dev citation hit for nn/en rises without lowering nb.
+
+*Gap check (tuned on A and B only; C reported once after):*
+5. `not_applicable` findings get a reason from the rule, in Bokmål, e.g. "Gjelder bare virksomheter med minst 10 arbeidstakere (virksomheten har 4)."
+6. Prompt rules added: cite every passage that helps meet the requirement, not only the first; `covered` only if the handbook meets the duty in general, not just for one case or one group.
+Kept only if A and B accuracy and gap recall do not fall.
+
+*Done when:* tests pass; dev answers and gap A/B rerun with scores in RESULTS.md; C rerun once; a TESTING-NOTES recheck line for the answers and the gap findings.
+
+**Built 2026-12-12:** points 1-5 kept; point 6 dropped. `rag/language.py`, language line, prompt rules and the Bokmål rewrite for nn/en in `rag/answer.py` (`--no-rewrite` on both scripts), language match column, `not_applicable` reasons. 101 tests. Dev: language match 0.714 → 1.000, not_covered precision 0.750 → 0.900, citation hit 0.767 → 0.800 (nn 0.667 → 0.833). Gap A/B unchanged (1.000 / 0.852), so C was not rerun. Left: sector paragraphs are still cited beside the general one (citation precision 0.388); English search is still the weakest (hit 0.667); hms-09 and hms-21 (passage overlooked, narrow passage taken as covering) are not fixed.
+
+Decisions inside the fixes:
+8. English marker words that are also Norwegian (for, at, by, a) are left out of the detector's English list; it gets all 100 test questions and all 70 dev answers right.
+9. The rewrite is skipped for questions detected as Bokmål. Fusion is a small `fuse()` in `rag/answer.py` (two queries, one searcher), RRF k 60, depth 50.
+10. Point 6 dropped: both stricter gap rules lowered B accuracy (0.852 → 0.704 / 0.778), mostly by turning `missing` into `partial`.
+11. The `not_applicable` reason is built in code from `applies_when`, not by the model.
+
 ### 6. Simple web interface (designed after item 5)
 
 Upload a handbook, get a gap report, and click any finding to see both the § and the handbook passage. A question box is included too.

@@ -108,3 +108,18 @@ Run time 458 s for 70 questions (6.5 s each). Citation hit = a cited id (without
 | test en | 6 | 5 | 1.000 | 1.000 | 0.600 | 0.273 |
 
 Prompt iterations on dev (answers): first prompt: not_covered precision 0.455 / recall 1.000, citation hit 0.700, citation precision 0.259 (it refused 12 answerable questions and cited many chunks). Final prompt (cite only 2-3 chunks, ids without brackets): the table above.
+
+## 2026-12-12 - Fixes after testing (item 5), qwen3.5:9b
+
+Answers, `dev` (same 70 questions; test not run again). New: the answer prompt ends with a language line chosen by `rag/language.py`; rules against presenting sector rules as general and for keeping conditions; nynorsk and English questions are also searched with a Bokmål rewrite made by the model (fused by RRF). Language match = the answer's detected language equals the question's.
+
+| group | n | not_covered precision | not_covered recall | citation hit | citation precision | language match (before) |
+|---|---|---|---|---|---|---|
+| all | 70 | 0.900 (0.750) | 0.900 | 0.800 (0.767) | 0.388 (0.384) | 1.000 (0.714) |
+| nb | 42 | 1.000 | 0.833 | 0.833 | 0.402 | 1.000 (0.952) |
+| nn | 14 | 1.000 (0.667) | 1.000 | 0.833 (0.667) | 0.379 | 1.000 (0.429) |
+| en | 14 | 0.667 (0.500) | 1.000 | 0.667 | 0.348 | 1.000 (0.286) |
+
+Run time 589 s (8.4 s per question; the rewrite adds a call for nn/en). The rewrite helped nynorsk; English citation hit did not move. Citation precision is still low: the model still cites sector paragraphs (skipsarbeidsloven, household-work regulation) beside the general one.
+
+Gap check: two stricter prompt rules (cite every helping passage; `covered` only if the duty is met in general) were tried on B and lowered accuracy (0.704, then 0.778 with the first rule removed), so the prompt is unchanged. A and B rerun with the final code: same scores as before (A 1.000, B 0.852). `not_applicable` findings now carry a reason. C was not rerun (prompt unchanged).

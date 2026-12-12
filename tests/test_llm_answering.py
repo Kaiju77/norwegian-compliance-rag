@@ -183,9 +183,63 @@ class AnswerTests(unittest.TestCase):
         self.assertTrue(res["not_covered"])
         self.assertEqual(res["sources"], [])
 
+    def test_language_line_last_in_prompt(self):
+        for question, line in (("Hvor lenge varer permisjonen?", "Skriv svaret på bokmål."),
+                               ("Kor lenge varer permisjonen? Eg ikkje veit.", "Skriv svaret på nynorsk."),
+                               ("What is the notice period for an employee?", "Write the answer in English.")):
+            fake = Fake({"query": "oppsigelsestid"}, {"answer": "a", "sources": ["L/§1"], "not_covered": False})
+            answer_question(question, ChunkSearcher(), CHUNKS, fake)
+            self.assertTrue(fake.prompts[-1][1].endswith(line), question)
+
+    def test_bokmal_question_one_call_no_rewrite(self):
+        fake = Fake({"answer": "a", "sources": ["L/§1"], "not_covered": False})
+        res = answer_question("Hvor mange timer kan man arbeide?", ChunkSearcher(), CHUNKS, fake)
+        self.assertEqual(len(fake.prompts), 1)
+        self.assertIsNone(res["search_query"])
+
+    def test_english_question_rewrites_and_fuses(self):
+        seen = []
+
+        class Searcher:
+            def search(self, query, k=10):
+                seen.append(query)
+                if query == "What is the notice period for an employee?":
+                    return [("L/§1", 1.0), ("L/§3", 0.9)]
+                return [("L/§2#2", 1.0), ("L/§1", 0.9)]
+
+        fake = Fake({"query": "oppsigelsestid for arbeidstaker"},
+                    {"answer": "a", "sources": ["L/§2#2"], "not_covered": False})
+        res = answer_question("What is the notice period for an employee?", Searcher(), CHUNKS, fake, k=2)
+        self.assertEqual(len(fake.prompts), 2)
+        self.assertEqual(seen, ["What is the notice period for an employee?", "oppsigelsestid for arbeidstaker"])
+        self.assertEqual(res["search_query"], "oppsigelsestid for arbeidstaker")
+        self.assertEqual(res["shown"], ["L/§1", "L/§2#2"])  # L/§1 is in both lists, so it comes first
+        self.assertIn("bokmål", fake.prompts[0][0])
+
+    def test_failed_rewrite_falls_back_to_original(self):
+        fake = Fake({"x": 1}, {"x": 1}, {"answer": "a", "sources": ["L/§1"], "not_covered": False})
+        res = answer_question("What is the notice period for an employee?", ChunkSearcher(), CHUNKS, fake)
+        self.assertIsNone(res["search_query"])
+        self.assertEqual(res["status"], "ok")
+        self.assertEqual(res["shown"], ["L/§1", "L/§2#2"])
+
+    def test_rewrite_can_be_switched_off(self):
+        fake = Fake({"answer": "a", "sources": ["L/§1"], "not_covered": False})
+        res = answer_question("What is the notice period for an employee?", ChunkSearcher(), CHUNKS, fake,
+                              rewrite=False)
+        self.assertEqual(len(fake.prompts), 1)
+        self.assertIsNone(res["search_query"])
+
     def test_error(self):
         res = answer_question("q", ChunkSearcher(), CHUNKS, Fake({"x": 1}, {"x": 1}))
         self.assertEqual(res["status"], "error")
+
+
+class GapReasonTests(unittest.TestCase):
+    def test_not_applicable_has_reason(self):
+        res = check_handbook(HANDBOOK, {"employees": 4}, REQS, FakeSearcher(), Fake({"status": "missing", "passages": [], "reason": "x"}))
+        f = [x for x in res["findings"] if x["status"] == "not_applicable"][0]
+        self.assertEqual(f["reason"], "Gjelder bare virksomheter med minst 50 arbeidstakere (virksomheten har 4).")
 
 
 class AnswerScoreTests(unittest.TestCase):

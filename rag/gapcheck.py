@@ -31,6 +31,20 @@ def handbook_searcher(encoder, passages):
     return Hybrid([BM25Index(items), EmbeddingIndex.from_items(encoder, items)])
 
 
+def not_applicable_reason(req, company):
+    """Bokmål reason why a requirement does not apply to a company (mirrors requirements.applies)."""
+    rule = req.get("applies_when") or {}
+    reasons = []
+    if "min_employees" in rule and company.get("employees", 0) < rule["min_employees"]:
+        reasons.append(f"Gjelder bare virksomheter med minst {rule['min_employees']} arbeidstakere "
+                       f"(virksomheten har {company.get('employees', 0)}).")
+    if "special_danger" in rule and bool(company.get("special_danger", True)) != rule["special_danger"]:
+        reasons.append("Gjelder bare virksomheter med særlig fare for liv eller helse (virksomheten har ikke det)."
+                       if rule["special_danger"] else
+                       "Gjelder bare virksomheter uten særlig fare for liv eller helse (virksomheten har det).")
+    return " ".join(reasons)
+
+
 def build_prompt(req, shown):
     """shown: list of (passage_id, heading, text)."""
     parts = "\n\n".join(f"[{pid}] {heading}\n{text[:MAX_PASSAGE_CHARS]}" for pid, heading, text in shown)
@@ -89,7 +103,7 @@ def check_handbook(markdown, company, reqs, searcher, complete_json, k=8):
             findings.append({
                 "req_id": req["id"], "chunk_id": req["chunk_id"], "point": req["point"],
                 "citation": req["citation"], "url": req["url"], "law_text": list(req["law_text"]),
-                "status": "not_applicable", "passages": [], "reason": "", "shown": [],
+                "status": "not_applicable", "passages": [], "reason": not_applicable_reason(req, company), "shown": [],
                 "dropped": [], "flags": [],
             })
             continue

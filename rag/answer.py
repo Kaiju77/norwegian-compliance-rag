@@ -4,6 +4,7 @@ No network: ``complete_json(system, user) -> dict`` and ``searcher.search(query,
 are passed in.
 """
 
+from rag.language import detect_language
 from rag.llm import ask_checked
 
 MAX_CHUNK_CHARS = 1800
@@ -11,12 +12,30 @@ MAX_CHUNK_CHARS = 1800
 SYSTEM = (
     "Du svarer på spørsmål om norsk lovgivning, og du bruker bare kildene du får. "
     "Svar bare med JSON: {\"answer\": \"...\", \"sources\": [id, ...], \"not_covered\": true|false}. "
-    "Svar på samme språk som spørsmålet (bokmål, nynorsk eller engelsk). "
+    "Skriv svaret på språket som står i siste linje av meldingen. "
+    "Gi hovedregelen først, med vilkårene for den (for eksempel krav om skriftlig avtale). "
+    "Gjelder en kilde bare en sektor eller gruppe (for eksempel skip, husarbeid eller en bestemt næring), "
+    "si det tydelig eller la den ligge. Aldri presenter den som hovedregelen. "
+    "Bruk bare kilder som selv sier det svaret ditt sier. "
     "I \"sources\" tar du bare med id-ene til kildene (høyst to eller tre) som svaret ditt faktisk bygger på, "
     "skrevet nøyaktig som foran hver kilde, men uten hakeparentesene. "
     "Hvis kildene ikke inneholder svaret, sett not_covered til true, la sources være tom, "
     "og si i answer at kildene ikke dekker spørsmålet. Ikke gjett og ikke bruk kunnskap utenfor kildene."
 )
+
+REWRITE_SYSTEM = (
+    "Du hjelper et søk i norske lover. Skriv om spørsmålet som en kort søkesetning på bokmål, "
+    "med norske lovbegreper (for eksempel arbeidstaker, arbeidsgiver, oppsigelse, verneombud). "
+    "Svar bare med JSON: {\"query\": \"...\"}."
+)
+
+LANGUAGE_LINES = {
+    "nb": "Skriv svaret på bokmål.",
+    "nn": "Skriv svaret på nynorsk.",
+    "en": "Write the answer in English.",
+}
+RRF_K = 60
+SEARCH_DEPTH = 50
 
 
 def citation_line(chunk):
@@ -24,10 +43,33 @@ def citation_line(chunk):
     return f"{chunk.get('short_title') or chunk.get('doc_title', '')} {chunk.get('paragraph', '')}{part}".strip()
 
 
-def build_prompt(question, shown):
-    """shown: list of chunk dicts."""
+def build_prompt(question, shown, language=None):
+    """shown: list of chunk dicts. The last line names the language of the answer."""
     parts = "\n\n".join(f"[{c['id']}] {citation_line(c)}\n{c['text'][:MAX_CHUNK_CHARS]}" for c in shown)
-    return f"Spørsmål: {question}\n\nKilder:\n{parts}"
+    language = language or detect_language(question)
+    return f"Spørsmål: {question}\n\nKilder:\n{parts}\n\n{LANGUAGE_LINES[language]}"
+
+
+def _check_rewrite(reply):
+    q = reply.get("query")
+    if not isinstance(q, str) or not q.strip():
+        return "query is not a non-empty string"
+    return None
+
+
+def rewrite_query(question, complete_json):
+    """Bokmål search query for a nynorsk or English question, or None if the model fails."""
+    reply, _ = ask_checked(complete_json, REWRITE_SYSTEM, f"Spørsmål: {question}", _check_rewrite)
+    return reply["query"].strip() if reply else None
+
+
+def fuse(rankings, k, rrf_k=RRF_K):
+    """Reciprocal rank fusion of several [(id, score)] lists; returns the top k as [(id, score)]."""
+    fused = {}
+    for hits in rankings:
+        for rank, (i, _) in enumerate(hits, start=1):
+            fused[i] = fused.get(i, 0.0) + 1.0 / (rrf_k + rank)
+    return sorted(fused.items(), key=lambda t: -t[1])[:k]
 
 
 def _check(reply):
@@ -40,12 +82,20 @@ def _check(reply):
     return None
 
 
-def answer_question(question, searcher, chunks_by_id, complete_json, k=8):
-    hits = searcher.search(question, k)
+def answer_question(question, searcher, chunks_by_id, complete_json, k=8, rewrite=True):
+    """``rewrite``: for nynorsk and English questions, also search a Bokmål rewrite and fuse."""
+    language = detect_language(question)
+    search_query = None
+    if rewrite and language != "nb":
+        search_query = rewrite_query(question, complete_json)
+    if search_query:
+        hits = fuse([searcher.search(question, SEARCH_DEPTH), searcher.search(search_query, SEARCH_DEPTH)], k)
+    else:
+        hits = searcher.search(question, k)
     shown = [chunks_by_id[i] for i, _ in hits if i in chunks_by_id]
     shown_ids = [c["id"] for c in shown]
-    base = {"question": question, "shown": shown_ids}
-    reply, error = ask_checked(complete_json, SYSTEM, build_prompt(question, shown), _check)
+    base = {"question": question, "language": language, "search_query": search_query, "shown": shown_ids}
+    reply, error = ask_checked(complete_json, SYSTEM, build_prompt(question, shown, language), _check)
     if reply is None:
         return {**base, "status": "error", "answer": "", "sources": [], "not_covered": False,
                 "dropped": [], "error": error}
