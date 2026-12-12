@@ -4,11 +4,10 @@
 
 - 2026-12-12: PLAN item 4 is done. Embedding builds are complete in `data/emb_nb_sbert/` and `data/emb_bge_m3/` (git-ignored; a rebuild takes about 14 h on CPU). All five methods are scored in `docs/RESULTS.md`. Chosen for item 5: bge-m3 for law search (dev MRR 0.62 against 0.22 for BM25) and hybrid-bge-m3 for handbook passages (every passage within the top 10). 76 tests pass.
 - Items 1–3 are done (chunks, test sets, HMS requirement list); details are in PLAN.md.
-- The Codex tester was started on all open TESTING-NOTES lines on 2026-12-12; read its findings first.
+- 2026-12-12: all TESTING-NOTES lines passed (Codex, with the Lovdata links checked by Claude). Codex runs in a read-only sandbox, so it can't write the notes itself: copy its findings in.
 
 ## Next
 
-- Handle any TESTING-NOTES findings.
 - PLAN item 5: gap check and answering. Kai must choose the answering language model first (VISION "Still open"). A score cut-off cannot detect "not covered", so the model must judge it.
 
 ## Known loose ends
