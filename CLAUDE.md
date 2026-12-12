@@ -32,6 +32,8 @@ Read `docs/VISION.md`, `docs/PLAN.md` and `docs/HANDOFF.md` first.
 - `codex exec` runs read-only: it can check but can't write TESTING-NOTES or temporary files (4 tests error there for that reason only). Copy its findings in by hand, and check anything it couldn't open, such as lovdata.no links.
 - Embedding builds take hours on CPU (bge-m3 about 11 h). Run them in a Terminal tab, not as a background task, so they survive `/clear`.
 
+- `codex exec` started from a background shell waits on stdin forever: add `< /dev/null`. In a git worktree its sandbox can't write the shared git index, so it leaves its commits in a `.bundle` file; fetch it and `git reset` the branch to it.
+
 ## Ask Kai before
 
 - Changing a decision in VISION.md

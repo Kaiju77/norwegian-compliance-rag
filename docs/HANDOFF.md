@@ -2,6 +2,7 @@
 
 ## Where things stand
 
+- 2026-12-13: PLAN item 6 (local web page) is built and merged: `python scripts/serve.py`, then open the address it prints. Gap report with both sources per finding, example scores, report download, question tab. 118 tests pass. Codex's browser check passed; the TESTING-NOTES play-through line is open.
 - 2026-12-13: item 6 built, 118 tests pass. See PLAN item 6 for decisions and the live Chrome check. Run `python scripts/serve.py` in the checkout with the law data and cached model. This worktree has no `data/`.
 
 - 2026-12-12: law search keeps 3 of 8 places for arbeidsmiljøloven and internkontrollforskriften (VISION 2026-12-12). Dev answers: citation hit 0.933, not_covered precision 1.000, language match 1.000 (RESULTS.md). 104 tests pass.
