@@ -4,6 +4,8 @@
 
 - 2026-12-06: Project set up (docs, git).
 - 2026-12-06: Item 1, laws split into citable pieces (details under item 1).
+- 2026-12-11: Item 2, test sets. Item 3, HMS requirement list.
+- 2026-12-12: Item 4, retrieval with scores: bge-m3 for law search, hybrid-bge-m3 for handbook passages (details under item 4, scores in `docs/RESULTS.md`).
 
 ## Next
 
@@ -188,6 +190,12 @@ Decisions inside item 4a:
 5. Law ranking is cut to the top 50 chunks, `#n` suffixes removed and repeats dropped before scoring, so hit@10 counts ten distinct paragraphs.
 6. Law questions report 60 dev and 25 test (not_covered left out); handbook runs are over all 71 covered/partial requirements, with no dev/test split (the plan gives none for them).
 7. The report also prints top-score ranges for `not_covered` vs answerable questions, as input to item 5.
+
+**Scored 2026-12-12 (4b):** both full builds ran on CPU (nb-sbert about 3 h, bge-m3 11 h 14 min, 91,570 chunks). Scores in `docs/RESULTS.md`. Decisions:
+1. Law search for item 5: bge-m3 alone (dev MRR@10 0.620, hit@10 0.833, against 0.219 / 0.450 for BM25). Hybrids lose on law questions at every weight tried on dev (best 0.571 at weight 3), because BM25 adds noise for nynorsk and English.
+2. Handbook passage search for item 5: hybrid-bge-m3 at equal weight (hit@10 1.000 and MRR 0.832 over all 71). hybrid-nb-sbert is slightly higher (0.852), but it would need a second model loaded; the difference is small, and the handbook set has no held-out split.
+3. A score cut-off cannot tell "not covered" questions apart (the bge-m3 ranges overlap), so item 5 has the language model judge it.
+4. Left for later: English questions are the weakest group (dev hit@10 0.667); translating the question or a stronger model are options after item 5.
 
 ### 5. Gap check and answering with citations (designed after item 4)
 

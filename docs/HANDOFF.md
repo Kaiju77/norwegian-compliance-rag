@@ -2,17 +2,14 @@
 
 ## Where things stand
 
-- 2026-12-11: PLAN item 4b code is built (76 tests pass): nb-sbert, bge-m3 and hybrid (RRF) methods, approved by Kai. The full embedding builds were started in the Terminal tab "embedding build": nb-sbert (~4.3 h), then bge-m3 (~15.6 h, 510-token windows). Both can resume: if stopped, re-run `python scripts/build_embeddings.py --model <name>`. Output goes to `data/emb_nb_sbert/` and `data/emb_bge_m3/`.
-- 2026-12-11: PLAN item 4a is done: BM25 keyword search and the scoring harness. `python scripts/build_bm25.py` then `python scripts/evaluate_retrieval.py --method bm25`; scores in `docs/RESULTS.md` (nb works, nn and en near zero). 67 tests pass. Awaiting the TESTING-NOTES read-through.
-- 2026-12-11: PLAN item 3 is done. `requirements/hms.json` holds the 29 HMS requirements (verbatim `law_text`, citation, requirement sentence, evidence, `applies_when` for aml § 3-2 (3) and § 7-1). `python scripts/check_requirements.py` reports 0 errors. 55 tests pass. Awaiting the TESTING-NOTES read-through.
-- 2026-12-11: PLAN item 2 is done. `testsets/` holds 100 questions (60 nb, 20 nn, 20 en; 15 not covered; 30 held out as `test`) and three synthetic handbooks (A, B, C) with answer sheets over 29 requirement keys. `python scripts/check_testsets.py` reports 0 errors. 41 tests pass. Reviewed by sampling 15 questions and the whole of sheet B against the law text.
-- 2026-12-06: PLAN item 1 is done. `python scripts/build_chunks.py` turns Lovdata's free archives into `data/chunks.jsonl`, with 91,570 citable paragraph pieces carrying id, law, chapter, §, language, dates and URL. 16 tests pass.
+- 2026-12-12: PLAN item 4 is done. Embedding builds are complete in `data/emb_nb_sbert/` and `data/emb_bge_m3/` (git-ignored; a rebuild takes about 14 h on CPU). All five methods are scored in `docs/RESULTS.md`. Chosen for item 5: bge-m3 for law search (dev MRR 0.62 against 0.22 for BM25) and hybrid-bge-m3 for handbook passages (every passage within the top 10). 76 tests pass.
+- Items 1–3 are done (chunks, test sets, HMS requirement list); details are in PLAN.md.
+- The Codex tester was started on all open TESTING-NOTES lines on 2026-12-12; read its findings first.
 
 ## Next
 
-- When both builds are finished, run `python scripts/evaluate_retrieval.py --method X` for nb-sbert, bge-m3, hybrid-nb-sbert and hybrid-bge-m3. Use `--tune` on dev only to pick the hybrid weight, then add the rows to `docs/RESULTS.md` and choose the method for item 5 from the dev scores. Add a TESTING-NOTES line, and that closes item 4.
-- Then run the Codex tester over all unchecked TESTING-NOTES lines. Not before the builds finish: line 1 rebuilds `data/chunks.jsonl`, which the builds are reading.
-- If bge-m3 turns out too slow on this machine, there are fallbacks: shorter windows, or nb-sbert only. See the PLAN item 4b note.
+- Handle any TESTING-NOTES findings.
+- PLAN item 5: gap check and answering. Kai must choose the answering language model first (VISION "Still open"). A score cut-off cannot detect "not covered", so the model must judge it.
 
 ## Known loose ends
 
