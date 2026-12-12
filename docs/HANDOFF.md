@@ -11,7 +11,8 @@
 ## Next
 
 - Run the two recheck lines in TESTING-NOTES (Ollama must be running: `ollama serve` or the tray app). The two older item 5 lines stay unticked; their findings are answered by the rechecks or listed as weaknesses.
-- Known weaknesses: sector paragraphs cited beside the general one (citation precision 0.39); English search; gap hms-09/hms-21 judgments on B.
+- Biggest open problem: law search misses the general paragraph when many sector regulations say similar things (weekly hours: aml. § 10-4 not in the top 8). A fix would favour the core laws (arbeidsmiljøloven, internkontrollforskriften) in search; needs a design and Kai's yes, since it decides which laws count as general.
+- Known weaknesses: nynorsk answers mix in Bokmål forms; sector paragraphs cited beside the general one (citation precision 0.39); English search; gap hms-09/hms-21 judgments on B.
 - Then PLAN item 6 (web interface).
 
 ## Known loose ends
