@@ -27,7 +27,8 @@ Read `docs/VISION.md`, `docs/PLAN.md` and `docs/HANDOFF.md` first.
 
 ## Things that have bitten us
 
-(None yet.)
+- `codex exec` runs read-only: it can check but can't write TESTING-NOTES or temporary files (4 tests error there for that reason only). Copy its findings in by hand, and check anything it couldn't open, such as lovdata.no links.
+- Embedding builds take hours on CPU (bge-m3 about 11 h). Run them in a Terminal tab, not as a background task, so they survive `/clear`.
 
 ## Ask Kai before
 
