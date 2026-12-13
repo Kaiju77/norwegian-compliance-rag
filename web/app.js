@@ -259,13 +259,20 @@ const NOT_COVERED = {
 function showAnswer(answer, result) {
   const refusal = NOT_COVERED[result.language] || NOT_COVERED.nb;
   answer.append(element("p", result.not_covered ? refusal : result.answer, "text"));
-  for (const source of result.citations) {
+  showSources(answer, result.citations);
+  if (result.see_also && result.see_also.length) {
+    answer.append(element("p", "Se også", "see-also"));
+    showSources(answer, result.see_also);
+  }
+}
+
+function showSources(answer, sources) {
+  for (const source of sources) {
     const citation = demo ? demo.chunks[source] : source;
     const row = element("details");
     const box = element("div", null, "detail");
     showLaw(box, citation);
-    const label = (demo && result.labels && result.labels[source]) || citation.citation;
-    row.append(element("summary", label), box);
+    row.append(element("summary", citation.citation), box);
     answer.append(row);
   }
 }

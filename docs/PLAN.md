@@ -367,6 +367,8 @@ Design:
 
 Done when: dev citation precision clearly above 0.49 with hit at least 0.90, not_covered precision 1.000, language match 1.000; the judge score is no worse than the old answers; q081 judged on the single test run. Gap check is not touched.
 
+**Changed after the first dev run (2026-12-13):** quoted claims made answers worse on dev (hit 0.867, judge agrees 0.525 against 0.933 and 0.667 for the old answers) and lifted precision only to 0.526. Nynorsk quotes were translated, and most extra citations are sector laws that say the same as the core law, so a quote check cannot catch them. Every dev and test reference is a core law. New design, with Kai's yes: back to the old answer format; when an answer cites a core law, other laws move to `see_also` ("Se også"), not counted as citations (on the old dev answers: hit 0.933, precision 0.787). The ledd rule stays in the prompt; the judge score stays. Ledd names in citations are dropped (they needed the quotes).
+
 ## Later ideas (not scheduled)
 
 - Show the version of the law in force on a given date.

@@ -158,20 +158,9 @@ class GapScoreTests(unittest.TestCase):
 
 
 CHUNKS = {
-    "L/§1": {"id": "L/§1", "short_title": "Loven", "paragraph": "§ 1",
-             "text": "Tekst en om arbeidstid for alle.", "url": "u"},
-    "L/§2#2": {"id": "L/§2#2", "short_title": "Loven", "paragraph": "§ 2", "part": 2,
-               "text": "(1) Fristen er én måned med mindre annet er skriftlig avtalt.\n"
-                       "(2) Etter ti år i samme virksomhet er fristen minst tre måneder.", "url": "u2"},
+    "L/§1": {"id": "L/§1", "short_title": "Loven", "paragraph": "§ 1", "text": "Tekst en.", "url": "u"},
+    "L/§2#2": {"id": "L/§2#2", "short_title": "Loven", "paragraph": "§ 2", "part": 2, "text": "Tekst to.", "url": "u2"},
 }
-QUOTES = {"L/§1": "om arbeidstid for alle", "L/§2#2": "fristen minst tre måneder"}
-
-
-def reply(*sources, answer="Svar", not_covered=False):
-    """An answer reply in the claims format, with a correct quote for each known source."""
-    return {"answer": answer, "not_covered": not_covered,
-            "claims": [{"source": s, "ledd": None, "quote": QUOTES.get(s.strip("[]"), "ord som ikke finnes her")}
-                       for s in sources]}
 
 
 class ChunkSearcher:
@@ -181,24 +170,24 @@ class ChunkSearcher:
 
 class AnswerTests(unittest.TestCase):
     def test_prompt_and_citations(self):
-        fake = Fake(reply("L/§2#2", answer="Svar"))
+        fake = Fake({"answer": "Svar", "sources": ["L/§2#2"], "not_covered": False})
         res = answer_question("Spørsmål?", ChunkSearcher(), CHUNKS, fake)
         user = fake.prompts[0][1]
-        for text in ("Spørsmål?", "[L/§1] Loven § 1", "[L/§2#2] Loven § 2 (del 2)", "(2) Etter ti år"):
+        for text in ("Spørsmål?", "[L/§1] Loven § 1", "[L/§2#2] Loven § 2 (del 2)", "Tekst to."):
             self.assertIn(text, user)
         self.assertEqual(res["sources"], ["L/§2#2"])
         self.assertEqual(res["citations"][0]["url"], "u2")
         self.assertFalse(res["not_covered"])
 
     def test_unknown_source_dropped_and_no_source_means_not_covered(self):
-        fake = Fake(reply("L/§9", answer="Svar"), reply("L/§9", answer="Svar"))
+        fake = Fake({"answer": "Svar", "sources": ["L/§9"], "not_covered": False})
         res = answer_question("q", ChunkSearcher(), CHUNKS, fake)
         self.assertEqual(res["dropped"], ["L/§9"])
         self.assertTrue(res["not_covered"])
         self.assertEqual(res["sources"], [])
 
     def test_not_covered_flag(self):
-        fake = Fake(reply("L/§1", answer="Dekkes ikke", not_covered=True))
+        fake = Fake({"answer": "Dekkes ikke", "sources": ["L/§1"], "not_covered": True})
         res = answer_question("q", ChunkSearcher(), CHUNKS, fake)
         self.assertTrue(res["not_covered"])
         self.assertEqual(res["sources"], [])
@@ -207,12 +196,12 @@ class AnswerTests(unittest.TestCase):
         for question, line in (("Hvor lenge varer permisjonen?", "Skriv svaret på bokmål."),
                                ("Kor lenge varer permisjonen? Eg ikkje veit.", "Skriv svaret på nynorsk."),
                                ("What is the notice period for an employee?", "Write the answer in English.")):
-            fake = Fake({"query": "oppsigelsestid"}, reply("L/§1"))
+            fake = Fake({"query": "oppsigelsestid"}, {"answer": "a", "sources": ["L/§1"], "not_covered": False})
             answer_question(question, ChunkSearcher(), CHUNKS, fake)
             self.assertTrue(fake.prompts[-1][1].endswith(line), question)
 
     def test_bokmal_question_one_call_no_rewrite(self):
-        fake = Fake(reply("L/§1"))
+        fake = Fake({"answer": "a", "sources": ["L/§1"], "not_covered": False})
         res = answer_question("Hvor mange timer kan man arbeide?", ChunkSearcher(), CHUNKS, fake)
         self.assertEqual(len(fake.prompts), 1)
         self.assertIsNone(res["search_query"])
@@ -228,7 +217,7 @@ class AnswerTests(unittest.TestCase):
                 return [("L/§2#2", 1.0), ("L/§1", 0.9)]
 
         fake = Fake({"query": "oppsigelsestid for arbeidstaker"},
-                    reply("L/§2#2"))
+                    {"answer": "a", "sources": ["L/§2#2"], "not_covered": False})
         res = answer_question("What is the notice period for an employee?", Searcher(), CHUNKS, fake, k=2)
         self.assertEqual(len(fake.prompts), 2)
         self.assertEqual(seen, ["What is the notice period for an employee?", "oppsigelsestid for arbeidstaker"])
@@ -237,14 +226,14 @@ class AnswerTests(unittest.TestCase):
         self.assertIn("bokmål", fake.prompts[0][0])
 
     def test_failed_rewrite_falls_back_to_original(self):
-        fake = Fake({"x": 1}, {"x": 1}, reply("L/§1"))
+        fake = Fake({"x": 1}, {"x": 1}, {"answer": "a", "sources": ["L/§1"], "not_covered": False})
         res = answer_question("What is the notice period for an employee?", ChunkSearcher(), CHUNKS, fake)
         self.assertIsNone(res["search_query"])
         self.assertEqual(res["status"], "ok")
         self.assertEqual(res["shown"], ["L/§1", "L/§2#2"])
 
     def test_rewrite_can_be_switched_off(self):
-        fake = Fake(reply("L/§1"))
+        fake = Fake({"answer": "a", "sources": ["L/§1"], "not_covered": False})
         res = answer_question("What is the notice period for an employee?", ChunkSearcher(), CHUNKS, fake,
                               rewrite=False)
         self.assertEqual(len(fake.prompts), 1)
@@ -284,7 +273,7 @@ class AnswerScoreTests(unittest.TestCase):
 
 class BracketTests(unittest.TestCase):
     def test_brackets_around_ids_are_ignored(self):
-        res = answer_question("q", ChunkSearcher(), CHUNKS, Fake(reply("[L/§1]")))
+        res = answer_question("q", ChunkSearcher(), CHUNKS, Fake({"answer": "a", "sources": ["[L/§1]"], "not_covered": False}))
         self.assertEqual(res["sources"], ["L/§1"])
         report = check_handbook(HANDBOOK, {"employees": 10}, REQS[:1], FakeSearcher(),
                                 Fake({"status": "covered", "passages": ["[X-1]"], "reason": ""}))
@@ -296,6 +285,35 @@ if __name__ == "__main__":
 
 
 class CoreLawTests(unittest.TestCase):
+    def test_core_first_moves_other_laws_to_see_also(self):
+        from rag.answer import core_first
+        self.assertEqual(core_first(["S/§1", "A/§5", "B/§2", "A/§6"], core_docs=("A", "B")),
+                         (["A/§5", "B/§2", "A/§6"], ["S/§1"]))
+        self.assertEqual(core_first(["S/§1", "T/§2"], core_docs=("A",)), (["S/§1", "T/§2"], []))
+        self.assertEqual(core_first([], core_docs=("A",)), ([], []))
+
+    def test_answer_cites_core_and_lists_sector_law_as_see_also(self):
+        chunks = {"LOV-2013-06-21-102/§1": {"id": "LOV-2013-06-21-102/§1", "short_title": "Skipsarbeidsloven",
+                                            "paragraph": "§ 1", "text": "Skip.", "url": "s"},
+                  "LOV-2005-06-17-62/§10-4": {"id": "LOV-2005-06-17-62/§10-4", "short_title": "Arbeidsmiljøloven",
+                                              "paragraph": "§ 10-4", "text": "Ni timer.", "url": "a"}}
+
+        class Searcher:
+            def search(self, query, k=10):
+                return [("LOV-2013-06-21-102/§1", 1.0), ("LOV-2005-06-17-62/§10-4", 0.9)]
+
+        both = {"answer": "a", "sources": ["LOV-2013-06-21-102/§1", "LOV-2005-06-17-62/§10-4"], "not_covered": False}
+        fake = Fake(both)
+        res = answer_question("Hvor lenge?", Searcher(), chunks, fake)
+        self.assertEqual(res["sources"], ["LOV-2005-06-17-62/§10-4"])
+        self.assertEqual([c["citation"] for c in res["citations"]], ["Arbeidsmiljøloven § 10-4"])
+        self.assertEqual(res["see_also"], [{"id": "LOV-2013-06-21-102/§1", "citation": "Skipsarbeidsloven § 1",
+                                            "url": "s"}])
+        self.assertIn("bare det leddet det står i", fake.prompts[0][0])
+        off = answer_question("Hvor lenge?", Searcher(), chunks, Fake(both), core=False)
+        self.assertEqual(len(off["sources"]), 2)
+        self.assertEqual(off["see_also"], [])
+
     def test_core_slots_keep_order(self):
         from rag.answer import prefer_core
         hits = [("S/§1", .9), ("S/§2", .8), ("A/§5", .7), ("S/§3", .6), ("A/§6", .5), ("A/§7", .4)]

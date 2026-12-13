@@ -90,8 +90,6 @@ def main():
     if args.judge:
         scores["judge"] = judge_results(results, questions, llm.complete_json)
         print_judge(scores["judge"])
-    scores["unverified"] = sum(bool(r.get("unverified")) for r in results)
-    scores["retried"] = sum(bool(r.get("retried")) for r in results)
     print(f"\nSplit {args.split}, model {args.model}, {time.time() - t0:.0f} s")
     print("| group | n | answerable | not_covered precision | not_covered recall | citation hit | citation precision | language match | errors |")
     print("|---|---|---|---|---|---|---|---|---|")
@@ -104,7 +102,6 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     safe = args.model.replace(":", "-").replace("/", "-")
     tag = f"_{args.tag}" if args.tag else ""
-    print(f"unverified answers: {scores['unverified']}, retried: {scores['retried']}")
     with open(out / f"answers_{safe}_{args.split}{tag}.json", "w", encoding="utf-8") as f:
         json.dump({"model": args.model, "split": args.split, "k": args.k, "rewrite": not args.no_rewrite, "core": not args.no_core, "scores": scores,
                    "seconds": round(time.time() - t0, 1), "tokens": [llm.prompt_tokens, llm.output_tokens],

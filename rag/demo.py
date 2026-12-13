@@ -32,8 +32,8 @@ def prepared_question(q, answer):
     return {
         "id": q["id"], "split": q["split"], "language": q["language"],
         "question": q["question"], "reference": q["answer"], "answer": result["answer"],
-        "citations": result["sources"], "not_covered": result["not_covered"],
-        "labels": {c["id"]: c["citation"] for c in result.get("citations", [])},
+        "citations": result["sources"], "see_also": [c["id"] for c in result.get("see_also", [])],
+        "not_covered": result["not_covered"],
         "hit": bool(scores["citation_hit"]) if scores["answerable"] else None,
     }
 
@@ -44,7 +44,7 @@ def build_demo(examples, requirements, questions, chunks, check, answer, *, mode
     books = [handbook(hid, text, sheet, names, check) for hid, (text, sheet) in examples.items()]
     prepared = [prepared_question(q, answer) for q in questions]
     cited = {f["chunk_id"] for book in books for f in book["findings"]}
-    cited.update(cid for q in prepared for cid in q["citations"])
+    cited.update(cid for q in prepared for cid in q["citations"] + q["see_also"])
     sources = {}
     for cid in sorted(cited):
         chunk = chunks[cid]

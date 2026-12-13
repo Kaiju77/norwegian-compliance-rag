@@ -105,7 +105,7 @@ class App:
                     result = answer_question(question.strip(), self.law_searcher, self.chunks, self.complete_json)
                 if result["status"] == "error":
                     return 503, {**result, "error": MODEL_ERROR}
-                for citation in result["citations"]:
+                for citation in result["citations"] + result["see_also"]:
                     citation["text"] = self.chunks[citation["id"]]["text"]
                 return 200, result
         return 404, {"error": "Fant ikke det du ba om."}

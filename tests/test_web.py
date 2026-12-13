@@ -81,12 +81,11 @@ class RouteTests(unittest.TestCase):
         self.assertFalse(self.app.jobs)
 
     def test_ask_and_chunk(self):
-        self.app.complete_json = lambda *args: {"answer": "Slik.", "claims": [{"source": CID, "ledd": None, "quote": "x"}]}
+        self.app.complete_json = lambda *args: {"answer": "Slik.", "sources": [CID]}
         code, result = self.app.route("POST", "/api/ask", {"question": "Hva gjelder?"})
         self.assertEqual(code, 200)
         self.assertEqual(result["citations"][0]["text"], CHUNK["text"])
-        cited = {k: v for k, v in result["citations"][0].items() if k != "ledd"}
-        self.assertEqual(self.app.route("GET", "/api/chunk/L%2F%C2%A71"), (200, cited))
+        self.assertEqual(self.app.route("GET", "/api/chunk/L%2F%C2%A71"), (200, result["citations"][0]))
         self.assertEqual(self.app.route("GET", "/api/chunk/x")[0], 404)
         self.assertEqual(self.app.route("GET", "/api/gap/x")[0], 404)
 
