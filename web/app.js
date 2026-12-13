@@ -250,8 +250,15 @@ byId("download").onclick = () => {
 };
 byId("print").onclick = () => window.print();
 
+const NOT_COVERED = {
+  nb: "Kildene dekker ikke spørsmålet.",
+  nn: "Kjeldene dekkjer ikkje spørsmålet.",
+  en: "The sources do not cover this question.",
+};
+
 function showAnswer(answer, result) {
-  answer.append(element("p", result.not_covered ? "Kildene dekker ikke spørsmålet" : result.answer, "text"));
+  const refusal = NOT_COVERED[result.language] || NOT_COVERED.nb;
+  answer.append(element("p", result.not_covered ? refusal : result.answer, "text"));
   for (const source of result.citations) {
     const citation = demo ? demo.chunks[source] : source;
     const row = element("details");

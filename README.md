@@ -1,6 +1,6 @@
 # Norwegian workplace safety handbook checker
 
-[Explore the static demo](DEMO_URL) · [Source code](REPO_URL) · [Full evaluation](docs/RESULTS.md)
+[Explore the static demo](https://kaiju77.github.io/norwegian-compliance-rag/) · [Source code](https://github.com/Kaiju77/norwegian-compliance-rag) · [Full evaluation](docs/RESULTS.md)
 
 A safety officer can ask a chatbot about a rule they already know. A harder question is **which rules did our handbook overlook?** This project checks a handbook against 29 selected requirements from Norway’s Working Environment Act (*arbeidsmiljøloven*) and Internal Control Regulations (*internkontrollforskriften*). HMS is the Norwegian abbreviation for health, environment and safety.
 
@@ -112,4 +112,4 @@ Open [the local preview](http://127.0.0.1:8000/). The page fetches `./demo.json`
 
 Law and regulation text comes from [Lovdata](https://lovdata.no/) under the [Norwegian Licence for Open Government Data (NLOD) 2.0](https://data.norge.no/nlod/en/2.0). The project extracts and splits the text for retrieval and links citations back to Lovdata. The local snapshot can become outdated. Check the current source before relying on a provision.
 
-The companies and handbooks are fictional. The data licence covers the source data. No code licence has been selected.
+The companies and handbooks are fictional. The data licence covers the source data. The code is released under the [MIT License](LICENSE).
