@@ -4,7 +4,6 @@ import argparse
 import json
 import os
 import sys
-from http.server import ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,7 +15,7 @@ from rag.gapcheck import handbook_searcher
 from rag.llm import OllamaChat
 from rag.requirements import load_requirements
 from rag.testsets import load_answer_sheet
-from rag.web import App, Handler, HOST
+from rag.web import App, Handler, HOST, PORT, LocalServer
 
 
 def load_app(model):
@@ -40,14 +39,19 @@ def load_app(model):
 
 def main():
     parser = argparse.ArgumentParser(description="Start den lokale HMS-siden.")
-    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--port", type=int, default=PORT)
     parser.add_argument("--model", default="qwen3.5:9b")
     args = parser.parse_args()
     try:
+        server = LocalServer((HOST, args.port), Handler)
+    except OSError:
+        raise SystemExit(f"Port {args.port} er opptatt av et annet program. Velg en annen med --port.")
+    try:
         app = load_app(args.model)
     except OSError:
+        server.server_close()
         raise SystemExit("Kan ikke laste lovdata eller søkemodellen. Kontroller data/ og den lokale modellbufferen.")
-    with ThreadingHTTPServer((HOST, args.port), Handler) as server:
+    with server:
         server.app = app
         print(f"Åpne http://{HOST}:{server.server_port}/", flush=True)
         try:

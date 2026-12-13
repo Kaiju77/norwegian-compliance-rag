@@ -4,7 +4,9 @@ import time
 import unittest
 from unittest.mock import patch
 
-from rag.web import App, MAX_FILE
+from http.server import BaseHTTPRequestHandler
+
+from rag.web import App, LocalServer, MAX_FILE
 from scripts import serve
 
 CID = "L/§1"
@@ -127,9 +129,14 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(self.finish(path)["progress"], 2)
         self.assertEqual(len(partial["findings"]), 1)
 
-    @patch("scripts.serve.ThreadingHTTPServer")
+    @patch("scripts.serve.LocalServer")
     @patch("scripts.serve.load_app")
     def test_loopback(self, load, server):
         with patch("sys.argv", ["serve.py"]), patch("builtins.print"):
             serve.main()
-        self.assertEqual(server.call_args.args[0], ("127.0.0.1", 8000))
+        self.assertEqual(server.call_args.args[0], ("127.0.0.1", 8765))
+
+    def test_taken_port_is_refused(self):
+        with LocalServer(("127.0.0.1", 0), BaseHTTPRequestHandler) as first:
+            with self.assertRaises(OSError):
+                LocalServer(("127.0.0.1", first.server_port), BaseHTTPRequestHandler)

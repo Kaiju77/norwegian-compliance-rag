@@ -5,7 +5,7 @@ import json
 import secrets
 import threading
 import time
-from http.server import BaseHTTPRequestHandler
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -16,12 +16,21 @@ from rag.gapcheck import check_handbook
 from rag.handbooks import split_any
 
 HOST = "127.0.0.1"
+PORT = 8765
 MAX_FILE = 2 * 1024 * 1024
 MAX_BODY = 4 * ((MAX_FILE + 2) // 3) + 16384
 TOO_LARGE = "Filen er for stor. Velg en fil på høyst 2 MB."
 MODEL_ERROR = "Fikk ikke et gyldig svar. Kontroller at Ollama kjører, og prøv igjen."
 STATIC = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
           "/style.css": ("style.css", "text/css")}
+
+
+
+class LocalServer(ThreadingHTTPServer):
+    """Refuses a port another program already uses. Python's default reuse flag lets two
+    servers share a port on Windows, and the browser then reaches the wrong one."""
+    allow_reuse_address = False
+    allow_reuse_port = False
 
 
 def upload(body):

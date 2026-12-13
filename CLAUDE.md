@@ -5,7 +5,7 @@ Read `docs/VISION.md`, `docs/PLAN.md` and `docs/HANDOFF.md` first.
 ## Run and test
 
 - Test: `python -m unittest`
-- Local web page: `python scripts/serve.py` (optional `--port 8000 --model qwen3.5:9b`). Run in the checkout with `data/chunks.jsonl`, `data/emb_bge_m3/`, cached bge-m3 and Ollama running with the model installed. Wait for `http://127.0.0.1:8000/`. Ctrl+C stops the server and clears uploaded handbooks and reports.
+- Local web page: `python scripts/serve.py` (optional `--port 8765 --model qwen3.5:9b`). Run in the checkout with `data/chunks.jsonl`, `data/emb_bge_m3/`, cached bge-m3 and Ollama running with the model installed. Wait for `http://127.0.0.1:8765/`. Ctrl+C stops the server and clears uploaded handbooks and reports.
 - Build the chunk file: `python scripts/download_lovdata.py; python scripts/build_chunks.py`
 
 ## Layout
