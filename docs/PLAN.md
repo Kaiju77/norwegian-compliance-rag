@@ -351,6 +351,22 @@ A static page anyone can open, showing the gap check and cited answers on the th
 
 **Built (2026-12-13, Codex Astra 6.3; 124 tests pass):** `rag/demo.py`, `scripts/export_demo.py`, static mode in `web/app.js` and `web/index.html`, `README.md`, `tests/test_demo.py`. The full export ran on Kai's PC (100 questions, A/B/C) into `site/`, which is committed; the page was checked in the browser with `python -m http.server`. Codex decisions: (1) out-of-scope questions show whether declining was correct; (2) a model error stops the export, so a half result is never published; (3) `--questions-limit` still runs all three handbooks; (4) the README tells the dev and test runs apart. The README's test table now uses this export (test hit 0.920, English 5/5). Left: `REPO_URL` and `DEMO_URL` placeholders in README and page, the code licence, and the publishing steps.
 
+### 8. Sharper citations and ledd-true answers (designed 2026-12-13)
+
+Goal: fewer extra citations (dev citation precision 0.49, test 0.46) without losing hits (dev 0.933), and answers that do not move a condition or exception from one ledd to another (q081 in test).
+
+What the dev run shows (answers_qwen3.5-9b_dev.json, 60 answered questions): 56 of 65 extra citations are from another law than the reference, most from sector rules (skipsarbeidsloven 14, FOR-2022-06-03-969 8, FOR-2011-12-06-1355 8). The first source the model names is relevant in 48 of 60; 43 of 60 questions have one relevant paragraph.
+
+Design:
+1. **Quoted claims.** The answer reply becomes `{"answer": "...", "claims": [{"source": id, "ledd": n|null, "quote": "..."}], "not_covered": bool}`. Each claim names the source, the ledd number (the `(n)` marker in the chunk text, null if the chunk has none) and a short verbatim quote (a few words up to one sentence) that states what the answer says.
+2. **Checked in code** (`rag/answer.py`, no model call): a claim counts when its source was shown and its quote, after normalising whitespace, quotes and case, is found in that ledd (or anywhere in the chunk when ledd is null). `sources` = verified claim sources in order, de-duplicated, at most three. Unverified claims are listed in `dropped_claims`. If no claim verifies on an answer that is not `not_covered`, ask once more with the reason; if it still fails, keep the old behaviour (model's sources, shown ones only) and set `"unverified": true` so the run reports how often that happens.
+3. **Ledd in the citation.** Citations carry the verified ledd numbers: "Arbeidsmiljøloven § 15-3 andre ledd". Chunk ids and the Lovdata link stay at paragraph level, so scoring and traceability are unchanged.
+4. **Prompt rules** added: each claim needs its own quote; a condition or exception applies only to the ledd it stands in, unless that ledd itself refers to another; cite a sector rule only when the question is about that sector.
+5. **Correctness score.** `scripts/evaluate_answers.py --judge` asks the same local model, per answered question, whether the answer agrees with the reference answer: `agrees`, `partial` or `contradicts`, with a one-line reason. Reported beside hit and precision. `--judge-only <results.json>` scores an earlier run, so the old answers get a baseline. It is a rough check (the model judges itself), so it is used to compare runs, not as proof.
+6. **Order of work:** build with tests on fixtures; score dev, tune the prompt only on dev; then one test run, which is the number published. The demo export and README are refreshed from that run.
+
+Done when: dev citation precision clearly above 0.49 with hit at least 0.90, not_covered precision 1.000, language match 1.000; the judge score is no worse than the old answers; q081 judged on the single test run. Gap check is not touched.
+
 ## Later ideas (not scheduled)
 
 - Show the version of the law in force on a given date.
