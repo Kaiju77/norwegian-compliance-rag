@@ -17,7 +17,7 @@
 
 - 2026-12-12: all rechecks and the core-law line were run live and pass (TESTING-NOTES). The two older item 5 lines stay unticked; their findings are answered by the rechecks or listed as weaknesses.
 - Known weaknesses: nynorsk answers mix in Bokmål forms; sector paragraphs still sometimes cited beside the general one (citation precision 0.49); answers sometimes carry an exception from one ledd over to the next (q081: says the 3–6 month notice periods can be shortened by agreement); q059 (a question about one company) still answered; gap hms-09/hms-21 judgments on B.
-- 2026-12-13: the static demo passed. Ready to publish: MIT licence, tree and history scanned (no secrets or local paths; the author email is on every commit), addresses set to github.com/Kaiju77/norwegian-compliance-rag and kaiju77.github.io/norwegian-compliance-rag, `.github/workflows/pages.yml` publishes `site/` on push to master. Next, with Kai's go: create the public repo, push, set Pages source to GitHub Actions. Kai plans to discuss making projects public in a separate chat.
+- 2026-12-13: published. Public repo https://github.com/Kaiju77/norwegian-compliance-rag (MIT; the author email is on every commit), demo https://kaiju77.github.io/norwegian-compliance-rag/ via `.github/workflows/pages.yml` (deploys `site/` on push to master). Live page checked: scores and 100 questions show. Next: nothing scheduled; known weaknesses above, "Later ideas" in PLAN.md.
 
 ## Known loose ends
 
