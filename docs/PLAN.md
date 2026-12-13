@@ -369,6 +369,8 @@ Done when: dev citation precision clearly above 0.49 with hit at least 0.90, not
 
 **Changed after the first dev run (2026-12-13):** quoted claims made answers worse on dev (hit 0.867, judge agrees 0.525 against 0.933 and 0.667 for the old answers) and lifted precision only to 0.526. Nynorsk quotes were translated, and most extra citations are sector laws that say the same as the core law, so a quote check cannot catch them. Every dev and test reference is a core law. New design, with Kai's yes: back to the old answer format; when an answer cites a core law, other laws move to `see_also` ("Se også"), not counted as citations (on the old dev answers: hit 0.933, precision 0.787). The ledd rule stays in the prompt; the judge score stays. Ledd names in citations are dropped (they needed the quotes).
 
+**Built (2026-12-13, Claude):** `core_first` in `rag/answer.py` (sources and `see_also`), the ledd rule in the prompt, "Se også" on the page and in the demo export, `rag/judge.py` and `--judge`/`--judge-only`/`--tag` in `scripts/evaluate_answers.py`. 129 tests pass. Dev: hit 0.950, precision 0.790. Test (one run): hit 0.880, precision 0.727, judge unchanged (RESULTS.md). Decisions: (1) quoted claims were built, scored and dropped (commit b5193d4, reverted); (2) `core=False` also switches off `core_first`. Left: q081's ledd error is not fixed (point 2 of the goal); demo export, README and the public site are not refreshed yet.
+
 ## Proposal: HR, GDPR and ISO frameworks (2026-12-13, not decided)
 
 Raised by Kai after a friend at an IT services company asked about ISO compliance for HR. Needs Kai's decision in VISION.md before any of it is built. Start after item 8.

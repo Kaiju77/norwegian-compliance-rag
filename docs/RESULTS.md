@@ -153,3 +153,17 @@ Before this step: 0.900 / 0.900 / 0.800 / 0.388. Without the new prompt rule, co
 | test en | 6 | 1.000 | 0.385 | 1.000 |
 
 English test hits went from 3/5 to 5/5 after the Bokmål rewrite; nothing was tuned on test.
+
+## 2026-12-13 - Core laws first (item 8), qwen3.5:9b
+
+When an answer cites arbeidsmiljøloven or internkontrollforskriften, other cited laws move to "Se også" and are not counted (VISION 2026-12-13). Every dev and test reference is a core law, so part of the precision gain is built into the test set. The prompt also says an exception applies only to its own ledd. The judge is the same local model comparing each answer with the reference: a rough score for comparing runs.
+
+| run | n | citation hit | citation precision | not_covered precision | language match | judge agrees / partial / contradicts |
+|---|---:|---:|---:|---:|---:|---|
+| dev, before | 70 | 0.933 | 0.492 | 1.000 | 1.000 | 0.667 / 0.300 / 0.033 |
+| dev, quoted claims (dropped) | 70 | 0.867 | 0.526 | 0.900 | 0.971 | 0.525 / 0.441 / 0.034 |
+| dev, core first | 70 | 0.950 | 0.790 | 1.000 | 1.000 | 0.633 / 0.317 / 0.050 |
+| test, before (demo export) | 30 | 0.920 | 0.463 | 1.000 | — | 0.760 / 0.240 / 0.000 |
+| test, core first | 30 | 0.880 | 0.727 | 1.000 | 1.000 | 0.760 / 0.240 / 0.000 |
+
+Test by language (core first): nb hit 0.867 / precision 0.778, nn 1.000 / 0.750, en 0.800 / 0.571. One test hit was lost (q092 now cites only § 11-4, not § 10-11). q081 (dev) still says the 3–6 month notice periods can be shortened by agreement; the ledd rule did not fix it and the judge rated it only `partial`.
