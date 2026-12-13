@@ -349,6 +349,8 @@ A static page anyone can open, showing the gap check and cited answers on the th
 
 *Left out:* live questions, uploads, any hosted model, analytics.
 
+**Built (2026-12-13, Codex Astra 6.3; 124 tests pass):** `rag/demo.py`, `scripts/export_demo.py`, static mode in `web/app.js` and `web/index.html`, `README.md`, `tests/test_demo.py`. The full export ran on Kai's PC (100 questions, A/B/C) into `site/`, which is committed; the page was checked in the browser with `python -m http.server`. Codex decisions: (1) out-of-scope questions show whether declining was correct; (2) a model error stops the export, so a half result is never published; (3) `--questions-limit` still runs all three handbooks; (4) the README tells the dev and test runs apart. The README's test table now uses this export (test hit 0.920, English 5/5). Left: `REPO_URL` and `DEMO_URL` placeholders in README and page, the code licence, and the publishing steps.
+
 ## Later ideas (not scheduled)
 
 - Show the version of the law in force on a given date.

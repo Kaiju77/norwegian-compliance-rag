@@ -140,3 +140,16 @@ Answers, `dev` (70 questions; test not run again), with one prompt rule added (q
 Before this step: 0.900 / 0.900 / 0.800 / 0.388. Without the new prompt rule, core places alone gave citation hit 0.900 but answered the Denmark holiday question from Norwegian law. Run time 584 s.
 
 **Caveat:** every relevant id in the dev and test questions is in these two documents (the test set was built on them, VISION 2026-12-11), so these scores reward the preference more than questions about other laws would. Questions outside the core laws still get 5 of 8 places.
+
+## 2026-12-13 - Demo export (item 7), qwen3.5:9b, final code
+
+`scripts/export_demo.py`, all 100 questions and handbooks A, B, C. Gap check: A 1.000, B 0.852, C 0.793 accuracy, gap recall 1.000 / 1.000 / 0.778, the same as before. Dev answers: the same scores as the 12 December run (hit 0.933, precision 0.492). Test answers, first run with the final code:
+
+| split | n | citation hit | citation precision | not_covered precision |
+|---|---:|---:|---:|---:|
+| test | 30 | 0.920 | 0.463 | 1.000 |
+| test nb | 18 | 0.867 | 0.467 | 1.000 |
+| test nn | 6 | 1.000 | 0.545 | 1.000 |
+| test en | 6 | 1.000 | 0.385 | 1.000 |
+
+English test hits went from 3/5 to 5/5 after the Bokmål rewrite; nothing was tuned on test.
