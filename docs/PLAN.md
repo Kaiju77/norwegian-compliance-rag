@@ -369,6 +369,17 @@ Done when: dev citation precision clearly above 0.49 with hit at least 0.90, not
 
 **Changed after the first dev run (2026-12-13):** quoted claims made answers worse on dev (hit 0.867, judge agrees 0.525 against 0.933 and 0.667 for the old answers) and lifted precision only to 0.526. Nynorsk quotes were translated, and most extra citations are sector laws that say the same as the core law, so a quote check cannot catch them. Every dev and test reference is a core law. New design, with Kai's yes: back to the old answer format; when an answer cites a core law, other laws move to `see_also` ("Se også"), not counted as citations (on the old dev answers: hit 0.933, precision 0.787). The ledd rule stays in the prompt; the judge score stays. Ledd names in citations are dropped (they needed the quotes).
 
+## Proposal: HR, GDPR and ISO frameworks (2026-12-13, not decided)
+
+Raised by Kai after a friend at an IT services company asked about ISO compliance for HR. Needs Kai's decision in VISION.md before any of it is built. Start after item 8.
+
+- **One engine, swappable frameworks.** Ingest, retrieval, gap check, cited answers and scoring stay as they are. A framework is a requirement list plus its source text and test sets; today's HMS list is the first. The page lets you pick the framework. No new project.
+- **HR handbook against the law (first, free data).** Arbeidsmiljøloven is largely an HR law (working hours, hiring, notice, leave, equal treatment, whistleblowing). Build an HR requirement list from it and from likestillings- og diskrimineringsloven and ferieloven, plus one or two fictional personnel handbooks with answer sheets. It can go in the public demo like the HMS one.
+- **GDPR in HR (free data).** Personopplysningsloven with the GDPR text (on Lovdata) gives requirements for employee data: legal basis, information to employees, access, storage time, camera surveillance and email access (with the regulation on employer access to email). Same engine, own requirement list and test handbook.
+- **ISO (customer's own copy).** ISO 30201 (HR management system), ISO 45001/45003 (work environment, psychosocial risk), ISO/IEC 27001/27701 (security, privacy). ISO text is copyrighted and sold by Standard Norge, so it never goes in the repo or the demo: a customer loads their licensed copy and runs locally. Our requirement lists may give clause numbers and our own summaries only after the copyright question is checked. Gemini's list of HR standards (some years unverified) is a starting point.
+- **Drafting fixes for gaps.** For each `missing` or `partial` finding, the model drafts handbook text that would meet the requirement, quoting the law it rests on. Marked as a draft to be checked, not legal advice. Scored on the test handbooks: does the gap check judge the drafted text as `covered`?
+- **Open questions for Kai:** which comes first (HR law, GDPR, or drafting); whether ISO is worth it before someone with a licensed copy wants it; whether the page needs English beside Bokmål (the docs and code are already English).
+
 ## Later ideas (not scheduled)
 
 - Show the version of the law in force on a given date.
