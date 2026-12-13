@@ -35,7 +35,7 @@ It sets itself apart from generic "chat with your documents" tools in four ways:
 - 2026-12-12: Law search favours the core laws (arbeidsmiljøloven and internkontrollforskriften) over sector regulations that say similar things, so the general rule is found first. Other laws are still searched and can still be cited.
 
 - 2026-12-12: The web interface (PLAN item 6) runs locally and takes handbooks as Word (.docx) and text (.md, .txt) files. No PDF for now (it would need a new package).
+- 2026-12-13: Public demo and write-up for the CV (PLAN item 7). The demo is a static page: gap reports and answers are worked out in advance on Kai's PC and published as plain files. No running model, no uploads, no cost. The whole repo goes public on Kai's GitHub, with the page on GitHub Pages; downloaded law data stays out of git.
 
 ## Still open
-- Whether it will ever be put on the internet as a public demo (needs Kai's yes).
 - Interface: web page, Teams/Slack bot, or both.

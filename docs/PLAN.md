@@ -317,6 +317,38 @@ Not in this item: login, more than one user at a time, storing reports, PDF, Eng
 
 Live browser check with the adjacent checkout's data and local Ollama: B matched every status and score in the saved CLI report (accuracy 85.2%, gap recall 100%). The queued weekly-hours answer gave 40 hours and cited aml. § 10-4. A Word copy of A without ids returned 29 findings with clickable passages. The manual play-through remains open in TESTING-NOTES.
 
+### 7. Public demo and write-up for the CV (designed 2026-12-13)
+
+A static page anyone can open, showing the gap check and cited answers on the three synthetic handbooks and the test questions, with the scores beside them; and an English write-up an interviewer can read in ten minutes. Hosting and form are decided (VISION 2026-12-13): static files, public GitHub repo, GitHub Pages.
+
+**Design:**
+
+*Export, `scripts/export_demo.py` (logic in `rag/demo.py`):* runs on Kai's PC with the data, bge-m3 and Ollama, as `serve.py` does, and writes `site/`:
+- `site/index.html`, `app.js`, `style.css`: copied from `web/`, the same page in static mode.
+- `site/demo.json`: for each handbook A, B, C: company facts, every finding (status, reason, flags, cited passage ids), the full text of every cited passage, the answer sheet status and the scores. For each question in `testsets/questions.jsonl` (dev and test): question, split, language, answer, citations, reference answer and whether the citation hit. Every cited chunk once, with citation, text and lovdata.no url. The model name, the date and the git commit are stamped in.
+- Takes about 10 minutes for the gap checks plus a few seconds per question. Re-run whenever the model or prompts change; `site/` is committed so Pages can serve it.
+
+*Static mode in `web/app.js`:* if `demo.json` loads, the page needs no server.
+- Gapanalyse: only the three examples, results shown at once (no progress wait). Upload and company fields are hidden; a line says "Egne håndbøker: last ned koden og kjør lokalt" with a link to the repo.
+- Spør om loven: the free text box becomes a list of the prepared questions, filterable by split and language; picking one shows the answer, citations, the reference answer and hit/miss.
+- A banner on every view: "Demo med forhåndsberegnede svar. Håndbøkene er oppdiktet. Svarene kommer fra en språkmodell og er ikke juridisk rådgivning." Plus the model name and date.
+- Same page in local mode stays as it is; the existing tests keep passing, new tests cover the export shape and the static switch.
+- Page text stays Bokmål; one short English paragraph at the top links to the write-up.
+
+*Write-up, `README.md` (English), the repo front page:*
+1. What it is and why: gap check against HMS law, quality shown, not claimed (why not plain legal Q&A: VISION 2026-12-06).
+2. How it works: one diagram (law download → citable chunks → bge-m3 search → gap check / answer with citations → page), each step one paragraph.
+3. Evaluation: how the test sets were made, dev/test split, never tuned on test; the tables from `docs/RESULTS.md` (retrieval MRR per method, gap recall per handbook, answer citation hit, not_covered precision, language match).
+4. Known weaknesses, honestly (from HANDOFF: citation precision 0.49, nynorsk mixing, the q081 kind of error, two gaps missed in C).
+5. Run it yourself: commands from CLAUDE.md. Link to the demo.
+6. Data and licences: law text from Lovdata under NLOD 2.0 with attribution; handbooks are invented.
+
+*Publishing (each step needs Kai's go at the time):*
+- Before the repo goes public: check git history and files for secrets, personal data and absolute paths; check that nothing under `data/` was ever committed.
+- Create the GitHub repo, push, turn on Pages from `site/`. Kai chooses the code licence then.
+
+*Left out:* live questions, uploads, any hosted model, analytics.
+
 ## Later ideas (not scheduled)
 
 - Show the version of the law in force on a given date.
@@ -324,4 +356,3 @@ Live browser check with the adjacent checkout's data and local Ollama: B matched
 - A company's own documents, with each user seeing only what they have access to.
 - Teams/Slack bot.
 - Deployment on Norwegian or EU hosting.
-- Public demo and a write-up of the evaluation results for the CV.
