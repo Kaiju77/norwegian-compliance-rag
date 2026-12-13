@@ -17,7 +17,7 @@ QUESTION = {"id": "q1", "language": "nb", "split": "dev", "question": "Hva er kr
 def fixture_app():
     def complete(system, user):
         return {"status": "covered", "reason": "<test>", "passages": ["B-1", "unknown"],
-                "answer": "Et svar", "sources": [CID]}
+                "answer": "Et svar", "claims": [{"source": CID, "ledd": None, "quote": "x"}]}
 
     return App({CID: CHUNK, "unused": {}}, [REQ], {"B": ("# B-1 HMS\nLes dette.", dict(SHEET, sector="mat"))},
                Search([CID]), lambda passages: Search(["B-1"]), complete, model="fixture")
@@ -70,7 +70,7 @@ class DemoTests(unittest.TestCase):
         self.assertEqual(data["questions"], [{
             "id": "q1", "question": QUESTION["question"], "split": "dev", "language": "nb",
             "answer": "Et svar", "reference": "Referanse", "citations": [CID],
-            "hit": True, "not_covered": False,
+            "hit": True, "not_covered": False, "labels": {CID: "Lov § 1"},
         }])
 
     def test_static_assets_resolve_beside_snapshot_and_local_server_has_no_snapshot(self):

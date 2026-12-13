@@ -33,6 +33,7 @@ def prepared_question(q, answer):
         "id": q["id"], "split": q["split"], "language": q["language"],
         "question": q["question"], "reference": q["answer"], "answer": result["answer"],
         "citations": result["sources"], "not_covered": result["not_covered"],
+        "labels": {c["id"]: c["citation"] for c in result.get("citations", [])},
         "hit": bool(scores["citation_hit"]) if scores["answerable"] else None,
     }
 

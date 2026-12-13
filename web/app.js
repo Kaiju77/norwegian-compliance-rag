@@ -264,7 +264,8 @@ function showAnswer(answer, result) {
     const row = element("details");
     const box = element("div", null, "detail");
     showLaw(box, citation);
-    row.append(element("summary", citation.citation), box);
+    const label = (demo && result.labels && result.labels[source]) || citation.citation;
+    row.append(element("summary", label), box);
     answer.append(row);
   }
 }
