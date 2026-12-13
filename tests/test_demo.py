@@ -19,7 +19,7 @@ def fixture_app():
         return {"status": "covered", "reason": "<test>", "passages": ["B-1", "unknown"],
                 "answer": "Et svar", "sources": [CID]}
 
-    return App({CID: CHUNK, "unused": {}}, [REQ], {"B": ("# B-1 HMS\nLes dette.", SHEET)},
+    return App({CID: CHUNK, "unused": {}}, [REQ], {"B": ("# B-1 HMS\nLes dette.", dict(SHEET, sector="mat"))},
                Search([CID]), lambda passages: Search(["B-1"]), complete, model="fixture")
 
 
@@ -56,6 +56,7 @@ class DemoTests(unittest.TestCase):
         self.assertEqual((data["commit"], data["model"]), ("abc", "fixture"))
         self.assertRegex(data["date"], r"^\d{4}-\d{2}-\d{2}$")
         book, = data["examples"]
+        self.assertEqual(book["sector"], "mat")
         self.assertEqual((book["id"], book["name"], book["employees"], book["special_danger"]),
                          ("B", "Kafé", 12, False))
         finding, = book["findings"]
@@ -71,6 +72,16 @@ class DemoTests(unittest.TestCase):
             "answer": "Et svar", "reference": "Referanse", "citations": [CID],
             "hit": True, "not_covered": False,
         }])
+
+    def test_static_assets_resolve_beside_snapshot_and_local_server_has_no_snapshot(self):
+        web = export_demo.ROOT / "web"
+        html = (web / "index.html").read_text(encoding="utf-8")
+        self.assertIn('src="./app.js"', html)
+        self.assertIn('href="./style.css"', html)
+        self.assertIn('fetch("./demo.json")', (web / "app.js").read_text(encoding="utf-8"))
+        app = fixture_app()
+        self.assertEqual(app.route("GET", "/demo.json")[0], 404)
+        self.assertEqual(app.route("GET", "/api/examples")[0], 200)
 
     def test_quick_run_keeps_handbooks(self):
         with (

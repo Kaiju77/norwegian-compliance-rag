@@ -6,7 +6,7 @@ const labels = {
   covered: "Dekket", not_applicable: "Gjelder ikke"
 };
 const order = Object.keys(labels);
-let examples = [], running = false, report, asking = false;
+let examples = [], running = false, report, asking = false, demo;
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -38,17 +38,43 @@ for (const tab of ["gap", "ask"]) {
   };
 }
 
-api("examples").then(data => {
-  examples = data.examples;
+async function start() {
+  try {
+    const response = await fetch("./demo.json");
+    if (response.ok) demo = await response.json();
+  } catch {
+    // The local server has no snapshot.
+  }
+  byId("mode").textContent = demo ? "Demo" : "Kjører lokalt";
+  if (demo) {
+    byId("source").replaceChildren();
+    byId("company").hidden = byId("runBar").hidden = byId("meter").hidden = true;
+    byId("questionForm").hidden = byId("askIntro").hidden = true;
+    byId("banner").hidden = byId("own").hidden = byId("prepared").hidden = false;
+    byId("stamp").textContent = demo.model + " · " + demo.date;
+    byId("split").onchange = byId("language").onchange = showQuestions;
+    showQuestions();
+  }
+  document.querySelector("main").hidden = false;
+  examples = (demo || await api("examples")).examples;
   for (const e of examples) {
     byId("source").add(new Option("Syntetisk eksempel " + e.id + " · " + e.name, e.id));
   }
-}).catch(e => byId("gapError").textContent = e.message);
+  if (demo) byId("source").onchange();
+}
 
 byId("source").onchange = () => {
   const e = examples.find(item => item.id === byId("source").value);
   byId("upload").hidden = byId("file").disabled = byId("company").disabled = Boolean(e);
   byId("synthetic").hidden = !e;
+  if (demo) {
+    byId("report").hidden = false;
+    byId("title").textContent = e.name;
+    byId("rows").replaceChildren();
+    byId("filter").value = "";
+    render(e);
+    return;
+  }
   byId("name").value = e ? e.name : "";
   byId("employees").value = e ? e.employees : "";
   byId("danger").value = e ? (e.special_danger ? "yes" : "no") : "";
@@ -112,7 +138,7 @@ function finding(f) {
     if (!row.open || full.dataset.loaded) return;
     full.dataset.loaded = "true";
     try {
-      showLaw(full, await api("chunk/" + encodeURIComponent(f.chunk_id)));
+      showLaw(full, demo ? demo.chunks[f.chunk_id] : await api("chunk/" + encodeURIComponent(f.chunk_id)));
     } catch (e) {
       full.textContent = e.message;
       delete full.dataset.loaded;
@@ -144,10 +170,16 @@ function render(job) {
     item.prepend(element("b", count));
     byId("counts").append(item);
   }
-  const prefix = {queued: "I kø", running: "Analyserer", done: "Ferdig", error: "Avbrutt"};
-  byId("progress").textContent = prefix[job.status] + " · " + job.progress + " av " + job.total + " krav";
-  byId("meter").max = job.total;
-  byId("meter").value = job.progress;
+  if (demo) {
+    byId("progress").textContent = (job.sector ? job.sector + " · " : "")
+      + job.employees + " ansatte · Særlig fare for liv eller helse: "
+      + (job.special_danger ? "ja" : "nei");
+  } else {
+    const prefix = {queued: "I kø", running: "Analyserer", done: "Ferdig", error: "Avbrutt"};
+    byId("progress").textContent = prefix[job.status] + " · " + job.progress + " av " + job.total + " krav";
+    byId("meter").max = job.total;
+    byId("meter").value = job.progress;
+  }
   if (job.scores) {
     const percent = n => n.toLocaleString("nb-NO", {style: "percent", maximumFractionDigits: 1});
     byId("scores").textContent = "Andel riktige vurderinger: " + percent(job.scores.accuracy)
@@ -162,6 +194,7 @@ function waiting() {
 
 byId("analysis").onsubmit = async event => {
   event.preventDefault();
+  if (demo) return;
   byId("run").disabled = true;
   byId("actions").hidden = true;
   byId("gapError").textContent = "";
@@ -217,6 +250,41 @@ byId("download").onclick = () => {
 };
 byId("print").onclick = () => window.print();
 
+function showAnswer(answer, result) {
+  answer.append(element("p", result.not_covered ? "Kildene dekker ikke spørsmålet" : result.answer, "text"));
+  for (const source of result.citations) {
+    const citation = demo ? demo.chunks[source] : source;
+    const row = element("details");
+    const box = element("div", null, "detail");
+    showLaw(box, citation);
+    row.append(element("summary", citation.citation), box);
+    answer.append(row);
+  }
+}
+
+function showQuestions() {
+  const split = byId("split").value, language = byId("language").value;
+  const list = byId("questions");
+  list.replaceChildren();
+  for (const q of demo.questions) {
+    if ((split && q.split !== split) || (language && q.language !== language)) continue;
+    const row = element("details");
+    const panel = element("div", null, "detail");
+    row.append(element("summary", q.id + " · " + q.question), panel);
+    row.ontoggle = () => {
+      if (!row.open || panel.childElementCount) return;
+      panel.append(element("h3", "Modellsvar"));
+      showAnswer(panel, q);
+      const verdict = q.hit === null
+        ? (q.not_covered ? "Riktig avvist" : "Feil – burde vært avvist")
+        : (q.hit ? "Kildetreff" : "Ingen kildetreff");
+      panel.append(element("h3", "Fasit"), element("p", q.reference, "text"), element("strong", verdict));
+    };
+    list.append(row);
+  }
+  byId("questionCount").textContent = list.childElementCount + " spørsmål";
+}
+
 byId("questionForm").onsubmit = async event => {
   event.preventDefault();
   const button = event.currentTarget.querySelector("button");
@@ -228,15 +296,8 @@ byId("questionForm").onsubmit = async event => {
   const question = byId("question").value;
   try {
     const result = await api("ask", {question});
-    answer.append(element("h2", result.question), element("p",
-      result.not_covered ? "Kildene dekker ikke spørsmålet" : result.answer, "text"));
-    for (const citation of result.citations) {
-      const row = element("details");
-      const box = element("div", null, "detail");
-      showLaw(box, citation);
-      row.append(element("summary", citation.citation), box);
-      answer.append(row);
-    }
+    answer.append(element("h2", result.question));
+    showAnswer(answer, result);
   } catch (e) {
     byId("askError").textContent = e.message;
   } finally {
@@ -244,3 +305,8 @@ byId("questionForm").onsubmit = async event => {
     waiting();
   }
 };
+
+start().catch(e => {
+  document.querySelector("main").hidden = false;
+  byId("gapError").textContent = e.message;
+});

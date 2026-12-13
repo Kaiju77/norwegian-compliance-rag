@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HMS-kontroll</title>
-  <link rel="stylesheet" href="/style.css">
-  <script defer src="/app.js"></script>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -17,9 +17,15 @@
     <button aria-pressed="true" id="gapTab">Gapanalyse</button>
     <button aria-pressed="false" id="askTab">Spør om loven</button>
   </nav>
-  <span class="local">Kjører lokalt</span>
+  <span class="local" id="mode"></span>
 </div></header>
-<main class="wrap">
+<main class="wrap" hidden>
+<aside id="banner" hidden>
+  <p lang="en">Explore three fictional workplace safety handbooks and compare AI answers with their sources.
+    <a href="REPO_URL#readme">Read how it works and see the scores</a>.</p>
+  <strong>Demo med forhåndsberegnede svar. Håndbøkene er oppdiktet. Svarene kommer fra en språkmodell og er ikke juridisk rådgivning.</strong>
+  <p id="stamp"></p>
+</aside>
 <section id="gap">
   <div id="setup">
     <h1>Gapanalyse</h1>
@@ -40,6 +46,7 @@
           </label>
           <p id="synthetic" hidden>Syntetisk eksempel med oppdiktet virksomhet. Rapporten sammenlignes med fasiten.</p>
         </div>
+        <p id="own" hidden>Egne håndbøker: <a href="REPO_URL">last ned koden og kjør lokalt</a></p>
         <fieldset id="company">
           <legend>Virksomhet</legend>
           <label>Navn<input required id="name" maxlength="200" autocomplete="organization"></label>
@@ -53,7 +60,7 @@
           </div>
         </fieldset>
       </div>
-      <div class="bar action">
+      <div class="bar action" id="runBar">
         <small>Håndboken blir på denne maskinen.</small>
         <button class="primary" id="run">Kjør gapanalyse</button>
       </div>
@@ -83,7 +90,20 @@
 </section>
 <section id="ask" hidden>
   <h1>Spør om loven</h1>
-  <p>Still et spørsmål på bokmål, nynorsk eller engelsk. Søket omfatter alle lover og forskrifter i samlingen.</p>
+  <p id="askIntro">Still et spørsmål på bokmål, nynorsk eller engelsk. Søket omfatter alle lover og forskrifter i samlingen.</p>
+  <div id="prepared" hidden>
+    <div class="bar filters">
+      <label>Datasett <select id="split">
+        <option value="">Alle</option><option value="dev">Utvikling</option><option value="test">Test</option>
+      </select></label>
+      <label>Språk <select id="language">
+        <option value="">Alle</option><option value="nb">Bokmål</option>
+        <option value="nn">Nynorsk</option><option value="en">Engelsk</option>
+      </select></label>
+    </div>
+    <p id="questionCount" role="status"></p>
+    <div id="questions"></div>
+  </div>
   <form class="card" id="questionForm" novalidate>
     <label>Spørsmål<textarea rows="3" id="question" required maxlength="4000"
       placeholder="Hvor mange timer kan den alminnelige arbeidstiden være per uke?"></textarea></label>

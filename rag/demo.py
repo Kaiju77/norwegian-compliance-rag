@@ -20,7 +20,7 @@ def handbook(hid, markdown, sheet, requirements, check):
             "expected": expected[f["chunk_id"], f["point"]],
             "passages": [{**p, "text": texts[p["id"]]} for p in f["passages"]],
         })
-    return {"id": hid, "name": sheet["company"], **company,
+    return {"id": hid, "name": sheet["company"], "sector": sheet.get("sector", ""), **company,
             "findings": findings, "scores": gap_scores(report, sheet)}
 
 
