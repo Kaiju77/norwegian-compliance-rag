@@ -2,6 +2,7 @@
 
 ## Where things stand
 
+- 2026-12-13: PLAN item 7 (static public demo + English README) is designed and committed, not built. Build it with Codex Astra in its own worktree, as one heavy build; Astra's allowance was spent on 13 December (reset about 3 hours later). The export step needs `data/`, bge-m3 and Ollama, so Codex builds and tests on fixtures, and the real `export_demo.py` run happens in the main checkout afterwards. Publishing (GitHub repo, Pages, licence) needs Kai's go at each step.
 - 2026-12-13: PLAN item 6 (local web page) is built and merged: `python scripts/serve.py`, then open the address it prints. Gap report with both sources per finding, example scores, report download, question tab. 118 tests pass. Codex's browser check passed; the TESTING-NOTES play-through line is open.
 - 2026-12-13: item 6 built, 118 tests pass. See PLAN item 6 for decisions and the live Chrome check. Run `python scripts/serve.py` in the checkout with the law data and cached model. This worktree has no `data/`.
 
@@ -16,7 +17,7 @@
 
 - 2026-12-12: all rechecks and the core-law line were run live and pass (TESTING-NOTES). The two older item 5 lines stay unticked; their findings are answered by the rechecks or listed as weaknesses.
 - Known weaknesses: nynorsk answers mix in Bokmål forms; sector paragraphs still sometimes cited beside the general one (citation precision 0.49); answers sometimes carry an exception from one ledd over to the next (q081: says the 3–6 month notice periods can be shortened by agreement); q059 (a question about one company) still answered; gap hms-09/hms-21 judgments on B.
-- Next: manual item 6 play-through in TESTING-NOTES. The earlier item 5 rechecks stand.
+- Next: build PLAN item 7.
 
 ## Known loose ends
 
