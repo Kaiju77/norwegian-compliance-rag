@@ -1,4 +1,4 @@
-"""Gap check: judge each HMS requirement against a handbook's passages (PLAN item 5a).
+"""Gap check: judge each requirement against a handbook's passages.
 
 No network: the model is a ``complete_json(system, user) -> dict`` callable and
 the searcher is any object with ``search(query, k) -> [(passage_id, score)]``.
@@ -14,14 +14,23 @@ from rag.requirements import applies
 STATUSES = ("covered", "partial", "missing")
 MAX_PASSAGE_CHARS = 1500
 
-SYSTEM = (
-    "Du er en nøyaktig HMS-revisor. Du vurderer om utdrag fra en HMS-håndbok oppfyller ett lovkrav. "
+OUTPUT = (
     "Svar bare med JSON: {\"status\": \"covered\"|\"partial\"|\"missing\", \"passages\": [id, ...], "
     "\"reason\": \"én setning på bokmål\"}. "
     "covered = kravet er oppfylt i sin helhet; partial = noe av kravet mangler; "
     "missing = utdragene oppfyller ikke kravet. "
     "I \"passages\" skal du bare ta med id-ene til utdragene som faktisk viser at kravet er oppfylt "
     "(tom liste ved missing). Bruk bare id-er fra utdragene du får."
+)
+
+
+SYSTEM = (
+    "Du er en nøyaktig HMS-revisor. Du vurderer om utdrag fra en HMS-håndbok oppfyller ett lovkrav. "
+    + OUTPUT
+)
+RULE_SYSTEM = (
+    "Du er en nøyaktig revisor. Du vurderer om utdrag fra en håndbok oppfyller ett krav. "
+    + OUTPUT
 )
 
 
@@ -48,8 +57,9 @@ def not_applicable_reason(req, company):
 def build_prompt(req, shown):
     """shown: list of (passage_id, heading, text)."""
     parts = "\n\n".join(f"[{pid}] {heading}\n{text[:MAX_PASSAGE_CHARS]}" for pid, heading, text in shown)
+    label = "Krav" if req["chunk_id"].startswith("rule:") else "Lovkrav"
     return (
-        f"Lovkrav ({req['citation']}): {' … '.join(req['law_text'])}\n"
+        f"{label} ({req['citation']}): {' … '.join(req['law_text'])}\n"
         f"Hva håndboka må vise: {req['requirement']}\n"
         f"Se etter: {', '.join(req['evidence'])}\n\n"
         f"Utdrag fra håndboka:\n{parts}"
@@ -71,7 +81,8 @@ def judge_requirement(req, shown, complete_json):
         "citation": req["citation"], "url": req["url"], "law_text": list(req["law_text"]),
         "shown": [pid for pid, _, _ in shown],
     }
-    reply, error = ask_checked(complete_json, SYSTEM, build_prompt(req, shown), _check)
+    system = RULE_SYSTEM if req["chunk_id"].startswith("rule:") else SYSTEM
+    reply, error = ask_checked(complete_json, system, build_prompt(req, shown), _check)
     if reply is None:
         return {**finding, "status": "error", "passages": [], "reason": "", "error": error,
                 "dropped": [], "flags": []}

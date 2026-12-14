@@ -2,6 +2,7 @@
 
 import base64
 import json
+import re
 import secrets
 import threading
 import time
@@ -14,6 +15,8 @@ from rag.docx import read_docx
 from rag.evaluate import gap_scores
 from rag.gapcheck import check_handbook
 from rag.handbooks import split_any
+from rag.pdf import pdf_to_text
+from rag.rules import NUMBER, clause_id, extract_requirements, requirement, split_clauses
 
 HOST = "127.0.0.1"
 PORT = 8765
@@ -37,16 +40,18 @@ def upload(body):
     name = body.get("filename")
     encoded = body.get("file")
     if not isinstance(name, str) or not isinstance(encoded, str):
-        raise ValueError("Velg en håndbok.")
+        raise ValueError("Velg en fil.")
     ext = Path(name).suffix.lower()
-    if ext not in {".docx", ".md", ".txt"}:
-        raise ValueError("Velg en Word-fil (.docx) eller en tekstfil (.md eller .txt).")
+    if ext not in {".docx", ".md", ".txt", ".pdf"}:
+        raise ValueError("Velg en Word-fil (.docx), PDF eller tekstfil (.md eller .txt).")
     try:
         data = base64.b64decode(encoded, validate=True)
     except ValueError:
         raise ValueError("Kan ikke lese filen.") from None
     if len(data) > MAX_FILE:
         raise ValueError(TOO_LARGE)
+    if ext == ".pdf":
+        return pdf_to_text(data)
     try:
         text = read_docx(data) if ext == ".docx" else data.decode("utf-8-sig")
         if "\0" in text:
@@ -54,6 +59,38 @@ def upload(body):
         return text
     except ValueError as e:
         raise ValueError("Kan ikke lese filen. Bruk Word eller tekst i UTF-8.") from e
+
+
+def reviewed_list(source, items):
+    """Validate portable lists and edits alike. Only source text can verify a quote."""
+    doc, title, clauses = (source.get(k) for k in ("doc", "title", "clauses"))
+    if (not isinstance(doc, str) or not re.fullmatch(r"[\w.-]+", doc) or doc == "hms"
+            or not isinstance(title, str) or not title.strip()
+            or not isinstance(clauses, list) or not isinstance(items, list) or not items):
+        raise ValueError("Velg en gyldig liste med minst ett krav.")
+    lookup = {}
+    for clause in clauses:
+        if (not isinstance(clause, (list, tuple)) or len(clause) != 4
+                or not all(isinstance(v, str) for v in clause)):
+            raise ValueError("Ugyldig punkt.")
+        cid, point, heading, text = clause
+        if cid != clause_id(doc, point) or cid in lookup or not re.fullmatch(NUMBER, point, re.I):
+            raise ValueError("Ugyldig punktnummer.")
+        lookup[cid] = clause
+    rows = []
+    for i, item in enumerate(items, 1):
+        cid = item.get("chunk_id") if isinstance(item, dict) else None
+        if not isinstance(cid, str) or cid not in lookup:
+            raise ValueError(f"Velg et punkt for krav {i}.")
+        quotes = item.get("law_text", [])
+        if not isinstance(quotes, list) or len(quotes) > 1:
+            raise ValueError("Ugyldig sitat.")
+        quote = item.get("quote", quotes[0] if quotes else "")
+        row = requirement(lookup[cid], title, i, {**item, "quote": quote})
+        if quote and row["unquoted"]:
+            raise ValueError(f"Sitatet i krav {i} finnes ikke i punkt {row['point']}.")
+        rows.append(row)
+    return {"doc": doc, "title": title, "clauses": clauses, "requirements": rows}
 
 
 class App:
@@ -69,17 +106,33 @@ class App:
         self.tokens = tokens
         self.model_lock = threading.Lock()
         self.jobs = {}
+        self.drafts = {}
+        self.approved = {}
+        self.clauses = {}
         self.state_lock = threading.Lock()
 
     def route(self, method, path, body=None):
         if method == "GET":
+            if path == "/api/rules":
+                with self.state_lock:
+                    return 200, [{"doc": doc, "title": r["title"], "count": len(r["requirements"])}
+                                 for doc, r in self.approved.items()]
+            if path.startswith("/api/rules/"):
+                with self.state_lock:
+                    source = self.approved.get(unquote(path.removeprefix("/api/rules/")))
+                    if source:
+                        return 200, source
             if path == "/api/examples":
                 return 200, {"total": len(self.reqs), "examples": [
                     {"id": hid, "name": sheet["company"], "employees": sheet["employees"],
                      "special_danger": sheet.get("special_danger", True)}
                     for hid, (_, sheet) in self.examples.items()]}
             if path.startswith("/api/chunk/"):
-                chunk = self.chunks.get(unquote(path.removeprefix("/api/chunk/")))
+                cid = unquote(path.removeprefix("/api/chunk/"))
+                with self.state_lock:
+                    if cid in self.clauses:
+                        return 200, self.clauses[cid]
+                chunk = self.chunks.get(cid)
                 if chunk:
                     return 200, {"id": chunk["id"], "text": chunk["text"],
                                  "citation": citation_line(chunk), "url": chunk.get("url", "")}
@@ -92,6 +145,11 @@ class App:
         if method == "POST":
             if not isinstance(body, dict):
                 return 400, {"error": "Ugyldig forespørsel."}
+            if path in ("/api/rules/upload", "/api/rules/approve", "/api/rules/import"):
+                try:
+                    return 200, self.rules(path, body)
+                except ValueError as e:
+                    return 400, {"error": str(e)}
             if path == "/api/gap":
                 try:
                     return 202, {"job": self.start(body)}
@@ -110,7 +168,66 @@ class App:
                 return 200, result
         return 404, {"error": "Fant ikke det du ba om."}
 
+    def rules(self, path, body):
+        if path == "/api/rules/upload":
+            text = upload(body)
+            title = Path(body["filename"]).stem.strip()
+            doc = re.sub(r"[^\w.-]+", "-", title).strip(".-") or "regelverk"
+            if doc == "hms":
+                doc = "hms-regler"
+            with self.state_lock:
+                if doc in self.approved:
+                    raise ValueError("Listen finnes allerede. Gi filen et annet navn.")
+            clauses = split_clauses(text, doc)
+            if not clauses:
+                raise ValueError("Fant ingen nummererte punkter. Bruk overskrifter som 4.2 eller § 3.")
+            try:
+                with self.model_lock:
+                    rows = extract_requirements(clauses, title, self.complete_json)
+            except (ValueError, OSError):
+                raise ValueError(MODEL_ERROR) from None
+            key = secrets.token_hex(16)
+            source = {"doc": doc, "title": title, "clauses": clauses}
+            with self.state_lock:
+                self.drafts[key] = source
+            return {**source, "draft": key, "requirements": rows}
+
+        key = None
+        source = body
+        if path == "/api/rules/approve":
+            key = body.get("draft")
+            with self.state_lock:
+                source = self.drafts.get(key) if isinstance(key, str) else None
+            if not source:
+                raise ValueError("Last opp regelverket på nytt.")
+        result = reviewed_list(source, body.get("requirements"))
+        doc = result["doc"]
+        if len(json.dumps(result, ensure_ascii=False).encode()) > MAX_BODY:
+            raise ValueError("Listen med kildetekst er for stor til å lagres.")
+        with self.state_lock:
+            if doc in self.approved:
+                raise ValueError("Listen finnes allerede. Gi filen et annet navn.")
+            self.approved[doc] = result
+            for cid, point, heading, text in result["clauses"]:
+                self.clauses[cid] = {"id": cid, "citation": f"{result['title']} {point}",
+                                     "text": (heading + "\n" + text).strip(), "url": None}
+            self.drafts.pop(key, None)
+        return result
+
     def start(self, body):
+        sources = body.get("sources", ["hms"])
+        if (not isinstance(sources, list) or not sources or not all(isinstance(s, str) for s in sources)
+                or len(set(sources)) != len(sources)):
+            raise ValueError("Velg minst ett regelverk.")
+        reqs = []
+        with self.state_lock:
+            for doc in sources:
+                if doc == "hms":
+                    reqs.extend(self.reqs)
+                elif doc in self.approved:
+                    reqs.extend(self.approved[doc]["requirements"])
+                else:
+                    raise ValueError("Velg et godkjent regelverk.")
         hid = body.get("example")
         sheet = None
         if hid is not None:
@@ -131,17 +248,18 @@ class App:
         if len({p[0] for p in passages}) != len(passages):
             raise ValueError("Flere utdrag har samme nummer. Gi dem ulike numre.")
         key = secrets.token_hex(16)
-        job = {"status": "queued", "total": len(self.reqs), "findings": []}
+        job = {"status": "queued", "total": len(reqs), "findings": []}
         with self.state_lock:
             self.jobs[key] = job
-        args = (job, markdown, company, passages, hid or body.get("filename"), sheet)
+        args = (job, markdown, company, passages, hid or body.get("filename"),
+                sheet if sources == ["hms"] else None, reqs)
         threading.Thread(target=self.run, args=args, daemon=True).start()
         return key
 
-    def run(self, job, markdown, company, passages, name, sheet):
+    def run(self, job, markdown, company, passages, name, sheet, reqs):
         try:
             texts = {pid: text for pid, _, text in passages}
-            requirements = {r["id"]: r["requirement"] for r in self.reqs}
+            requirements = {r["id"]: r["requirement"] for r in reqs}
             gold = {(r["chunk_id"], r["point"]): r["status"] for r in sheet["requirements"]} if sheet else {}
 
             def publish(f):
@@ -160,7 +278,7 @@ class App:
                 start = time.monotonic()
                 before = self.tokens()
                 searcher = self.make_searcher(passages)
-                report = check_handbook(markdown, company, self.reqs, searcher, self.complete_json,
+                report = check_handbook(markdown, company, reqs, searcher, self.complete_json,
                                         k=8, on_finding=publish)
                 used = [end - initial for end, initial in zip(self.tokens(), before)]
             scores = gap_scores(report, sheet) if sheet else None

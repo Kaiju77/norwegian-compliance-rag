@@ -8,6 +8,7 @@ from http.server import BaseHTTPRequestHandler
 
 from rag.web import App, LocalServer, MAX_FILE
 from scripts import serve
+from tests.test_rules import tiny_pdf
 
 CID = "L/§1"
 CHUNK = {"id": CID, "text": "Hele teksten", "short_title": "Lov", "paragraph": "§ 1",
@@ -71,6 +72,51 @@ class RouteTests(unittest.TestCase):
         row = result["findings"][0]
         self.assertEqual(row["passages"][0]["text"], "<b>abc</b>")
         self.assertEqual(row["dropped"], ["X"])
+
+    def test_review_and_join_sources(self):
+        self.app.complete_json = lambda *_: {"requirements": [{"requirement": "Test", "quote": "Oops"}]}
+        post = lambda action, body: self.app.route("POST", "/api/rules/" + action, body)
+        code, draft = post("upload", upload("## § 3 Bok\nArkiv".encode(), "Min bok.md"))
+        self.assertEqual(code, 200)
+        self.assertTrue(draft["requirements"][0]["unquoted"])
+        self.assertEqual(self.app.route("GET", "/api/rules")[1], [])
+        for sources in ([], ["Min-bok"], ["hms", "hms"]):
+            self.assertEqual(self.app.route("POST", "/api/gap", {"example": "B", "sources": sources})[0], 400)
+        row = {"chunk_id": "rule:Min-bok/§3", "requirement": "Lagre", "quote": "Oops"}
+        edits = {"draft": draft["draft"], "requirements": [row]}
+        self.assertEqual(post("approve", edits)[0], 400)
+        row["quote"] = "Arkiv"
+        edits["requirements"].append({"chunk_id": row["chunk_id"], "requirement": "Les"})
+        self.assertEqual(post("approve", edits)[0], 200)
+        saved = self.app.route("GET", "/api/rules/Min-bok")[1]
+        self.assertTrue(saved["requirements"][1]["unquoted"])
+        self.assertEqual(self.app.route("GET", "/api/chunk/rule%3AMin-bok%2F%C2%A73")[1]["text"], "Bok\nArkiv")
+        self.assertEqual(post("import", saved)[0], 400)
+        prompts = []
+
+        def judge(system, user):
+            prompts.append((system, user))
+            return {"status": "missing", "passages": []}
+
+        self.app.complete_json = judge
+        result = self.finish(self.start({"example": "B", "sources": ["hms", "Min-bok"]}))
+        self.assertEqual(result["total"], 3)
+        self.assertIsNone(result["scores"])
+        self.assertIn("lovkrav", prompts[0][0])
+        self.assertTrue(prompts[0][1].startswith("Lovkrav"))
+        self.assertNotIn("lovkrav", prompts[1][0])
+        self.assertIn("Krav (Min bok § 3): Arkiv", prompts[1][1])
+        fresh = App({}, [], {}, None, None, None)
+        self.assertEqual(fresh.route("GET", "/api/rules")[1], [])
+        self.assertEqual(fresh.route("POST", "/api/rules/import", saved), (200, saved))
+        self.assertEqual(fresh.route("GET", "/api/chunk/" + row["chunk_id"])[0], 200)
+
+    def test_pdf_uploads(self):
+        self.assertEqual(self.finish(self.start(upload(tiny_pdf(), "test.pdf")))["status"], "done")
+        self.app.complete_json = lambda *_: []
+        code, draft = self.app.route("POST", "/api/rules/upload", upload(tiny_pdf(), "test.pdf"))
+        self.assertEqual(code, 200)
+        self.assertEqual(draft["clauses"][0][3], "Keep records.")
 
     def test_invalid_inputs(self):
         for body in [upload(b"x" * (MAX_FILE + 1)), upload(b""), upload(b"\xff"), upload(b"x", "x.pdf"),
