@@ -385,7 +385,28 @@ Done when: the above holds on dev, tests pass, one test run is in RESULTS.md, an
 
 **Built (2026-12-14, Claude):** `check_answer` and `only_deletes` in `rag/answer.py`, on by default; `--no-check` and `--check-only` in `scripts/evaluate_answers.py`. 133 tests pass. q081 fixed; dev judge agrees 0.633 → 0.667, test 0.760 → 0.800, contradicts unchanged (RESULTS.md). Decisions: (1) the first, broad check prompt rewrote 48 of 60 dev answers and was dropped for one that looks only for the moved-exception error; (2) the check may only strike words, enforced in code, because the model added text twice on dev (q017 added an "unless agreed" exception itself); (3) scored with `--check-only` on stored answers so before and after compare the same answers. Demo re-exported and README updated on Kai's go (2026-12-14), and pushed.
 
+
+### 10. The company's own rule documents (designed 2026-12-14)
+
+Goal: a company uploads its own rule documents (a licensed ISO standard, a tariff agreement, its own extra staff rules), reviews the requirements the model extracts from them, and checks its handbook against those as well as the law, with a citation on both sides (VISION 2026-12-14). Nothing uploaded leaves the machine.
+
+Design:
+1. **Stand-in documents (Claude writes them, hand-made, committed).** `testsets/rules/iso-standin.md`: an invented ISO-like "standard for personnel management", numbered clauses (4.1, 4.2, ...), about 20 "shall" duties, some clauses with none (scope, definitions). `testsets/rules/tariff-standin.md`: an invented tariff agreement (§ 1, § 2, ...: working hours, overtime pay, notice, leave). Both start with a line saying they are invented. Each gets a hand answer list `*.requirements.json` in the requirement format below, and one invented personnel handbook `testsets/handbooks/D.md` with an answer sheet `D.answers.json` giving its status against both hand lists. The ISO stand-in is dev, the tariff stand-in is test; tuning happens on the ISO one only.
+2. **Splitting into clauses** in a new `rag/rules.py`: `split_clauses(text, doc_name)` gives `(clause_id, number, heading, text)` from numbered headings (`4.1`, `§ 3`, `Artikkel 5`, markdown headings). Clause ids are `rule:<doc>/<number>`. The files are .docx, .md or .txt, read the way handbooks are now (PDF waits for Kai, see the open question).
+3. **Extraction:** `extract_requirements(clauses, doc_title, complete_json)`, one model call per clause. Reply: a list of `{requirement, evidence, quote}`, possibly empty. Code keeps it traceable: every `quote` must be a verbatim substring of the clause text, or the item is marked `unquoted` and shown that way in review, never dropped silently. Output uses the `requirements/hms.json` fields: `id` `<doc>-01`..., `chunk_id` = clause id, `point` = clause number, `citation` "<doc title> <number>", `law_text` = [quote], `applies_when` null, `url` null.
+4. **Review on the page (VISION 2026-12-14):** new section "Egne regelverk". Upload a rule document → clauses and extracted requirements appear in an editable list: change the requirement text and evidence, delete, add a new one (a new one must name a clause; a quote is optional but must be in the clause if given). "Godkjenn" saves the list for the session (cleared on Ctrl+C like handbooks). "Last ned liste" / "Last opp liste" (JSON) so a reviewed list need not be reviewed again. Model and file text are shown as text nodes.
+5. **Gap check against several sources:** the gap check form gets checkboxes: the law (HMS, on by default) and each approved rule list. `check_handbook` already takes any requirement list; the lists are joined. The judge prompt says "krav" with the source's name instead of "lovkrav". A finding from a rule document shows the clause text from the session store instead of a lovdata.no link (`/api/chunk/` also looks up uploaded clauses).
+6. **Scoring** `scripts/evaluate_rules.py`: extraction against the hand list (a hand requirement is found when an extracted one has the same clause and quotes overlapping text; recall, precision, unquoted share), and the gap check on handbook D with the extracted list vs the hand list (status agreement as for A, B, C). Results go in RESULTS.md.
+
+Done when: tests pass on fixtures; `evaluate_rules.py` reports extraction recall/precision on the ISO stand-in (dev) and one run on the tariff stand-in (test); the page lets you upload, review, approve and check; TESTING-NOTES gets a play-through line.
+
+Build split: Claude writes the stand-in documents, hand lists and handbook D first (step 1). Then steps 2–6 go to Codex (Astra 6.3, medium effort) in a worktree.
+
+Open question for Kai: licensed ISO copies are sold as PDF. Reading PDF needs a new package (`pypdf`, pure Python, free). Until then a company would have to save the standard as Word or text first.
+
 ## Proposal: HR, GDPR and ISO frameworks (2026-12-13, not decided)
+
+ISO and the company's own rules are decided (VISION 2026-12-14) and designed as item 10. HR law, GDPR and drafting are still open.
 
 Raised by Kai after a friend at an IT services company asked about ISO compliance for HR. Needs Kai's decision in VISION.md before any of it is built. Start after item 8.
 
