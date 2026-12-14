@@ -30,8 +30,15 @@ class RuleTests(unittest.TestCase):
             ("rule:bok/4.2", "4.2", "Fri", "A\nB"),
             ("rule:bok/§3", "§ 3", "Lønn", "C"),
             ("rule:bok/Artikkel5", "Artikkel 5", "Tid", "E")])
-        with self.assertRaises(ValueError):
-            split_clauses("§ 3 X\n§3 Y", "bok")
+        # A repeated number is body text, so numbered lists do not block an upload.
+        self.assertEqual(split_clauses("§ 3 X\n§3 Y\n1 A\nB\n1 C", "bok"), [
+            ("rule:bok/§3", "§ 3", "X", "§3 Y"), ("rule:bok/1", "1", "A", "B\n1 C")])
+
+    def test_quote_may_cross_a_line_break(self):
+        clauses = split_clauses("1 A\nLagre alt\nsom kommer inn.", "bok")
+        rows = extract_requirements(clauses, "Bok", Mock(return_value={"requirements": [
+            {"requirement": "A", "quote": "Lagre alt som kommer inn."}]}))
+        self.assertEqual(rows[0]["law_text"], ["Lagre alt som kommer inn."])
 
     def test_quotes_are_local_and_exact(self):
         clauses = split_clauses("1 A\nLagre alt.\n2 B\nLagre mer.", "bok")

@@ -19,29 +19,38 @@ def clause_id(doc, point):
 
 
 def split_clauses(text, doc_name):
-    """Return (id, point, heading, body). Unnumbered Markdown headings end a clause."""
+    """Return (id, point, heading, body). Unnumbered Markdown headings end a clause.
+
+    A number seen before (a list item "1.", a year) is body text, not a new clause.
+    """
     clauses, seen = [], set()
     lines = text.splitlines()
-    start = None
+    start = current = None
     for i, line in enumerate(lines):
         title = line.strip()
         match = HEADING.fullmatch(title)
+        if match and clause_id(doc_name, match[1]) in seen:
+            match = None
+            if not title.startswith("#"):
+                continue
         if not match and not re.match(r"^#{1,6}\s", title):
             continue
-        if start is not None:
-            clauses.append((cid, point, heading, "\n".join(lines[start:i]).strip()))
-        start = None
+        if current is not None:
+            clauses.append((*current, "\n".join(lines[start:i]).strip()))
+        current = None
         if match:
             point = match[1]
             cid = clause_id(doc_name, point)
-            if cid in seen:
-                raise ValueError(f"Flere punkter har nummer {point}. Gi dem ulike numre.")
             seen.add(cid)
-            heading = match[2] or ""
+            current = (cid, point, match[2] or "")
             start = i + 1
-    if start is not None:
-        clauses.append((cid, point, heading, "\n".join(lines[start:]).strip()))
+    if current is not None:
+        clauses.append((*current, "\n".join(lines[start:]).strip()))
     return clauses
+
+
+def _squash(text):
+    return " ".join(text.split())
 
 
 def requirement(clause, title, index, item):
@@ -58,7 +67,8 @@ def requirement(clause, title, index, item):
     if (not isinstance(duty, str) or not duty.strip() or not isinstance(quote, str)
             or not isinstance(evidence, list) or not all(isinstance(e, str) for e in evidence)):
         raise ValueError("Kontroller krav, søkeord og sitat.")
-    verified = bool(quote.strip()) and quote in text
+    quote = _squash(quote)  # PDF and docx text breaks lines inside sentences
+    verified = bool(quote) and quote in _squash(text)
     return {"id": f"{doc}-{index:02}", "chunk_id": cid, "point": point,
             "citation": f"{title} {point}", "requirement": duty.strip(),
             "evidence": [e.strip() for e in evidence if e.strip()],
