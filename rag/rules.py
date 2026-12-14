@@ -27,6 +27,24 @@ def clause_id(doc, point):
     return f"rule:{doc}/{''.join(point.split())}"
 
 
+def document_title(text, fallback):
+    """Name for citations: the first unnumbered top heading, before any " – " subtitle.
+
+    "# Eksempelstandard ES 100 – Personalforvaltning – Krav" gives "Eksempelstandard ES 100".
+    Falls back to the file name when the document has no such heading.
+    """
+    for line in text.splitlines():
+        line = line.strip()
+        match = re.fullmatch(r"#\s+(.+)", line)
+        if HEADING.fullmatch(line):
+            break
+        if match:
+            title = re.split(r"\s+[–—-]\s+", match[1].strip(" #"))[0].strip()
+            if title:
+                return title[:80]
+    return fallback
+
+
 def split_clauses(text, doc_name):
     """Return (id, point, heading, body). Unnumbered Markdown headings end a clause.
 

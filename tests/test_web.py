@@ -130,6 +130,10 @@ class RouteTests(unittest.TestCase):
         code, draft = self.app.route("POST", "/api/rules/upload", upload(tiny_pdf(), "test.pdf"))
         self.assertEqual(code, 200)
         self.assertEqual(draft["clauses"][0][3], "Keep records.")
+        self.assertEqual(draft["title"], "test")
+        text = "# Eksempelstandard ES 100 – Krav\n## 4.2 Policy\nPolicyen skal skrives.".encode()
+        code, draft = self.app.route("POST", "/api/rules/upload", upload(text, "fil 1.md"))
+        self.assertEqual((draft["doc"], draft["title"]), ("fil-1", "Eksempelstandard ES 100"))
 
     def test_invalid_inputs(self):
         for body in [upload(b"x" * (MAX_FILE + 1)), upload(b""), upload(b"\xff"), upload(b"x", "x.pdf"),

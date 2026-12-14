@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import Mock
 
 from rag.pdf import pdf_to_text
-from rag.rules import duty_text, extract_requirements, split_clauses
+from rag.rules import document_title, duty_text, extract_requirements, split_clauses
 
 
 def tiny_pdf():
@@ -33,6 +33,14 @@ class RuleTests(unittest.TestCase):
         # A repeated number is body text, so numbered lists do not block an upload.
         self.assertEqual(split_clauses("§ 3 X\n§3 Y\n1 A\nB\n1 C", "bok"), [
             ("rule:bok/§3", "§ 3", "X", "§3 Y"), ("rule:bok/1", "1", "A", "B\n1 C")])
+
+    def test_document_title(self):
+        self.assertEqual(document_title("SYNTETISK\n# Eksempelstandard ES 100 – Personal – Krav\n## 4 A", "fil"),
+                         "Eksempelstandard ES 100")
+        self.assertEqual(document_title("# Overenskomsten for lager\n1 A", "fil"), "Overenskomsten for lager")
+        # A numbered heading is a clause, not the title; no heading before it falls back to the file name.
+        self.assertEqual(document_title("# 1 Omfang\n# Vedlegg", "fil"), "fil")
+        self.assertEqual(document_title("Ingen overskrift", "fil"), "fil")
 
     def test_quote_may_cross_a_line_break(self):
         clauses = split_clauses("1 A\nLagre alt\nsom kommer inn.", "bok")

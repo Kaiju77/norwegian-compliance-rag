@@ -16,7 +16,7 @@ from rag.evaluate import gap_scores
 from rag.gapcheck import check_handbook
 from rag.handbooks import split_any
 from rag.pdf import pdf_to_text
-from rag.rules import NUMBER, clause_id, extract_requirements, requirement, split_clauses
+from rag.rules import document_title, NUMBER, clause_id, extract_requirements, requirement, split_clauses
 
 HOST = "127.0.0.1"
 PORT = 8765
@@ -173,14 +173,15 @@ class App:
     def rules(self, path, body):
         if path == "/api/rules/upload":
             text = upload(body)
-            title = Path(body["filename"]).stem.strip() or "Regelverk"
-            doc = re.sub(r"[^\w.-]+", "-", title).strip(".-") or "regelverk"
+            name = Path(body["filename"]).stem.strip() or "Regelverk"
+            doc = re.sub(r"[^\w.-]+", "-", name).strip(".-") or "regelverk"
             if doc == "hms":
                 doc = "hms-regler"
             with self.state_lock:
                 if doc in self.approved:
                     raise ValueError("Listen finnes allerede. Gi filen et annet navn.")
             clauses = split_clauses(text, doc)
+            title = document_title(text, name)
             if not clauses:
                 raise ValueError("Fant ingen nummererte punkter. Bruk overskrifter som 4.2 eller § 3.")
             try:
