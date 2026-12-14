@@ -178,3 +178,5 @@ After answering, a second model call looks for one error only: an exception or c
 | test (one run) | 2 of 25 | 0.760 / 0.240 / 0.000 | 0.800 / 0.200 / 0.000 |
 
 q081 (dev) loses "These periods apply unless a shorter notice period has been agreed in writing" and is now judged `agrees`. Test: q068 (nynorsk) loses a condition from another ledd (`partial` → `agrees`), q092 loses a sector sentence. Seven test rewrites were refused (four added words, three broken replies) and kept their answer. The dev replay used the prompt before its last wording change ("only strike words"); the test run used the final prompt. The check adds one model call per cited answer (about a minute on the Arc B580).
+
+Demo re-export with the ledd check (2026-12-14, fresh answers to all 100 questions): dev hit 0.950, precision 0.812; test hit 0.920, precision 0.758; not_covered precision 1.000 on both. Gap scores for A, B, C are unchanged. The differences from the table above come from new answers (the model is not deterministic), not from the check, which never changes sources. q081 in the demo no longer carries the "shorter by agreement" exception.

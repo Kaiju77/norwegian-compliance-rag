@@ -58,7 +58,7 @@ A gap means partial or missing coverage. Recall measures how many known gaps wer
 
 ### Cited answers
 
-Scores are from the [13 December 2026 runs](docs/RESULTS.md), after the change that keeps citations to the core laws. When an answer cites arbeidsmiljøloven or internkontrollforskriften, any other law it cites is shown under "Se også" and is not counted. Every reference in the test sets is a core law, so part of the precision gain comes from the test set itself. The test split was run once and was not tuned on. The demo shows exactly these answers.
+Scores are from the [13 December 2026 runs](docs/RESULTS.md), after the change that keeps citations to the core laws. When an answer cites arbeidsmiljøloven or internkontrollforskriften, any other law it cites is shown under "Se også" and is not counted. Every reference in the test sets is a core law, so part of the precision gain comes from the test set itself. The test split was run once and was not tuned on. The demo was re-exported on 14 December with the subsection check described under "Where it fails". The model does not give the same answer twice, so its answers score slightly differently: citation hit 0.950 / precision 0.812 on dev and 0.920 / 0.758 on test, with the same `not_covered` scores.
 
 | Run | Questions | Citation hit | Citation precision | `not_covered` precision | Language match |
 |---|---:|---:|---:|---:|---:|
@@ -79,7 +79,7 @@ A **citation hit** means at least one cited provision matches the reference on a
 
 - **False reassurance.** Two partially covered requirements in C were marked covered. Three synthetic handbooks provide little evidence about performance on real companies.
 - **Extra citations.** About one citation in four still falls outside the reference set, mostly another section of the same law. English answers cite the most extras (0.571 on test).
-- **Misplaced exceptions.** In q081 the model carried an exception into another subsection, claiming that three-to-six-month notice periods could be shortened by agreement. A prompt rule that an exception belongs to its own subsection did not fix it. A citation hit cannot establish that the interpretation is correct.
+- **Misplaced exceptions.** In q081 the model carried an exception into another subsection, claiming that three-to-six-month notice periods could be shortened by agreement. A prompt rule did not fix it. A second pass now checks each cited answer against the law text for this one error and may only strike words. Code refuses any rewrite that adds or changes text. It fixed q081 and raised the share of test answers judged as agreeing from 76 % to 80 %. Some rewrites are refused or fail, so the check does not catch every case. A citation hit cannot establish that the interpretation is correct.
 - **Mixed language.** Language match compares the detected answer language with the question label. An answer classified as Nynorsk can still contain Bokmål forms.
 
 ## Run locally
