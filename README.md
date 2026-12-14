@@ -87,7 +87,7 @@ A **citation hit** means at least one cited provision matches the reference on a
 Use Python 3.12 or newer in a virtual environment. The existing retrieval stack uses NumPy and sentence-transformers with PyTorch. Install Ollama separately and start its local service. The first setup requires internet access for law archives and model weights.
 
 ```sh
-python -m pip install numpy sentence-transformers
+python -m pip install numpy sentence-transformers pypdf
 ollama pull qwen3.5:9b
 python scripts/download_lovdata.py
 python scripts/build_chunks.py

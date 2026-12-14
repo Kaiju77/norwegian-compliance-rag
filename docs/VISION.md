@@ -39,6 +39,7 @@ It sets itself apart from generic "chat with your documents" tools in four ways:
 - 2026-12-13: Answers cite only the core laws (arbeidsmiljøloven, internkontrollforskriften) when the model cites one of them; other laws it cites are shown under "Se også" and are not counted as citations. The README says that every test-set reference is a core law, so part of the precision gain is built in.
 - 2026-12-14: Every company can upload its own rule documents as well as its handbooks: a licensed ISO standard (27001, 45003, 30201 and so on), a tariff agreement (tariffavtale), its own extra staff rules. The handbook is checked against those as well as the law, with the same citations on both sides. Uploaded rule documents stay on the company's machine and never go into the repo or the public demo. We test with made-up stand-in documents (an ISO-like standard and a tariff agreement) that we write ourselves. Raised by Kai's friend (IT services): ISO 27001, GDPR, tariff agreements, "feed it extra rules".
 - 2026-12-14: When a rule document is uploaded, the model extracts its requirements and the user reviews and corrects that list (edit, delete, add) before the check runs. A wrong or missing requirement would silently spoil the report. (Kai: "whatever you recommend".)
+- 2026-12-14: Uploads may be PDF as well as Word and text, read with the `pypdf` package (pure Python, free). This replaces the 2026-12-12 "no PDF for now" for both handbooks and rule documents.
 
 ## Still open
 - Interface: web page, Teams/Slack bot, or both.
