@@ -34,6 +34,8 @@ Read `docs/VISION.md`, `docs/PLAN.md` and `docs/HANDOFF.md` first.
 
 - `codex exec` started from a background shell waits on stdin forever: add `< /dev/null`. In a git worktree its sandbox can't write the shared git index, so it leaves its commits in a `.bundle` file; fetch it and `git reset` the branch to it.
 
+- Codex's sandbox can't start a browser (2026-12-14), so it can't do page play-throughs. Claude's built-in browser can: it blocks cross-origin fetches, so to upload test files, serve them from a small proxy that passes everything else to the app and rewrites the Origin header (the app refuses other origins).
+
 ## Ask Kai before
 
 - Changing a decision in VISION.md
