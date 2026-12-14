@@ -2,6 +2,7 @@
 
 ## Where things stand
 
+- 2026-12-14: PLAN item 8 is built (Claude) and published. Answers cite only the core laws when they cite one; other laws show under "Se også" (VISION 2026-12-13). Citation precision 0.49 → 0.79 on dev, 0.46 → 0.73 on test; test hit 0.92 → 0.88 (q092). The quoted-claims design was tried and dropped. New `--judge` flag in `evaluate_answers.py` (local model compares each answer with the reference). The demo is re-exported and the README updated. Still open: q081 moves an exception between ledd; the ledd rule in the prompt did not fix it. Next idea: a check step against the law text, tuned on dev. The HR/GDPR/ISO proposal in PLAN.md waits for Kai.
 - 2026-12-13: PLAN item 7 is built: `site/` holds the static demo (export of 100 questions and handbooks A, B, C), `README.md` the English write-up. 124 tests pass. Fresh test scores: hit 0.920, English 5/5 (RESULTS.md). Not published: `REPO_URL`/`DEMO_URL` placeholders remain, no code licence, no GitHub repo.
 - 2026-12-13: PLAN item 6 (local web page) is built and merged: `python scripts/serve.py`, then open the address it prints. Gap report with both sources per finding, example scores, report download, question tab. 118 tests pass. Codex's browser check passed; the TESTING-NOTES play-through line is open.
 - 2026-12-13: item 6 built, 118 tests pass. See PLAN item 6 for decisions and the live Chrome check. Run `python scripts/serve.py` in the checkout with the law data and cached model. This worktree has no `data/`.
@@ -16,8 +17,8 @@
 ## Next
 
 - 2026-12-12: all rechecks and the core-law line were run live and pass (TESTING-NOTES). The two older item 5 lines stay unticked; their findings are answered by the rechecks or listed as weaknesses.
-- Known weaknesses: nynorsk answers mix in Bokmål forms; sector paragraphs still sometimes cited beside the general one (citation precision 0.49); answers sometimes carry an exception from one ledd over to the next (q081: says the 3–6 month notice periods can be shortened by agreement); q059 (a question about one company) still answered; gap hms-09/hms-21 judgments on B.
-- 2026-12-13: published. Public repo https://github.com/Kaiju77/norwegian-compliance-rag (MIT; the author email is on every commit), demo https://kaiju77.github.io/norwegian-compliance-rag/ via `.github/workflows/pages.yml` (deploys `site/` on push to master). Live page checked: scores and 100 questions show. Next: PLAN item 8 (quoted claims: fewer extra citations, ledd-true answers) is designed. The Astra 6.3 build was stopped by the Codex usage limit (resets 2026-12-13 20:11); worktree `../rag-item8` on branch `item8` is ready. Rerun the build there after the reset, then score dev (about 10 min with Ollama), tune on dev, one test run, re-export the demo.
+- Known weaknesses: nynorsk answers mix in Bokmål forms; answers sometimes carry an exception from one ledd over to the next (q081: says the 3–6 month notice periods can be shortened by agreement); q059 (a question about one company) still answered; gap hms-09/hms-21 judgments on B.
+- 2026-12-13: published. Public repo https://github.com/Kaiju77/norwegian-compliance-rag (MIT; the author email is on every commit), demo https://kaiju77.github.io/norwegian-compliance-rag/ via `.github/workflows/pages.yml` (deploys `site/` on push to master). Live page checked: scores and 100 questions show.
 
 ## Known loose ends
 

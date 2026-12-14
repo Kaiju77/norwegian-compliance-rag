@@ -89,3 +89,4 @@ a {color:var(--teal)}
   summary {padding:8px 0}
   .badge {color:black}
 }
+.see-also {margin:20px 0 4px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#506776}

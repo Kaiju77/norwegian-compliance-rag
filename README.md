@@ -58,26 +58,28 @@ A gap means partial or missing coverage. Recall measures how many known gaps wer
 
 ### Cited answers
 
-Development scores are from the [12 December 2026 run](docs/RESULTS.md). Test scores come from the demo export of 13 December 2026, the first held-out run with the final code; it did not measure language match. The demo shows exactly these answers.
+Scores are from the [13 December 2026 runs](docs/RESULTS.md), after the change that keeps citations to the core laws. When an answer cites arbeidsmiljøloven or internkontrollforskriften, any other law it cites is shown under "Se også" and is not counted. Every reference in the test sets is a core law, so part of the precision gain comes from the test set itself. The test split was run once and was not tuned on. The demo shows exactly these answers.
 
 | Run | Questions | Citation hit | Citation precision | `not_covered` precision | Language match |
 |---|---:|---:|---:|---:|---:|
-| Latest dev | 70 | 0.933 | 0.492 | 1.000 | 1.000 |
-| Dev Bokmål | 42 | 0.944 | 0.494 | 1.000 | 1.000 |
-| Dev Nynorsk | 14 | 0.917 | 0.520 | 1.000 | 1.000 |
-| Dev English | 14 | 0.917 | 0.458 | 1.000 | 1.000 |
-| Test (held out) | 30 | 0.920 | 0.463 | 1.000 | — |
-| Test Bokmål | 18 | 0.867 | 0.467 | 1.000 | — |
-| Test Nynorsk | 6 | 1.000 | 0.545 | 1.000 | — |
-| Test English | 6 | 1.000 | 0.385 | 1.000 | — |
+| Dev | 70 | 0.950 | 0.790 | 1.000 | 1.000 |
+| Dev Bokmål | 42 | 0.944 | 0.796 | 1.000 | 1.000 |
+| Dev Nynorsk | 14 | 1.000 | 0.824 | 1.000 | 1.000 |
+| Dev English | 14 | 0.917 | 0.733 | 1.000 | 1.000 |
+| Test (held out) | 30 | 0.880 | 0.727 | 1.000 | 1.000 |
+| Test Bokmål | 18 | 0.867 | 0.778 | 1.000 | 1.000 |
+| Test Nynorsk | 6 | 1.000 | 0.750 | 1.000 | 1.000 |
+| Test English | 6 | 0.800 | 0.571 | 1.000 | 1.000 |
+
+Before this change, citation precision was 0.492 on dev and 0.463 on test, with a test hit of 0.920. One test question (q092) lost its hit. A rough correctness check has the same local model compare each answer with the reference. On test it rates 76 % of answers as agreeing, 24 % as partial and none as contradicting. On dev the split is 63 % / 32 % / 5 %.
 
 A **citation hit** means at least one cited provision matches the reference on an answerable question. Citation precision counts the relevant share of all citations on those questions. For out-of-scope questions the demo scores whether the model declined to answer. `not_covered` precision measures how often a refusal was warranted. On the latest dev run, all nine refusals were warranted, but one of ten out-of-scope questions still got an answer.
 
 ## Where it fails
 
 - **False reassurance.** Two partially covered requirements in C were marked covered. Three synthetic handbooks provide little evidence about performance on real companies.
-- **Extra citations.** At 0.46–0.49 precision, about half the citations fall outside the reference set. Sector-specific provisions sometimes accompany a general rule; English answers cite the most extras (0.385 on test).
-- **Misplaced exceptions.** In q081 the model carried an exception into another subsection, claiming that three-to-six-month notice periods could be shortened by agreement. A citation hit cannot establish that the interpretation is correct.
+- **Extra citations.** About one citation in four still falls outside the reference set, mostly another section of the same law. English answers cite the most extras (0.571 on test).
+- **Misplaced exceptions.** In q081 the model carried an exception into another subsection, claiming that three-to-six-month notice periods could be shortened by agreement. A prompt rule that an exception belongs to its own subsection did not fix it. A citation hit cannot establish that the interpretation is correct.
 - **Mixed language.** Language match compares the detected answer language with the question label. An answer classified as Nynorsk can still contain Bokmål forms.
 
 ## Run locally
