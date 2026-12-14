@@ -15,6 +15,7 @@
   </svg> HMS-kontroll</strong>
   <nav aria-label="Velg verktøy">
     <button aria-pressed="true" id="gapTab">Gapanalyse</button>
+    <button aria-pressed="false" id="rulesTab" hidden>Egne regelverk</button>
     <button aria-pressed="false" id="askTab">Spør om loven</button>
   </nav>
   <span class="local" id="mode"></span>
@@ -29,7 +30,7 @@
 <section id="gap">
   <div id="setup">
     <h1>Gapanalyse</h1>
-    <p>Sammenlign HMS-håndboken med krav i arbeidsmiljøloven og internkontrollforskriften.</p>
+    <p>Sammenlign håndboken med kravene i valgte regelverk.</p>
     <form id="analysis" class="card" novalidate>
       <div class="columns">
         <div>
@@ -39,12 +40,12 @@
           </label>
           <label id="upload">Last opp håndbok
             <span class="picker">
-              <input id="file" type="file" required accept=".txt,.md,.docx">
+              <input id="file" type="file" required accept=".txt,.md,.docx,.pdf">
               <span>Velg fil</span><span id="filename">Ingen fil valgt</span>
             </span>
-            <small>Word (.docx), .md eller .txt · Maks 2 MB</small>
+            <small>Word (.docx), PDF, .md eller .txt · Maks 2 MB</small>
           </label>
-          <p id="synthetic" hidden>Syntetisk eksempel med oppdiktet virksomhet. Rapporten sammenlignes med fasiten.</p>
+          <p id="synthetic" hidden>Syntetisk eksempel med oppdiktet virksomhet. Fasit vises når bare HMS er valgt.</p>
         </div>
         <p id="own" hidden>Egne håndbøker: <a href="https://github.com/Kaiju77/norwegian-compliance-rag">last ned koden og kjør lokalt</a></p>
         <fieldset id="company">
@@ -60,6 +61,11 @@
           </div>
         </fieldset>
       </div>
+      <fieldset id="sources" hidden>
+        <legend>Regelverk</legend>
+        <label><input type="checkbox" value="hms" checked> HMS · Arbeidsmiljøloven og internkontrollforskriften</label>
+        <div id="choices"></div>
+      </fieldset>
       <div class="bar action" id="runBar">
         <small>Håndboken blir på denne maskinen.</small>
         <button class="primary" id="run">Kjør gapanalyse</button>
@@ -81,12 +87,40 @@
     <strong id="scores"></strong>
     <p>Vurderingene kommer fra en språkmodell og må kontrolleres.</p>
     <div class="bar filters">
-      <h2>Lovkrav</h2>
+      <h2>Krav</h2>
       <label>Vis <select id="filter"><option value="">Alle statuser</option></select></label>
     </div>
     <div id="rows"></div>
     <p id="empty" hidden>Ingen krav med denne statusen.</p>
   </section>
+</section>
+<section id="rules" hidden>
+  <h1>Egne regelverk</h1>
+  <p>Last opp et dokument med nummererte punkter, for eksempel 4.2 eller § 3. Kontroller kravene før du godkjenner listen.</p>
+  <div class="card">
+    <fieldset id="ruleFiles" class="columns">
+      <label>Last opp regelverk
+        <input id="ruleFile" type="file" accept=".docx,.md,.txt,.pdf">
+        <small>Word (.docx), PDF, .md eller .txt · Maks 2 MB</small>
+      </label>
+      <label>Last opp liste
+        <input id="listFile" type="file" accept=".json">
+        <small>En tidligere godkjent JSON-liste tas i bruk direkte.</small>
+      </label>
+    </fieldset>
+    <p id="ruleStatus" role="status"></p>
+    <h2>Godkjente lister</h2>
+    <p>Listene slettes når serveren stopper. Nedlastede lister inneholder også kildeteksten.</p>
+    <div id="approved"></div>
+  </div>
+  <form id="review" hidden>
+    <h2 id="reviewTitle"></h2>
+    <p>Se også gjennom punktene uten krav. Legg til krav der noe mangler.</p>
+    <div id="clauses"></div>
+    <button class="primary" id="approve">Godkjenn</button>
+    <button type="button" id="cancelReview">Avbryt</button>
+  </form>
+  <p role="alert" id="ruleError"></p>
 </section>
 <section id="ask" hidden>
   <h1>Spør om loven</h1>

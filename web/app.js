@@ -29,9 +29,10 @@ async function api(path, body) {
   return data;
 }
 
-for (const tab of ["gap", "ask"]) {
+const tabs = ["gap", "rules", "ask"];
+for (const tab of tabs) {
   byId(tab + "Tab").onclick = () => {
-    for (const id of ["gap", "ask"]) {
+    for (const id of tabs) {
       byId(id).hidden = id !== tab;
       byId(id + "Tab").setAttribute("aria-pressed", String(id === tab));
     }
@@ -61,6 +62,10 @@ async function start() {
     byId("source").add(new Option("Syntetisk eksempel " + e.id + " · " + e.name, e.id));
   }
   if (demo) byId("source").onchange();
+  else {
+    byId("rulesTab").hidden = byId("sources").hidden = false;
+    await refreshRules();
+  }
 }
 
 byId("source").onchange = () => {
@@ -120,7 +125,7 @@ function finding(f) {
   const law = element("div");
   law.append(element("h3", f.citation));
   for (const excerpt of f.law_text) law.append(element("blockquote", excerpt));
-  const full = element("div", "Henter lovtekst …");
+  const full = element("div", "Henter kildetekst …");
   law.append(full);
   const book = element("div");
   book.append(element("h3", "Vurdering"), element("p", f.error || f.reason, "text"));
@@ -208,6 +213,7 @@ byId("analysis").onsubmit = async event => {
       throw new Error("Fyll ut navn, antall ansatte (heltall) og om det er særlig fare for liv eller helse.");
     }
     const body = example ? {example} : {company, filename: file.name, file: await readFile(file)};
+    body.sources = Array.from(byId("sources").querySelectorAll(":checked"), input => input.value);
     const {job} = await api("gap", body);
     running = true;
     report = null;
@@ -241,14 +247,163 @@ byId("analysis").onsubmit = async event => {
   }
 };
 
-byId("download").onclick = () => {
+function download(data, filename) {
   const link = element("a");
-  link.href = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2)], {type: "application/json"}));
-  link.download = "gapanalyse.json";
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type: "application/json"}));
+  link.download = filename;
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-};
+}
+byId("download").onclick = () => download(report, "gapanalyse.json");
 byId("print").onclick = () => window.print();
+
+async function refreshRules(newDoc) {
+  const sources = await api("rules");
+  const checked = new Set(Array.from(byId("choices").querySelectorAll(":checked"), c => c.value));
+  byId("choices").replaceChildren();
+  byId("approved").replaceChildren(sources.length ? "" : "Ingen godkjente lister ennå.");
+  for (const {doc, title, count} of sources) {
+    const label = element("label");
+    const input = element("input");
+    input.type = "checkbox";
+    input.value = doc;
+    input.checked = checked.has(doc) || doc === newDoc;
+    label.append(input, title + " · " + count + " krav");
+    byId("choices").append(label);
+    const row = element("div", null, "bar");
+    const button = element("button", "Last ned liste");
+    button.onclick = async () => {
+      try {
+        download(await api("rules/" + encodeURIComponent(doc)), doc + ".json");
+      } catch (e) {
+        byId("ruleError").textContent = e.message;
+      }
+    };
+    row.append(element("strong", label.textContent), button);
+    byId("approved").append(row);
+  }
+}
+
+function editClause([cid, point, heading, text], items) {
+  const section = element("details");
+  section.open = Boolean(items.length);
+  const summary = element("summary");
+  const panel = element("div", null, "detail");
+  const rows = element("div");
+  const add = element("button", "Legg til krav i " + point);
+  add.type = "button";
+  panel.append(element("p", text, "text"), rows, add);
+  section.append(summary, panel);
+  function count() {
+    summary.textContent = point + " " + heading + " · " + rows.childElementCount + " krav";
+  }
+  function append(item) {
+    const row = element("div", null, "duty");
+    row.dataset.cid = cid;
+    function field(name, title, value) {
+      const label = element("label", title);
+      const input = element("textarea");
+      input.name = name;
+      input.value = value;
+      label.append(input);
+      row.append(label);
+      return input;
+    }
+    const duty = field("requirement", "Krav", item.requirement || "");
+    duty.required = true;
+    field("evidence", "Søkeord i håndboken · ett per linje", (item.evidence || []).join("\n"));
+    const quote = field("quote", "Ordrett sitat · valgfritt", item.law_text?.[0] || "");
+    if (item.suggested_quote) {
+      row.append(element("p", "Modellens sitat finnes ikke i punktet og er utelatt: " +
+                         item.suggested_quote, "warning"));
+    }
+    const warning = element("p", null, "warning");
+    quote.oninput = () => {
+      const invalid = quote.value && (!quote.value.trim() || !text.includes(quote.value));
+      warning.textContent = invalid ? "Sitatet finnes ikke i punktet." :
+        quote.value ? "" : "Uten bekreftet sitat";
+      quote.setCustomValidity(invalid ? warning.textContent : "");
+    };
+    quote.oninput();
+    const remove = element("button", "Slett krav");
+    remove.type = "button";
+    remove.onclick = () => { row.remove(); count(); };
+    row.append(warning, remove);
+    rows.append(row);
+    count();
+    return duty;
+  }
+  items.forEach(append);
+  add.onclick = () => append({}).focus();
+  count();
+  return section;
+}
+
+function endReview() {
+  byId("review").hidden = true;
+  byId("clauses").replaceChildren();
+  byId("ruleFiles").disabled = false;
+  byId("ruleError").textContent = byId("ruleStatus").textContent = "";
+}
+byId("cancelReview").onclick = endReview;
+
+async function approved(result) {
+  endReview();
+  byId("ruleStatus").textContent = result.title + " er godkjent og valgt under Gapanalyse.";
+  await refreshRules(result.doc);
+  byId("ruleStatus").scrollIntoView({block: "center"});
+}
+
+async function loadRules(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  event.target.value = "";
+  byId("ruleFiles").disabled = true;
+  byId("ruleError").textContent = "";
+  const status = byId("ruleStatus");
+  try {
+    if (event.target.id === "listFile") {
+      status.textContent = "Leser listen …";
+      if (file.size > 3 * 1024 * 1024) throw new Error("Listen er for stor.");
+      const data = JSON.parse(await file.text());
+      if (!data || Array.isArray(data) || typeof data !== "object") throw new SyntaxError();
+      await approved(await api("rules/import", data));
+      return;
+    }
+    status.textContent = "Henter krav fra " + file.name + " … Dette kan ta noen minutter.";
+    const result = await api("rules/upload", {filename: file.name, file: await readFile(file)});
+    const groups = new Map(result.clauses.map(([id]) => [id, []]));
+    for (const item of result.requirements) groups.get(item.chunk_id).push(item);
+    byId("review").dataset.draft = result.draft;
+    byId("reviewTitle").textContent = result.title + " · " + groups.size + " punkter";
+    byId("clauses").replaceChildren(...result.clauses.map(c => editClause(c, groups.get(c[0]))));
+    byId("review").hidden = false;
+    status.textContent = "Fant " + result.requirements.length + " krav.";
+    byId("review").scrollIntoView();
+  } catch (e) {
+    endReview();
+    byId("ruleError").textContent = e instanceof SyntaxError ? "Ugyldig JSON-liste." : e.message;
+  }
+}
+byId("ruleFile").onchange = byId("listFile").onchange = loadRules;
+byId("review").onsubmit = async event => {
+  event.preventDefault();
+  const draft = event.currentTarget.dataset.draft;
+  const requirements = Array.from(document.querySelectorAll(".duty"), row => ({
+    chunk_id: row.dataset.cid,
+    requirement: row.querySelector("[name=requirement]").value,
+    evidence: row.querySelector("[name=evidence]").value.split("\n"),
+    quote: row.querySelector("[name=quote]").value
+  }));
+  byId("approve").disabled = byId("cancelReview").disabled = true;
+  try {
+    await approved(await api("rules/approve", {draft, requirements}));
+  } catch (e) {
+    byId("ruleError").textContent = e.message;
+  } finally {
+    byId("approve").disabled = byId("cancelReview").disabled = false;
+  }
+};
 
 const NOT_COVERED = {
   nb: "Kildene dekker ikke spørsmålet.",
