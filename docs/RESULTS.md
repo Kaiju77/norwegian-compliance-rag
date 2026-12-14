@@ -167,3 +167,14 @@ When an answer cites arbeidsmiljøloven or internkontrollforskriften, other cite
 | test, core first | 30 | 0.880 | 0.727 | 1.000 | 1.000 | 0.760 / 0.240 / 0.000 |
 
 Test by language (core first): nb hit 0.867 / precision 0.778, nn 1.000 / 0.750, en 0.800 / 0.571. One test hit was lost (q092 now cites only § 11-4, not § 10-11). q081 (dev) still says the 3–6 month notice periods can be shortened by agreement; the ledd rule did not fix it and the judge rated it only `partial`.
+
+## 2026-12-14 - Ledd check (item 9), qwen3.5:9b
+
+After answering, a second model call looks for one error only: an exception or condition from one ledd attached to a rule in another. It may only strike words; code refuses a rewrite that adds or changes words, and a failed call keeps the answer. Scored on the stored answers of the core-first runs, so hit, precision and language match are unchanged and only the judge can move. The prompt was tuned on dev only (a broad first version rewrote 48 of 60 dev answers and was dropped).
+
+| run | answers changed | judge agrees / partial / contradicts, before | after |
+|---|---|---|---|
+| dev (replayed with the delete-only rule) | 3 of 60 | 0.633 / 0.317 / 0.050 | 0.667 / 0.283 / 0.050 |
+| test (one run) | 2 of 25 | 0.760 / 0.240 / 0.000 | 0.800 / 0.200 / 0.000 |
+
+q081 (dev) loses "These periods apply unless a shorter notice period has been agreed in writing" and is now judged `agrees`. Test: q068 (nynorsk) loses a condition from another ledd (`partial` → `agrees`), q092 loses a sector sentence. Seven test rewrites were refused (four added words, three broken replies) and kept their answer. The dev replay used the prompt before its last wording change ("only strike words"); the test run used the final prompt. The check adds one model call per cited answer (about a minute on the Arc B580).

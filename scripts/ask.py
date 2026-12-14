@@ -39,6 +39,8 @@ def main():
         print("\n(The sources do not cover this question.)")
     for c in res["citations"]:
         print(f"- {c['citation']}  {c['url']}  [{c['id']}]")
+    if res.get("check", {}).get("changed"):
+        print(f"\n(Ledd check struck part of the answer: {res['check']['problem']})")
 
 
 if __name__ == "__main__":
