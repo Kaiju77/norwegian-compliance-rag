@@ -111,6 +111,19 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(fresh.route("POST", "/api/rules/import", saved), (200, saved))
         self.assertEqual(fresh.route("GET", "/api/chunk/" + row["chunk_id"])[0], 200)
 
+    def test_multiple_lists_and_import_validation(self):
+        for doc in ("A", "B"):
+            cid = f"rule:{doc}/1"
+            row = {"chunk_id": cid, "requirement": doc, "law_text": ["Feil"]}
+            source = {"doc": doc, "title": doc, "clauses": [[cid, "1", "Tittel", "Tekst"]],
+                      "requirements": [row]}
+            self.assertEqual(self.app.route("POST", "/api/rules/import", source)[0], 400)
+            row["law_text"] = ["Tekst"]
+            self.assertEqual(self.app.route("POST", "/api/rules/import", source)[0], 200)
+        result = self.finish(self.start({"example": "B", "sources": ["B", "A"]}))
+        self.assertEqual([f["req_id"] for f in result["findings"]], ["B-01", "A-01"])
+        self.assertIsNone(result["scores"])
+
     def test_pdf_uploads(self):
         self.assertEqual(self.finish(self.start(upload(tiny_pdf(), "test.pdf")))["status"], "done")
         self.app.complete_json = lambda *_: []

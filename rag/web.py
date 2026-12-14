@@ -86,6 +86,8 @@ def reviewed_list(source, items):
         if not isinstance(quotes, list) or len(quotes) > 1:
             raise ValueError("Ugyldig sitat.")
         quote = item.get("quote", quotes[0] if quotes else "")
+        if not isinstance(quote, str):
+            raise ValueError("Ugyldig sitat.")
         row = requirement(lookup[cid], title, i, {**item, "quote": quote})
         if quote and row["unquoted"]:
             raise ValueError(f"Sitatet i krav {i} finnes ikke i punkt {row['point']}.")
@@ -171,7 +173,7 @@ class App:
     def rules(self, path, body):
         if path == "/api/rules/upload":
             text = upload(body)
-            title = Path(body["filename"]).stem.strip()
+            title = Path(body["filename"]).stem.strip() or "Regelverk"
             doc = re.sub(r"[^\w.-]+", "-", title).strip(".-") or "regelverk"
             if doc == "hms":
                 doc = "hms-regler"

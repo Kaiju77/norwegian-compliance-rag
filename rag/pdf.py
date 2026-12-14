@@ -6,6 +6,8 @@ from pypdf import PdfReader
 
 
 def pdf_to_text(data):
+    if b"%PDF-" not in data[:1024]:
+        raise ValueError("Kan ikke lese PDF-filen.")
     try:
         reader = PdfReader(BytesIO(data))
         text = "\n\n".join(page.extract_text() for page in reader.pages).strip()

@@ -21,25 +21,26 @@ def clause_id(doc, point):
 def split_clauses(text, doc_name):
     """Return (id, point, heading, body). Unnumbered Markdown headings end a clause."""
     clauses, seen = [], set()
-    current = None
-    lines = []
-    for line in text.splitlines() + ["# End"]:
+    lines = text.splitlines()
+    start = None
+    for i, line in enumerate(lines):
         title = line.strip()
         match = HEADING.fullmatch(title)
         if not match and not re.match(r"^#{1,6}\s", title):
-            if current:
-                lines.append(line)
             continue
-        if current:
-            clauses.append((*current, "\n".join(lines).strip()))
-        current, lines = None, []
+        if start is not None:
+            clauses.append((cid, point, heading, "\n".join(lines[start:i]).strip()))
+        start = None
         if match:
             point = match[1]
             cid = clause_id(doc_name, point)
             if cid in seen:
                 raise ValueError(f"Flere punkter har nummer {point}. Gi dem ulike numre.")
             seen.add(cid)
-            current = cid, point, match[2] or ""
+            heading = match[2] or ""
+            start = i + 1
+    if start is not None:
+        clauses.append((cid, point, heading, "\n".join(lines[start:]).strip()))
     return clauses
 
 
