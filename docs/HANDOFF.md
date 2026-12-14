@@ -2,6 +2,7 @@
 
 ## Where things stand
 
+- 2026-12-14: Kai chose GDPR for employee data as the next framework (VISION), but not to start yet. When he says go: design it as PLAN item 11.
 - 2026-12-14: all open TESTING-NOTES lines for items 8–10 pass (Claude, no Codex). Rule-list findings now carry the document's title (Kai's choice; rechecked in the browser). Still open: the ledd-check overtime answer adds a road-transport rule from an uncited regulation.
 - 2026-12-14: PLAN item 10 is built and merged: upload your own rule documents (.md/.txt/.docx/.pdf) in "Egne regelverk", review and approve the extracted requirements, and check a handbook against them with HMS. 148 tests pass. Extraction recall 0.96 on the ISO stand-in (dev), 0.59 on the tariff stand-in (test, not inspected). Open: the TESTING-NOTES play-through line (browser, real model). Next idea: a second dev document in tariff style to lift tariff recall.
 - 2026-12-14: Kai decided that companies upload their own rule documents (ISO, tariff agreements, own rules) and review the extracted requirements before the check (VISION). PLAN item 10 is designed. Next: Claude writes the stand-in documents, hand lists and handbook D (step 1), then Codex Astra 6.3 builds steps 2–6. PDF reading with `pypdf` is approved and installed.

@@ -421,7 +421,8 @@ Raised by Kai after a friend at an IT services company asked about ISO complianc
 - **GDPR in HR (free data).** Personopplysningsloven with the GDPR text (on Lovdata) gives requirements for employee data: legal basis, information to employees, access, storage time, camera surveillance and email access (with the regulation on employer access to email). Same engine, own requirement list and test handbook.
 - **ISO (customer's own copy).** ISO 30201 (HR management system), ISO 45001/45003 (work environment, psychosocial risk), ISO/IEC 27001/27701 (security, privacy). ISO text is copyrighted and sold by Standard Norge, so it never goes in the repo or the demo: a customer loads their licensed copy and runs locally. Our requirement lists may give clause numbers and our own summaries only after the copyright question is checked. Gemini's list of HR standards (some years unverified) is a starting point.
 - **Drafting fixes for gaps.** For each `missing` or `partial` finding, the model drafts handbook text that would meet the requirement, quoting the law it rests on. Marked as a draft to be checked, not legal advice. Scored on the test handbooks: does the gap check judge the drafted text as `covered`?
-- **Open questions for Kai:** which comes first (HR law, GDPR, or drafting); whether ISO is worth it before someone with a licensed copy wants it; whether the page needs English beside Bokmål (the docs and code are already English).
+- **Decided 2026-12-14:** GDPR comes first (VISION); not started until Kai says go.
+- **Open questions for Kai:** whether ISO is worth it before someone with a licensed copy wants it; whether the page needs English beside Bokmål (the docs and code are already English).
 
 ## Later ideas (not scheduled)
 
