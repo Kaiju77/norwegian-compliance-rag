@@ -403,3 +403,6 @@ Raised by Kai after a friend at an IT services company asked about ISO complianc
 - A company's own documents, with each user seeing only what they have access to.
 - Teams/Slack bot.
 - Deployment on Norwegian or EU hosting.
+- (Kai's friend, 2026-12-13) Watch mode: the system checks new or changed documents on its own and warns about possible breaches.
+- (Kai's friend, 2026-12-13) Bring your own model: the company plugs in the model it already uses (Copilot, Claude, GPT on EU hosting) instead of the local one. Personal data needs Norwegian or at least EU hosting. The model is already swappable in `rag/llm.py`.
+- (Kai's friend, 2026-12-13) Rules from the company's own web pages (intranet, sites), not just files.
