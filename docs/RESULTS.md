@@ -180,3 +180,15 @@ After answering, a second model call looks for one error only: an exception or c
 q081 (dev) loses "These periods apply unless a shorter notice period has been agreed in writing" and is now judged `agrees`. Test: q068 (nynorsk) loses a condition from another ledd (`partial` → `agrees`), q092 loses a sector sentence. Seven test rewrites were refused (four added words, three broken replies) and kept their answer. The dev replay used the prompt before its last wording change ("only strike words"); the test run used the final prompt. The check adds one model call per cited answer (about a minute on the Arc B580).
 
 Demo re-export with the ledd check (2026-12-14, fresh answers to all 100 questions): dev hit 0.950, precision 0.812; test hit 0.920, precision 0.758; not_covered precision 1.000 on both. Gap scores for A, B, C are unchanged. The differences from the table above come from new answers (the model is not deterministic), not from the check, which never changes sources. q081 in the demo no longer carries the "shorter by agreement" exception.
+
+## 2026-12-14 - Own rule documents (item 10), qwen3.5:9b
+
+`python scripts/evaluate_rules.py --doc <doc>`. Extraction is scored against the hand list (a hand requirement counts as found when an extracted one has the same clause and an overlapping quote, one-to-one); the gap check on handbook D is run with the extracted list and with the hand list, against `D.answers.json`.
+
+| Document | Split | Hand | Extracted | Recall | Precision | Unquoted | D status, extracted list | D status, hand list |
+|---|---|---|---|---|---|---|---|---|
+| iso-standin, first prompt | dev | 24 | 14 | 0.375 | 0.643 | 0 | 8/24 | 21/24 |
+| iso-standin, final | dev | 24 | 28 | 0.958 | 0.821 | 0 | 18/24 (0.78 of matched) | 21/24 |
+| tariff-standin, final | test | 17 | 11 | 0.588 | 0.909 | 0 | 10/17 (1.00 of matched) | 15/17 |
+
+Tuning on dev: the first prompt returned empty lists for plain «skal» clauses addressed to top management, new staff or a job, and for any clause that also held a «bør» sentence or a MERKNAD. The final prompt names those cases, and code hides notes and pure recommendations from the model (quotes are still checked against the full clause). Unmatched extractions on dev are mostly duties split finer than the hand list. Test recall is much lower than dev: the tariff text has a different style; it was not inspected, per the test-split rule.
