@@ -371,6 +371,18 @@ Done when: dev citation precision clearly above 0.49 with hit at least 0.90, not
 
 **Built (2026-12-13, Claude):** `core_first` in `rag/answer.py` (sources and `see_also`), the ledd rule in the prompt, "Se også" on the page and in the demo export, `rag/judge.py` and `--judge`/`--judge-only`/`--tag` in `scripts/evaluate_answers.py`. 129 tests pass. Dev: hit 0.950, precision 0.790. Test (one run): hit 0.880, precision 0.727, judge unchanged (RESULTS.md). Decisions: (1) quoted claims were built, scored and dropped (commit b5193d4, reverted); (2) `core=False` also switches off `core_first`. Left: q081's ledd error is not fixed (point 2 of the goal); demo export, README and the public site are not refreshed yet.
 
+### 9. Ledd check after the answer (designed 2026-12-14)
+
+Goal: fix the q081 kind of error (an exception from one ledd attached to a rule in another) without losing what item 8 gained. The prompt rule alone did not do it.
+
+Design:
+1. **Second model call** in `rag/answer.py`, `check_answer(question, reply_text, cited_chunks, language, complete_json)`, run only on answers that cite something. It gets the question, the answer and the full text of the cited chunks (sources and see-also), split by ledd. It is asked to go through each number, condition and exception in the answer, find the ledd it stands in, and say whether the answer attaches it to the rule in that ledd. Reply: `{"ok": bool, "problem": "...", "answer": "..."}`; when not ok, `answer` is the corrected text in the same language, with nothing new added.
+2. **Code keeps it safe:** the corrected text is used only if it is non-empty and in the question's language; sources do not change. The result records `check: {"changed": bool, "problem": str}`; a failed check call leaves the answer as it was.
+3. **On by default**, `--no-check` in `evaluate_answers.py` and `check=False` in `answer_question`. `--check-only <results.json>` runs the check on stored answers so the change is scored on the same answers.
+4. **Tuned on dev only:** q081 must lose the exception; judge `contradicts` must not rise and `agrees` must not fall against the stored dev answers; language match stays 1.000. Then one test run.
+
+Done when: the above holds on dev, tests pass, one test run is in RESULTS.md, and the demo export is refreshed if the test numbers hold.
+
 ## Proposal: HR, GDPR and ISO frameworks (2026-12-13, not decided)
 
 Raised by Kai after a friend at an IT services company asked about ISO compliance for HR. Needs Kai's decision in VISION.md before any of it is built. Start after item 8.

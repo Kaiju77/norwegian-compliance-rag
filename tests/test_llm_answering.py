@@ -35,6 +35,8 @@ class Fake:
 
     def __call__(self, system, user):
         self.prompts.append((system, user))
+        if not self.replies:  # e.g. the ledd check after an answer, when a test queues none
+            raise BadAnswer("no reply queued")
         r = self.replies.pop(0)
         if isinstance(r, Exception):
             raise r
@@ -202,7 +204,7 @@ class AnswerTests(unittest.TestCase):
 
     def test_bokmal_question_one_call_no_rewrite(self):
         fake = Fake({"answer": "a", "sources": ["L/§1"], "not_covered": False})
-        res = answer_question("Hvor mange timer kan man arbeide?", ChunkSearcher(), CHUNKS, fake)
+        res = answer_question("Hvor mange timer kan man arbeide?", ChunkSearcher(), CHUNKS, fake, check=False)
         self.assertEqual(len(fake.prompts), 1)
         self.assertIsNone(res["search_query"])
 
@@ -218,7 +220,7 @@ class AnswerTests(unittest.TestCase):
 
         fake = Fake({"query": "oppsigelsestid for arbeidstaker"},
                     {"answer": "a", "sources": ["L/§2#2"], "not_covered": False})
-        res = answer_question("What is the notice period for an employee?", Searcher(), CHUNKS, fake, k=2)
+        res = answer_question("What is the notice period for an employee?", Searcher(), CHUNKS, fake, k=2, check=False)
         self.assertEqual(len(fake.prompts), 2)
         self.assertEqual(seen, ["What is the notice period for an employee?", "oppsigelsestid for arbeidstaker"])
         self.assertEqual(res["search_query"], "oppsigelsestid for arbeidstaker")
@@ -235,7 +237,7 @@ class AnswerTests(unittest.TestCase):
     def test_rewrite_can_be_switched_off(self):
         fake = Fake({"answer": "a", "sources": ["L/§1"], "not_covered": False})
         res = answer_question("What is the notice period for an employee?", ChunkSearcher(), CHUNKS, fake,
-                              rewrite=False)
+                              rewrite=False, check=False)
         self.assertEqual(len(fake.prompts), 1)
         self.assertIsNone(res["search_query"])
 
@@ -313,6 +315,52 @@ class CoreLawTests(unittest.TestCase):
         off = answer_question("Hvor lenge?", Searcher(), chunks, Fake(both), core=False)
         self.assertEqual(len(off["sources"]), 2)
         self.assertEqual(off["see_also"], [])
+
+    def test_ledd_check_replaces_answer_and_keeps_sources(self):
+        first = {"answer": "Tre måneder, med mindre annet er avtalt.", "sources": ["L/§1"], "not_covered": False}
+        fixed = {"ok": False, "problem": "unntaket står i første ledd", "answer": "Tre måneder."}
+        fake = Fake(first, fixed)
+        res = answer_question("Hvor lang er fristen?", ChunkSearcher(), CHUNKS, fake)
+        self.assertEqual(res["answer"], "Tre måneder.")
+        self.assertEqual(res["sources"], ["L/§1"])
+        self.assertEqual(res["check"], {"changed": True, "problem": "unntaket står i første ledd"})
+        system, user = fake.prompts[1]
+        self.assertIn("ledd", system)
+        self.assertIn("Tekst en.", user)
+        self.assertIn("med mindre annet er avtalt", user)
+
+    def test_ledd_check_ok_or_failed_keeps_answer(self):
+        first = {"answer": "Tre måneder etter loven.", "sources": ["L/§1"], "not_covered": False}
+        res = answer_question("Hvor lang er fristen?", ChunkSearcher(), CHUNKS,
+                              Fake(first, {"ok": True, "problem": "", "answer": ""}))
+        self.assertEqual((res["answer"], res["check"]), ("Tre måneder etter loven.", {"changed": False, "problem": ""}))
+        res = answer_question("Hvor lang er fristen?", ChunkSearcher(), CHUNKS, Fake(first, {"x": 1}, {"x": 1}))
+        self.assertEqual(res["answer"], "Tre måneder etter loven.")
+        self.assertFalse(res["check"]["changed"])
+        self.assertIn("error", res["check"])
+
+    def test_ledd_check_may_only_delete(self):
+        first = {"answer": "At least three months under the Act.", "sources": ["L/§1"], "not_covered": False}
+        for text in ("At least three months unless agreed under the Act.", "Minst tre måneder etter loven."):
+            res = answer_question("What is the notice period for an employee?", ChunkSearcher(), CHUNKS,
+                                  Fake(first, {"ok": False, "problem": "p", "answer": text}), rewrite=False)
+            self.assertEqual(res["answer"], "At least three months under the Act.")
+            self.assertFalse(res["check"]["changed"])
+        same = answer_question("What is the notice period for an employee?", ChunkSearcher(), CHUNKS,
+                               Fake(first, {"ok": False, "problem": "p", "answer": " At least three  months under the Act. "}),
+                               rewrite=False)
+        self.assertEqual(same["check"], {"changed": False, "problem": "p"})
+        cut = answer_question("What is the notice period for an employee?", ChunkSearcher(), CHUNKS,
+                              Fake(first, {"ok": False, "problem": "p", "answer": "At least three months under"}),
+                              rewrite=False)
+        self.assertEqual((cut["answer"], cut["check"]["changed"]), ("At least three months under", True))
+
+
+    def test_ledd_check_skipped_when_not_covered(self):
+        fake = Fake({"answer": "Kildene dekker ikke.", "sources": [], "not_covered": True})
+        res = answer_question("Hvor lang er fristen?", ChunkSearcher(), CHUNKS, fake)
+        self.assertEqual(len(fake.prompts), 1)
+        self.assertNotIn("check", res)
 
     def test_core_slots_keep_order(self):
         from rag.answer import prefer_core

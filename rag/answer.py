@@ -4,6 +4,8 @@ No network: ``complete_json(system, user) -> dict`` and ``searcher.search(query,
 are passed in.
 """
 
+from difflib import SequenceMatcher
+
 from rag.language import detect_language
 from rag.llm import ask_checked
 
@@ -38,6 +40,20 @@ LANGUAGE_LINES = {
     "nn": "Skriv svaret på nynorsk.",
     "en": "Write the answer in English.",
 }
+CHECK_SYSTEM = (
+    "Du ser etter én bestemt feil i et svar om norsk lov: at svaret knytter et unntak eller vilkår "
+    "fra ett ledd til en regel i et annet ledd. Lovteksten er delt i ledd, merket (1), (2) osv. "
+    "Eksempel på feilen: første ledd sier 'hvis ikke annet er skriftlig avtalt, gjelder en frist på én måned', "
+    "andre ledd sier 'minst tre måneder'. Et svar som sier at de tre månedene gjelder 'med mindre annet er avtalt', "
+    "har feilen, for unntaket står i første ledd og gjelder bare én måned. "
+    "Se bare etter denne feilen. Manglende opplysninger, ordvalg, paragrafnumre og andre feil skal du ikke rette. "
+    "Er du ikke sikker, er svaret ok. "
+    "Har svaret ikke feilen, sett ok til true og la answer være tom. "
+    "Har det feilen, sett ok til false, si i problem hvilket unntak som står i hvilket ledd, og skriv i answer "
+    "svaret på nytt med bare den feilen strøket. Du kan bare stryke ord, ikke legge til eller endre noe. "
+    "Svar bare med JSON: {\"ok\": true|false, \"problem\": \"...\", \"answer\": \"...\"}."
+)
+
 RRF_K = 60
 SEARCH_DEPTH = 50
 # Core laws (VISION 2026-12-12): arbeidsmiljøloven and internkontrollforskriften.
@@ -111,10 +127,48 @@ def _check(reply):
     return None
 
 
-def answer_question(question, searcher, chunks_by_id, complete_json, k=8, rewrite=True, core=True):
+def _check_check(reply):
+    if not isinstance(reply.get("ok"), bool):
+        return "ok is not true/false"
+    if reply["ok"] is False and not (isinstance(reply.get("answer"), str) and reply["answer"].strip()):
+        return "ok is false but answer is empty"
+    return None
+
+
+def only_deletes(old, new):
+    """True when ``new`` is ``old`` with some words removed and nothing added or changed
+    (punctuation at the end of a word may change, so a cut sentence can still end with a full stop)."""
+    def words(text):
+        return [w.rstrip(".,;:") for w in text.split()]
+    ops = SequenceMatcher(None, words(old), words(new), autojunk=False).get_opcodes()
+    return all(tag in ("equal", "delete") for tag, *_ in ops)
+
+
+def check_answer(question, answer, cited, language, complete_json):
+    """Ledd check (PLAN item 9). cited: chunk dicts the answer cites.
+    Returns (answer, check) where check = {"changed": bool, "problem": str}; the answer is kept
+    when the check fails or its rewrite adds or changes words (it may only delete)."""
+    parts = "\n\n".join(f"{citation_line(c)}\n{c['text'][:MAX_CHUNK_CHARS]}" for c in cited)
+    user = f"Spørsmål: {question}\n\nLovtekst:\n{parts}\n\nSvar: {answer}\n\n{LANGUAGE_LINES[language]}"
+    reply, error = ask_checked(complete_json, CHECK_SYSTEM, user, _check_check)
+    if reply is None:
+        return answer, {"changed": False, "problem": "", "error": error}
+    problem = str(reply.get("problem", "") or "")
+    if reply["ok"]:
+        return answer, {"changed": False, "problem": ""}
+    fixed = reply["answer"].strip()
+    if fixed.split() == answer.split():
+        return answer, {"changed": False, "problem": problem}
+    if not only_deletes(answer, fixed):
+        return answer, {"changed": False, "problem": problem, "error": "rewrite adds or changes words"}
+    return fixed, {"changed": True, "problem": problem}
+
+
+def answer_question(question, searcher, chunks_by_id, complete_json, k=8, rewrite=True, core=True, check=True):
     """``rewrite``: for nynorsk and English questions, also search a Bokmål rewrite and fuse.
     ``core``: keep CORE_SLOTS of the k places for the core laws (``prefer_core``), and when a core law
-    is cited, move other cited laws to ``see_also`` (``core_first``)."""
+    is cited, move other cited laws to ``see_also`` (``core_first``).
+    ``check``: run the ledd check (``check_answer``) on answers that cite something."""
     language = detect_language(question)
     search_query = None
     if rewrite and language != "nb":
@@ -145,6 +199,11 @@ def answer_question(question, searcher, chunks_by_id, complete_json, k=8, rewrit
     def cite(s):
         return {"id": s, "citation": citation_line(chunks_by_id[s]), "url": chunks_by_id[s].get("url", "")}
 
-    return {**base, "status": "ok", "answer": reply["answer"], "sources": sources,
+    text = reply["answer"]
+    extra = {}
+    if check and sources:
+        text, extra["check"] = check_answer(question, text, [chunks_by_id[s] for s in sources + see_also],
+                                            language, complete_json)
+    return {**base, "status": "ok", "answer": text, "sources": sources,
             "citations": [cite(s) for s in sources], "see_also": [cite(s) for s in see_also],
-            "not_covered": not_covered, "dropped": dropped}
+            "not_covered": not_covered, "dropped": dropped, **extra}
