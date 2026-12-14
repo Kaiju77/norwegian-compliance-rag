@@ -167,3 +167,104 @@ def validate_handbook(markdown_text):
     if len(set(ids)) != len(ids):
         errors.append("handbook: duplicate passage ids")
     return errors
+
+
+# Hand-made rule documents (PLAN item 10): testsets/rules/<doc>.md with a hand
+# requirement list <doc>.requirements.json, and handbook answer sheets that
+# name their rule documents under "sources" instead of using REQUIRED_KEYS.
+
+RULE_FIRST_LINE_START = "SYNTETISK EKSEMPEL – oppdiktet"
+RULE_REQUIREMENT_FIELDS = (
+    "id", "chunk_id", "point", "citation", "law_text", "requirement",
+    "evidence", "applies_when", "url",
+)
+_RULE_HEADING = re.compile(r"^#{1,6}\s+(§\s*\d+\w*|\d+(?:\.\d+)*)\s", re.MULTILINE)
+_NEXT_HEADING = re.compile(r"^#{1,6}\s", re.MULTILINE)
+
+
+def rule_clause_texts(markdown_text):
+    """{number: text} for numbered headings such as ``### 4.2 X`` or ``## § 3 X``.
+
+    A simple splitter for validating the hand lists; the real one is
+    ``rag.rules.split_clauses``.
+    """
+    out = {}
+    for m in _RULE_HEADING.finditer(markdown_text):
+        number = re.sub(r"§\s*", "§ ", m.group(1))
+        line_end = markdown_text.find("\n", m.start())
+        nxt = _NEXT_HEADING.search(markdown_text, line_end + 1)
+        out[number] = markdown_text[line_end + 1:nxt.start() if nxt else len(markdown_text)].strip()
+    return out
+
+
+def validate_rule_list(doc_name, markdown_text, reqs):
+    errors = []
+    if not markdown_text.startswith(RULE_FIRST_LINE_START):
+        errors.append(f"{doc_name}: first line must start with '{RULE_FIRST_LINE_START}'")
+    clauses = rule_clause_texts(markdown_text)
+    seen = set()
+    for i, req in enumerate(reqs, start=1):
+        label = f"{doc_name} requirement {i} {req.get('id')}"
+        for field in RULE_REQUIREMENT_FIELDS:
+            if field not in req:
+                errors.append(f"{label}: missing field '{field}'")
+        if req.get("id") in seen:
+            errors.append(f"{label}: duplicate id")
+        seen.add(req.get("id"))
+        point = req.get("point")
+        if point not in clauses:
+            errors.append(f"{label}: unknown clause {point}")
+            continue
+        if req.get("chunk_id") != f"rule:{doc_name}/{point.replace(' ', '')}":
+            errors.append(f"{label}: chunk_id does not match clause {point}")
+        if not req.get("law_text"):
+            errors.append(f"{label}: needs at least one quote")
+        for quote in req.get("law_text", []):
+            if quote not in clauses[point]:
+                errors.append(f"{label}: quote not found verbatim in clause {point}")
+    return errors
+
+
+def validate_rule_sheet(sheet, passage_ids, rule_lists):
+    """Check a handbook answer sheet against hand rule lists ({doc: reqs})."""
+    passage_ids = set(passage_ids)
+    errors = []
+    for field in SHEET_FIELDS + ("sources",):
+        if field not in sheet:
+            errors.append(f"sheet: missing field '{field}'")
+    expected = {}
+    for doc in sheet.get("sources", []):
+        if doc not in rule_lists:
+            errors.append(f"sheet: unknown source {doc}")
+            continue
+        for r in rule_lists[doc]:
+            expected[r["id"]] = (r["chunk_id"], r["point"])
+    seen = set()
+    for i, req in enumerate(sheet.get("requirements", []), start=1):
+        rid = req.get("id")
+        label = f"requirement {i} {rid}"
+        for field in ("id",) + REQUIREMENT_FIELDS:
+            if field not in req:
+                errors.append(f"{label}: missing field '{field}'")
+        if rid not in expected:
+            errors.append(f"{label}: not in the hand rule lists")
+        elif expected[rid] != (req.get("chunk_id"), req.get("point")):
+            errors.append(f"{label}: chunk_id/point differ from the hand list")
+        if rid in seen:
+            errors.append(f"{label}: duplicate id")
+        seen.add(rid)
+        status = req.get("status")
+        passages = req.get("passages", [])
+        if status not in STATUSES:
+            errors.append(f"{label}: invalid status {status!r}")
+        if status == "missing" and passages:
+            errors.append(f"{label}: missing requirement must have no passages")
+        if status in ("covered", "partial") and not passages:
+            errors.append(f"{label}: {status} requirement needs passages")
+        for pid in passages:
+            if pid not in passage_ids:
+                errors.append(f"{label}: unknown passage id {pid}")
+    for rid in expected:
+        if rid not in seen:
+            errors.append(f"sheet: no status for {rid}")
+    return errors

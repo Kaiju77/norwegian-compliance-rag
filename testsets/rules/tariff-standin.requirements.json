@@ -1,0 +1,264 @@
+[
+ {
+  "id": "tar-01",
+  "chunk_id": "rule:tariff-standin/§2",
+  "point": "§ 2",
+  "citation": "Eksempeloverenskomsten § 2",
+  "law_text": [
+   "Den ordinære arbeidstiden skal ikke overstige 37,5 timer i uken"
+  ],
+  "requirement": "Ordinær arbeidstid er høyst 37,5 timer i uken.",
+  "evidence": [
+   "37,5 timer i uken"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "tar-02",
+  "chunk_id": "rule:tariff-standin/§2",
+  "point": "§ 2",
+  "citation": "Eksempeloverenskomsten § 2",
+  "law_text": [
+   "Arbeidsplanen skal være kjent for arbeidstakerne minst to uker før den trer i kraft"
+  ],
+  "requirement": "Arbeidsplanen gjøres kjent minst to uker før den gjelder.",
+  "evidence": [
+   "arbeidsplan",
+   "kjent minst to uker før"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "tar-03",
+  "chunk_id": "rule:tariff-standin/§3",
+  "point": "§ 3",
+  "citation": "Eksempeloverenskomsten § 3",
+  "law_text": [
+   "For arbeid ut over den ordinære arbeidstiden betales et tillegg på minst 50 prosent av timelønnen"
+  ],
+  "requirement": "Overtid betales med et tillegg på minst 50 prosent.",
+  "evidence": [
+   "overtidstillegg 50 prosent"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "tar-04",
+  "chunk_id": "rule:tariff-standin/§3",
+  "point": "§ 3",
+  "citation": "Eksempeloverenskomsten § 3",
+  "law_text": [
+   "For overtid mellom kl. 21.00 og kl. 06.00 og på søn- og helgedager betales et tillegg på minst 100 prosent"
+  ],
+  "requirement": "Overtid mellom kl. 21 og 06 og på søn- og helgedager betales med minst 100 prosent tillegg.",
+  "evidence": [
+   "100 prosent mellom kl. 21 og 06",
+   "100 prosent på søn- og helgedager"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "tar-05",
+  "chunk_id": "rule:tariff-standin/§3",
+  "point": "§ 3",
+  "citation": "Eksempeloverenskomsten § 3",
+  "law_text": [
+   "Overtid skal avtales med nærmeste leder på forhånd og føres i timelisten"
+  ],
+  "requirement": "Overtid avtales med nærmeste leder på forhånd og føres i timelisten.",
+  "evidence": [
+   "avtales på forhånd",
+   "føres i timelisten"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "tar-06",
+  "chunk_id": "rule:tariff-standin/§4",
+  "point": "§ 4",
+  "citation": "Eksempeloverenskomsten § 4",
+  "law_text": [
+   "Lønnen skal minst tilsvare satsene i lønnstabellen i bilag 1"
+  ],
+  "requirement": "Lønnen er minst lik satsene i lønnstabellen.",
+  "evidence": [
+   "lønn etter lønnstabellen"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "tar-07",
+  "chunk_id": "rule:tariff-standin/§4",
+  "point": "§ 4",
+  "citation": "Eksempeloverenskomsten § 4",
+  "law_text": [
+   "Lønnen utbetales den 20. i hver måned"
+  ],
+  "requirement": "Lønnen utbetales den 20. i hver måned.",
+  "evidence": [
+   "utbetaling den 20."
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "tar-08",
+  "chunk_id": "rule:tariff-standin/§4",
+  "point": "§ 4",
+  "citation": "Eksempeloverenskomsten § 4",
+  "law_text": [
+   "Arbeidstakeren skal få en lønnsslipp som viser timer, tillegg og trekk"
+  ],
+  "requirement": "Ansatte får lønnsslipp som viser timer, tillegg og trekk.",
+  "evidence": [
+   "lønnsslipp med timer, tillegg og trekk"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "tar-09",
+  "chunk_id": "rule:tariff-standin/§5",
+  "point": "§ 5",
+  "citation": "Eksempeloverenskomsten § 5",
+  "law_text": [
+   "Det skal føres lokale lønnsforhandlinger mellom bedriften og de tillitsvalgte én gang i året"
+  ],
+  "requirement": "Det holdes lokale lønnsforhandlinger med de tillitsvalgte én gang i året.",
+  "evidence": [
+   "årlige lokale lønnsforhandlinger"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "tar-10",
+  "chunk_id": "rule:tariff-standin/§6",
+  "point": "§ 6",
+  "citation": "Eksempeloverenskomsten § 6",
+  "law_text": [
+   "Arbeidstakerne har rett til fem uker ferie hvert år"
+  ],
+  "requirement": "Ansatte har fem uker ferie hvert år.",
+  "evidence": [
+   "fem uker ferie"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "tar-11",
+  "chunk_id": "rule:tariff-standin/§6",
+  "point": "§ 6",
+  "citation": "Eksempeloverenskomsten § 6",
+  "law_text": [
+   "Arbeidstakere som fyller 60 år i løpet av ferieåret, har rett til én uke ekstra ferie"
+  ],
+  "requirement": "Ansatte som fyller 60 år i ferieåret, får én uke ekstra ferie.",
+  "evidence": [
+   "ekstra ferieuke fra 60 år"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "tar-12",
+  "chunk_id": "rule:tariff-standin/§7",
+  "point": "§ 7",
+  "citation": "Eksempeloverenskomsten § 7",
+  "law_text": [
+   "Arbeidstakeren har rett til permisjon med lønn i inntil tre arbeidsdager per kalenderår ved alvorlig sykdom eller dødsfall i nærmeste familie"
+  ],
+  "requirement": "Ansatte har rett til inntil tre dager velferdspermisjon med lønn per år ved alvorlig sykdom eller dødsfall i nærmeste familie.",
+  "evidence": [
+   "permisjon med lønn",
+   "inntil tre arbeidsdager",
+   "alvorlig sykdom eller dødsfall"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "tar-13",
+  "chunk_id": "rule:tariff-standin/§8",
+  "point": "§ 8",
+  "citation": "Eksempeloverenskomsten § 8",
+  "law_text": [
+   "Oppsigelse skal være skriftlig"
+  ],
+  "requirement": "Oppsigelse skal være skriftlig.",
+  "evidence": [
+   "skriftlig oppsigelse"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "tar-14",
+  "chunk_id": "rule:tariff-standin/§8",
+  "point": "§ 8",
+  "citation": "Eksempeloverenskomsten § 8",
+  "law_text": [
+   "I prøvetiden er den gjensidige oppsigelsesfristen 14 dager",
+   "Etter prøvetiden er oppsigelsesfristen én måned, med mindre lov gir lengre frist"
+  ],
+  "requirement": "Oppsigelsesfristen er 14 dager i prøvetiden og én måned etter prøvetiden, om ikke loven gir lengre frist.",
+  "evidence": [
+   "14 dager i prøvetiden",
+   "én måned etter prøvetiden"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "tar-15",
+  "chunk_id": "rule:tariff-standin/§9",
+  "point": "§ 9",
+  "citation": "Eksempeloverenskomsten § 9",
+  "law_text": [
+   "Bedriften og de tillitsvalgte skal en gang i året drøfte bedriftens behov for opplæring og hvordan behovet skal dekkes"
+  ],
+  "requirement": "Bedriften drøfter opplæringsbehovet med de tillitsvalgte én gang i året.",
+  "evidence": [
+   "årlig drøfting av opplæringsbehov med tillitsvalgte"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "tar-16",
+  "chunk_id": "rule:tariff-standin/§10",
+  "point": "§ 10",
+  "citation": "Eksempeloverenskomsten § 10",
+  "law_text": [
+   "Bedriften skal gi de tillitsvalgte fri fra arbeidet uten trekk i lønn når de utfører tillitsvalgtoppgaver"
+  ],
+  "requirement": "Tillitsvalgte får fri uten trekk i lønn til tillitsvalgtoppgaver.",
+  "evidence": [
+   "fri uten trekk i lønn for tillitsvalgte"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "tar-17",
+  "chunk_id": "rule:tariff-standin/§10",
+  "point": "§ 10",
+  "citation": "Eksempeloverenskomsten § 10",
+  "law_text": [
+   "Bedriften og de tillitsvalgte skal ha møter minst to ganger i året om bedriftens drift og planer"
+  ],
+  "requirement": "Bedriften har møter med de tillitsvalgte minst to ganger i året om drift og planer.",
+  "evidence": [
+   "møter med tillitsvalgte minst to ganger i året"
+  ],
+  "applies_when": null,
+  "url": null
+ }
+]

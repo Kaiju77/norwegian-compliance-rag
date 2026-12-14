@@ -30,6 +30,14 @@ def main():
         counts = Counter(q.get(field) for q in questions)
         print(f"  by {field}: " + ", ".join(f"{k}={v}" for k, v in sorted(counts.items(), key=str)))
 
+    rule_lists = {}
+    for rule_path in sorted((base / "rules").glob("*.md")):
+        doc = rule_path.stem
+        reqs = ts.load_answer_sheet(rule_path.with_name(f"{doc}.requirements.json"))
+        rule_lists[doc] = reqs
+        errors += ts.validate_rule_list(doc, rule_path.read_text(encoding="utf-8"), reqs)
+        print(f"rules {doc}: {len(reqs)} requirements")
+
     for sheet_path in sorted((base / "handbooks").glob("*.answers.json")):
         hid = sheet_path.name.split(".")[0]
         md_path = sheet_path.with_name(f"{hid}.md")
@@ -40,7 +48,10 @@ def main():
         sheet = ts.load_answer_sheet(sheet_path)
         passages = ts.handbook_passage_ids(text)
         errors += [f"{hid}: {e}" for e in ts.validate_handbook(text)]
-        errors += [f"{hid}: {e}" for e in ts.validate_answer_sheet(sheet, passages, chunk_ids)]
+        if "sources" in sheet:
+            errors += [f"{hid}: {e}" for e in ts.validate_rule_sheet(sheet, passages, rule_lists)]
+        else:
+            errors += [f"{hid}: {e}" for e in ts.validate_answer_sheet(sheet, passages, chunk_ids)]
         statuses = Counter(r.get("status") for r in sheet.get("requirements", []))
         print(
             f"handbook {hid}: {len(text.split())} words, {len(passages)} passages, "

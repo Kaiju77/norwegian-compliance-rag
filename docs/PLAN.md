@@ -404,6 +404,8 @@ Build split: Claude writes the stand-in documents, hand lists and handbook D fir
 
 PDF: Kai approved `pypdf` on 2026-12-14 (installed with pip).
 
+**Step 1 built (Claude, 2026-12-14).** `testsets/rules/iso-standin.md` (Eksempelstandard ES 100, 24 hand requirements) and `tariff-standin.md` (Eksempeloverenskomsten, 17), each with `*.requirements.json`; handbook D (Butikk Eksempel AS, 1504 words) with `D.answers.json`: 24 covered, 7 partial, 10 missing. `check_testsets.py` validates them (quotes verbatim in the clause, chunk ids, every hand id has a status); 137 tests pass. Decisions: (1) hand ids are `iso-NN` / `tar-NN`; extracted lists still use `<doc>-NN`, and scoring matches on clause and quote overlap, not id. (2) Clause ids drop spaces: `rule:tariff-standin/§3`, `point` "§ 3". (3) Several requirements can share a clause, so D's sheet keys statuses by hand `id` and lists its rule documents under `sources`. (4) Traps: definitions that use «skal», «bør» recommendations, MERKNAD notes, an informative annex, § 11 (a duty of the parties, not the company).
+
 ## Proposal: HR, GDPR and ISO frameworks (2026-12-13, not decided)
 
 ISO and the company's own rules are decided (VISION 2026-12-14) and designed as item 10. HR law, GDPR and drafting are still open.

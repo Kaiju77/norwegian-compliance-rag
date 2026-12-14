@@ -1,0 +1,382 @@
+[
+ {
+  "id": "iso-01",
+  "chunk_id": "rule:iso-standin/4.1",
+  "point": "4.1",
+  "citation": "Eksempelstandard ES 100 4.1",
+  "law_text": [
+   "Organisasjonen skal fastsette hvilke interne og eksterne forhold som påvirker personalforvaltningen"
+  ],
+  "requirement": "Håndboka beskriver hvilke interne og eksterne forhold som påvirker personalarbeidet.",
+  "evidence": [
+   "interne og eksterne forhold",
+   "arbeidsmarked, regelverk og tariffavtaler"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "iso-02",
+  "chunk_id": "rule:iso-standin/4.2",
+  "point": "4.2",
+  "citation": "Eksempelstandard ES 100 4.2",
+  "law_text": [
+   "Toppledelsen skal fastsette en skriftlig personalpolicy"
+  ],
+  "requirement": "Det finnes en skriftlig personalpolicy fastsatt av toppledelsen.",
+  "evidence": [
+   "skriftlig personalpolicy",
+   "prinsipper for rekruttering, utvikling og oppfølging"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "iso-03",
+  "chunk_id": "rule:iso-standin/4.2",
+  "point": "4.2",
+  "citation": "Eksempelstandard ES 100 4.2",
+  "law_text": [
+   "Personalpolicyen skal gjøres kjent for alle ansatte og gjennomgås minst hvert tredje år"
+  ],
+  "requirement": "Personalpolicyen gjøres kjent for alle ansatte og gjennomgås minst hvert tredje år.",
+  "evidence": [
+   "policyen gjøres kjent for alle",
+   "gjennomgang av policyen minst hvert tredje år"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "iso-04",
+  "chunk_id": "rule:iso-standin/5.1",
+  "point": "5.1",
+  "citation": "Eksempelstandard ES 100 5.1",
+  "law_text": [
+   "Toppledelsen skal sørge for at ansvar og myndighet for hver personalprosess er tildelt og dokumentert"
+  ],
+  "requirement": "Ansvar og myndighet for hver personalprosess er tildelt og dokumentert.",
+  "evidence": [
+   "skriftlig ansvarsfordeling",
+   "ansvar for personalrutinene"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "iso-05",
+  "chunk_id": "rule:iso-standin/5.2",
+  "point": "5.2",
+  "citation": "Eksempelstandard ES 100 5.2",
+  "law_text": [
+   "Organisasjonen skal konsultere arbeidstakernes representanter før vesentlige endringer i personalprosessene blir besluttet"
+  ],
+  "requirement": "Arbeidstakernes representanter konsulteres før vesentlige endringer i personalprosessene besluttes.",
+  "evidence": [
+   "tillitsvalgte konsulteres før beslutning",
+   "endringer i personalrutiner"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "iso-06",
+  "chunk_id": "rule:iso-standin/6.1",
+  "point": "6.1",
+  "citation": "Eksempelstandard ES 100 6.1",
+  "law_text": [
+   "Hver stilling skal ha en skriftlig stillingsbeskrivelse som angir hovedoppgaver, ansvar og kompetansekrav"
+  ],
+  "requirement": "Hver stilling har en skriftlig stillingsbeskrivelse med hovedoppgaver, ansvar og kompetansekrav.",
+  "evidence": [
+   "skriftlig stillingsbeskrivelse",
+   "hovedoppgaver, ansvar og kompetansekrav"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "iso-07",
+  "chunk_id": "rule:iso-standin/6.2",
+  "point": "6.2",
+  "citation": "Eksempelstandard ES 100 6.2",
+  "law_text": [
+   "Kriteriene for å velge mellom søkere skal være fastsatt før stillingen lyses ut"
+  ],
+  "requirement": "Utvelgelseskriteriene fastsettes før stillingen lyses ut.",
+  "evidence": [
+   "kriterier fastsatt før utlysning"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "iso-08",
+  "chunk_id": "rule:iso-standin/6.2",
+  "point": "6.2",
+  "citation": "Eksempelstandard ES 100 6.2",
+  "law_text": [
+   "Begrunnelsen for hvem som ble tilbudt stillingen, skal dokumenteres"
+  ],
+  "requirement": "Begrunnelsen for hvem som fikk tilbud om stillingen, dokumenteres.",
+  "evidence": [
+   "dokumentert begrunnelse for valg av kandidat"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "iso-09",
+  "chunk_id": "rule:iso-standin/6.3",
+  "point": "6.3",
+  "citation": "Eksempelstandard ES 100 6.3",
+  "law_text": [
+   "Nyansatte skal få et introduksjonsprogram i løpet av den første måneden, med en navngitt fadder"
+  ],
+  "requirement": "Nyansatte får et introduksjonsprogram innen den første måneden, med en navngitt fadder.",
+  "evidence": [
+   "introduksjonsprogram",
+   "første måned",
+   "navngitt fadder"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "iso-10",
+  "chunk_id": "rule:iso-standin/7.1",
+  "point": "7.1",
+  "citation": "Eksempelstandard ES 100 7.1",
+  "law_text": [
+   "Organisasjonen skal kartlegge hvilken kompetanse som trengs og hvilken kompetanse de ansatte har, minst én gang i året"
+  ],
+  "requirement": "Behovet for kompetanse og de ansattes kompetanse kartlegges minst én gang i året.",
+  "evidence": [
+   "kompetansekartlegging",
+   "minst årlig"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "iso-11",
+  "chunk_id": "rule:iso-standin/7.2",
+  "point": "7.2",
+  "citation": "Eksempelstandard ES 100 7.2",
+  "law_text": [
+   "Organisasjonen skal ha en skriftlig opplæringsplan som bygger på kartleggingen i 7.1"
+  ],
+  "requirement": "Det finnes en skriftlig opplæringsplan som bygger på kompetansekartleggingen.",
+  "evidence": [
+   "skriftlig opplæringsplan",
+   "bygger på kartleggingen"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "iso-12",
+  "chunk_id": "rule:iso-standin/7.2",
+  "point": "7.2",
+  "citation": "Eksempelstandard ES 100 7.2",
+  "law_text": [
+   "Gjennomført opplæring skal registreres for hver ansatt"
+  ],
+  "requirement": "Gjennomført opplæring registreres for hver ansatt.",
+  "evidence": [
+   "registrering av gjennomført opplæring"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "iso-13",
+  "chunk_id": "rule:iso-standin/8.1",
+  "point": "8.1",
+  "citation": "Eksempelstandard ES 100 8.1",
+  "law_text": [
+   "Hver ansatt skal tilbys en medarbeidersamtale med nærmeste leder minst én gang i året"
+  ],
+  "requirement": "Hver ansatt tilbys medarbeidersamtale med nærmeste leder minst én gang i året.",
+  "evidence": [
+   "medarbeidersamtale",
+   "minst én gang i året"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "iso-14",
+  "chunk_id": "rule:iso-standin/8.1",
+  "point": "8.1",
+  "citation": "Eksempelstandard ES 100 8.1",
+  "law_text": [
+   "Avtalte tiltak fra samtalen skal dokumenteres og følges opp"
+  ],
+  "requirement": "Tiltak som avtales i medarbeidersamtalen, dokumenteres og følges opp.",
+  "evidence": [
+   "tiltak dokumenteres",
+   "oppfølging av avtalte tiltak"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "iso-15",
+  "chunk_id": "rule:iso-standin/8.2",
+  "point": "8.2",
+  "citation": "Eksempelstandard ES 100 8.2",
+  "law_text": [
+   "Organisasjonen skal ha en skriftlig rutine for oppfølging av ansatte som er sykmeldt, med ansvar og tidspunkter for kontakt"
+  ],
+  "requirement": "Det finnes en skriftlig rutine for sykefraværsoppfølging med ansvar og tidspunkter for kontakt.",
+  "evidence": [
+   "skriftlig rutine for sykefravær",
+   "ansvar og frister for kontakt"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "iso-16",
+  "chunk_id": "rule:iso-standin/8.3",
+  "point": "8.3",
+  "citation": "Eksempelstandard ES 100 8.3",
+  "law_text": [
+   "Organisasjonen skal ha en skriftlig rutine som beskriver hvordan ansatte kan varsle om kritikkverdige forhold, og hvordan varsler blir behandlet"
+  ],
+  "requirement": "Det finnes en skriftlig varslingsrutine som sier hvordan man varsler og hvordan varsler behandles.",
+  "evidence": [
+   "skriftlig varslingsrutine",
+   "behandling av varsler"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "iso-17",
+  "chunk_id": "rule:iso-standin/9.1",
+  "point": "9.1",
+  "citation": "Eksempelstandard ES 100 9.1",
+  "law_text": [
+   "Ansatte som slutter, skal tilbys en sluttsamtale"
+  ],
+  "requirement": "Ansatte som slutter, tilbys en sluttsamtale.",
+  "evidence": [
+   "sluttsamtale"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "iso-18",
+  "chunk_id": "rule:iso-standin/9.2",
+  "point": "9.2",
+  "citation": "Eksempelstandard ES 100 9.2",
+  "law_text": [
+   "Ansattes tilganger til systemer og lokaler skal fjernes senest siste arbeidsdag"
+  ],
+  "requirement": "Tilganger til systemer og lokaler fjernes senest siste arbeidsdag.",
+  "evidence": [
+   "tilganger stenges",
+   "senest siste arbeidsdag"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "iso-19",
+  "chunk_id": "rule:iso-standin/9.2",
+  "point": "9.2",
+  "citation": "Eksempelstandard ES 100 9.2",
+  "law_text": [
+   "utlevert utstyr skal leveres tilbake"
+  ],
+  "requirement": "Utlevert utstyr leveres tilbake når arbeidsforholdet avsluttes.",
+  "evidence": [
+   "tilbakelevering av utstyr"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "iso-20",
+  "chunk_id": "rule:iso-standin/10.1",
+  "point": "10.1",
+  "citation": "Eksempelstandard ES 100 10.1",
+  "law_text": [
+   "Organisasjonen skal fastsette hvor lenge hver type personalopplysning lagres, og slette opplysningene når lagringstiden er ute"
+  ],
+  "requirement": "Det er fastsatt lagringstid for hver type personalopplysning, og opplysningene slettes når tiden er ute.",
+  "evidence": [
+   "fastsatt lagringstid",
+   "sletting"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "iso-21",
+  "chunk_id": "rule:iso-standin/10.2",
+  "point": "10.2",
+  "citation": "Eksempelstandard ES 100 10.2",
+  "law_text": [
+   "Tilgang til personalmapper skal være begrenset til personer som trenger opplysningene i arbeidet sitt"
+  ],
+  "requirement": "Tilgangen til personalmapper er begrenset til dem som trenger opplysningene.",
+  "evidence": [
+   "begrenset tilgang til personalmapper"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "iso-22",
+  "chunk_id": "rule:iso-standin/11.1",
+  "point": "11.1",
+  "citation": "Eksempelstandard ES 100 11.1",
+  "law_text": [
+   "Organisasjonen skal fastsette indikatorer for personalforvaltningen, for eksempel turnover og sykefravær, og måle dem minst én gang i året"
+  ],
+  "requirement": "Det er fastsatt indikatorer for personalarbeidet, og de måles minst én gang i året.",
+  "evidence": [
+   "indikatorer som turnover og sykefravær",
+   "måling minst årlig"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "iso-23",
+  "chunk_id": "rule:iso-standin/11.2",
+  "point": "11.2",
+  "citation": "Eksempelstandard ES 100 11.2",
+  "law_text": [
+   "Toppledelsen skal gjennomgå personalforvaltningen minst én gang i året",
+   "Gjennomgangen skal omfatte resultatene fra målingene i 11.1"
+  ],
+  "requirement": "Toppledelsen gjennomgår personalarbeidet minst én gang i året, med resultatene fra målingene.",
+  "evidence": [
+   "ledelsens årlige gjennomgang",
+   "resultater fra målinger"
+  ],
+  "applies_when": null,
+  "url": null
+ },
+ {
+  "id": "iso-24",
+  "chunk_id": "rule:iso-standin/11.3",
+  "point": "11.3",
+  "citation": "Eksempelstandard ES 100 11.3",
+  "law_text": [
+   "Når et krav i personalforvaltningen ikke er oppfylt, skal organisasjonen rette avviket og vurdere tiltak som hindrer at det skjer igjen"
+  ],
+  "requirement": "Avvik i personalarbeidet rettes, og det vurderes tiltak mot gjentakelse.",
+  "evidence": [
+   "avvik rettes",
+   "tiltak mot gjentakelse"
+  ],
+  "applies_when": null,
+  "url": null
+ }
+]

@@ -145,3 +145,38 @@ class HandbookTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RuleListTests(unittest.TestCase):
+    DOC = "SYNTETISK EKSEMPEL – oppdiktet standard.\n\n## 4 Krav\n\n### 4.1 Policy\nLedelsen skal ha en policy.\n\n## § 2 Arbeidstid\nArbeidstiden skal ikke overstige 37,5 timer.\n"
+
+    def req(self, **kw):
+        r = {"id": "x-01", "chunk_id": "rule:doc/4.1", "point": "4.1", "citation": "Doc 4.1",
+             "law_text": ["Ledelsen skal ha en policy"], "requirement": "R", "evidence": [],
+             "applies_when": None, "url": None}
+        r.update(kw)
+        return r
+
+    def test_clause_texts(self):
+        clauses = ts.rule_clause_texts(self.DOC)
+        self.assertEqual(clauses["4.1"], "Ledelsen skal ha en policy.")
+        self.assertEqual(clauses["§ 2"], "Arbeidstiden skal ikke overstige 37,5 timer.")
+
+    def test_valid_list(self):
+        reqs = [self.req(), self.req(id="x-02", chunk_id="rule:doc/§2", point="§ 2",
+                                     law_text=["skal ikke overstige 37,5 timer"])]
+        self.assertEqual(ts.validate_rule_list("doc", self.DOC, reqs), [])
+
+    def test_flags_quote_not_in_clause_and_bad_chunk_id(self):
+        errors = ts.validate_rule_list("doc", self.DOC, [self.req(law_text=["finnes ikke"], chunk_id="rule:doc/9")])
+        self.assertTrue(any("quote not found" in e for e in errors))
+        self.assertTrue(any("chunk_id" in e for e in errors))
+
+    def test_rule_sheet(self):
+        lists = {"doc": [self.req()]}
+        sheet = {"handbook": "D", "company": "X", "employees": 1, "sector": "s", "sources": ["doc"],
+                 "requirements": [{"id": "x-01", "chunk_id": "rule:doc/4.1", "point": "4.1",
+                                   "status": "covered", "passages": ["D-1.1"], "note": ""}]}
+        self.assertEqual(ts.validate_rule_sheet(sheet, ["D-1.1"], lists), [])
+        sheet["requirements"][0]["status"] = "missing"
+        self.assertTrue(ts.validate_rule_sheet(sheet, ["D-1.1"], lists))

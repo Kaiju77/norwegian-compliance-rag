@@ -1,0 +1,402 @@
+{
+ "handbook": "D",
+ "company": "Butikk Eksempel AS",
+ "employees": 60,
+ "sector": "varehandel",
+ "sources": [
+  "iso-standin",
+  "tariff-standin"
+ ],
+ "requirements": [
+  {
+   "id": "iso-01",
+   "chunk_id": "rule:iso-standin/4.1",
+   "point": "4.1",
+   "status": "missing",
+   "passages": [],
+   "note": "Håndboka sier ikke noe om hvilke ytre og indre forhold som påvirker personalarbeidet."
+  },
+  {
+   "id": "iso-02",
+   "chunk_id": "rule:iso-standin/4.2",
+   "point": "4.2",
+   "status": "covered",
+   "passages": [
+    "D-1.2"
+   ],
+   "note": "Skriftlig personalpolicy fastsatt av daglig leder."
+  },
+  {
+   "id": "iso-03",
+   "chunk_id": "rule:iso-standin/4.2",
+   "point": "4.2",
+   "status": "partial",
+   "passages": [
+    "D-1.2"
+   ],
+   "note": "Policyen gjøres kjent for alle, men det står ikke at den gjennomgås minst hvert tredje år."
+  },
+  {
+   "id": "iso-04",
+   "chunk_id": "rule:iso-standin/5.1",
+   "point": "5.1",
+   "status": "covered",
+   "passages": [
+    "D-1.3"
+   ],
+   "note": "Skriftlig ansvarsfordeling for personalrutinene."
+  },
+  {
+   "id": "iso-05",
+   "chunk_id": "rule:iso-standin/5.2",
+   "point": "5.2",
+   "status": "partial",
+   "passages": [
+    "D-1.4"
+   ],
+   "note": "Tillitsvalgte informeres først etter at endringene er besluttet, ikke konsultert før."
+  },
+  {
+   "id": "iso-06",
+   "chunk_id": "rule:iso-standin/6.1",
+   "point": "6.1",
+   "status": "covered",
+   "passages": [
+    "D-2.1"
+   ],
+   "note": "Skriftlige stillingsbeskrivelser med oppgaver, ansvar og kompetansekrav."
+  },
+  {
+   "id": "iso-07",
+   "chunk_id": "rule:iso-standin/6.2",
+   "point": "6.2",
+   "status": "covered",
+   "passages": [
+    "D-2.2"
+   ],
+   "note": "Kriteriene skrives ned før utlysning."
+  },
+  {
+   "id": "iso-08",
+   "chunk_id": "rule:iso-standin/6.2",
+   "point": "6.2",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingenting om å dokumentere begrunnelsen for valget av kandidat."
+  },
+  {
+   "id": "iso-09",
+   "chunk_id": "rule:iso-standin/6.3",
+   "point": "6.3",
+   "status": "covered",
+   "passages": [
+    "D-2.3"
+   ],
+   "note": "Introduksjonsprogram de tre første ukene med navngitt fadder."
+  },
+  {
+   "id": "iso-10",
+   "chunk_id": "rule:iso-standin/7.1",
+   "point": "7.1",
+   "status": "partial",
+   "passages": [
+    "D-3.1"
+   ],
+   "note": "Kompetansen kartlegges bare annethvert år, standarden krever årlig."
+  },
+  {
+   "id": "iso-11",
+   "chunk_id": "rule:iso-standin/7.2",
+   "point": "7.2",
+   "status": "covered",
+   "passages": [
+    "D-3.2"
+   ],
+   "note": "Skriftlig opplæringsplan på grunnlag av kartleggingen."
+  },
+  {
+   "id": "iso-12",
+   "chunk_id": "rule:iso-standin/7.2",
+   "point": "7.2",
+   "status": "covered",
+   "passages": [
+    "D-3.2"
+   ],
+   "note": "Gjennomført opplæring registreres på hver ansatt."
+  },
+  {
+   "id": "iso-13",
+   "chunk_id": "rule:iso-standin/8.1",
+   "point": "8.1",
+   "status": "covered",
+   "passages": [
+    "D-4.1"
+   ],
+   "note": "Medarbeidersamtale tilbys én gang i året."
+  },
+  {
+   "id": "iso-14",
+   "chunk_id": "rule:iso-standin/8.1",
+   "point": "8.1",
+   "status": "missing",
+   "passages": [],
+   "note": "Samtalen er muntlig uten referat, så avtalte tiltak blir ikke dokumentert eller fulgt opp."
+  },
+  {
+   "id": "iso-15",
+   "chunk_id": "rule:iso-standin/8.2",
+   "point": "8.2",
+   "status": "covered",
+   "passages": [
+    "D-4.2"
+   ],
+   "note": "Skriftlig sykefraværsrutine med ansvar og frister."
+  },
+  {
+   "id": "iso-16",
+   "chunk_id": "rule:iso-standin/8.3",
+   "point": "8.3",
+   "status": "covered",
+   "passages": [
+    "D-4.3"
+   ],
+   "note": "Skriftlig varslingsrutine med mottak, undersøkelse og tilbakemelding."
+  },
+  {
+   "id": "iso-17",
+   "chunk_id": "rule:iso-standin/9.1",
+   "point": "9.1",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingen sluttsamtale; siste arbeidsdag nevner bare utstyr, tilganger og attest."
+  },
+  {
+   "id": "iso-18",
+   "chunk_id": "rule:iso-standin/9.2",
+   "point": "9.2",
+   "status": "covered",
+   "passages": [
+    "D-6.4"
+   ],
+   "note": "Tilganger stenges samme dag som siste arbeidsdag."
+  },
+  {
+   "id": "iso-19",
+   "chunk_id": "rule:iso-standin/9.2",
+   "point": "9.2",
+   "status": "covered",
+   "passages": [
+    "D-6.4"
+   ],
+   "note": "Nøkler, kort, klær og utstyr leveres tilbake siste arbeidsdag."
+  },
+  {
+   "id": "iso-20",
+   "chunk_id": "rule:iso-standin/10.1",
+   "point": "10.1",
+   "status": "partial",
+   "passages": [
+    "D-7.1"
+   ],
+   "note": "Opplysninger slettes «når de ikke lenger trengs», men det er ikke fastsatt lagringstid for hver type."
+  },
+  {
+   "id": "iso-21",
+   "chunk_id": "rule:iso-standin/10.2",
+   "point": "10.2",
+   "status": "covered",
+   "passages": [
+    "D-7.1"
+   ],
+   "note": "Bare nærmeste leder, personalansvarlig og daglig leder har tilgang."
+  },
+  {
+   "id": "iso-22",
+   "chunk_id": "rule:iso-standin/11.1",
+   "point": "11.1",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingen indikatorer eller måling av personalarbeidet."
+  },
+  {
+   "id": "iso-23",
+   "chunk_id": "rule:iso-standin/11.2",
+   "point": "11.2",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingen årlig ledelsesgjennomgang av personalarbeidet."
+  },
+  {
+   "id": "iso-24",
+   "chunk_id": "rule:iso-standin/11.3",
+   "point": "11.3",
+   "status": "covered",
+   "passages": [
+    "D-7.2"
+   ],
+   "note": "Avvik i personalrutiner meldes, rettes og vurderes mot gjentakelse."
+  },
+  {
+   "id": "tar-01",
+   "chunk_id": "rule:tariff-standin/§2",
+   "point": "§ 2",
+   "status": "covered",
+   "passages": [
+    "D-5.1"
+   ],
+   "note": "37,5 timer i uken i full stilling."
+  },
+  {
+   "id": "tar-02",
+   "chunk_id": "rule:tariff-standin/§2",
+   "point": "§ 2",
+   "status": "partial",
+   "passages": [
+    "D-5.1"
+   ],
+   "note": "Arbeidsplanen legges ut én uke før, overenskomsten krever to uker."
+  },
+  {
+   "id": "tar-03",
+   "chunk_id": "rule:tariff-standin/§3",
+   "point": "§ 3",
+   "status": "covered",
+   "passages": [
+    "D-5.2"
+   ],
+   "note": "50 prosent overtidstillegg."
+  },
+  {
+   "id": "tar-04",
+   "chunk_id": "rule:tariff-standin/§3",
+   "point": "§ 3",
+   "status": "partial",
+   "passages": [
+    "D-5.2"
+   ],
+   "note": "100 prosent bare på søndager og helligdager, ikke for overtid mellom kl. 21 og 06."
+  },
+  {
+   "id": "tar-05",
+   "chunk_id": "rule:tariff-standin/§3",
+   "point": "§ 3",
+   "status": "covered",
+   "passages": [
+    "D-5.2"
+   ],
+   "note": "Overtid avtales på forhånd og føres i timelisten."
+  },
+  {
+   "id": "tar-06",
+   "chunk_id": "rule:tariff-standin/§4",
+   "point": "§ 4",
+   "status": "covered",
+   "passages": [
+    "D-5.3"
+   ],
+   "note": "Lønn etter lønnstabellen, ingen under satsen."
+  },
+  {
+   "id": "tar-07",
+   "chunk_id": "rule:tariff-standin/§4",
+   "point": "§ 4",
+   "status": "missing",
+   "passages": [],
+   "note": "Håndboka sier ikke når lønnen utbetales."
+  },
+  {
+   "id": "tar-08",
+   "chunk_id": "rule:tariff-standin/§4",
+   "point": "§ 4",
+   "status": "covered",
+   "passages": [
+    "D-5.3"
+   ],
+   "note": "Lønnsslipp med timer, tillegg og trekk."
+  },
+  {
+   "id": "tar-09",
+   "chunk_id": "rule:tariff-standin/§5",
+   "point": "§ 5",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingenting om lokale lønnsforhandlinger."
+  },
+  {
+   "id": "tar-10",
+   "chunk_id": "rule:tariff-standin/§6",
+   "point": "§ 6",
+   "status": "covered",
+   "passages": [
+    "D-6.1"
+   ],
+   "note": "Fem uker ferie hvert år."
+  },
+  {
+   "id": "tar-11",
+   "chunk_id": "rule:tariff-standin/§6",
+   "point": "§ 6",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingen ekstra ferieuke for ansatte over 60."
+  },
+  {
+   "id": "tar-12",
+   "chunk_id": "rule:tariff-standin/§7",
+   "point": "§ 7",
+   "status": "covered",
+   "passages": [
+    "D-6.2"
+   ],
+   "note": "Inntil tre dager permisjon med lønn ved alvorlig sykdom eller dødsfall."
+  },
+  {
+   "id": "tar-13",
+   "chunk_id": "rule:tariff-standin/§8",
+   "point": "§ 8",
+   "status": "covered",
+   "passages": [
+    "D-6.3"
+   ],
+   "note": "Oppsigelse skal alltid være skriftlig."
+  },
+  {
+   "id": "tar-14",
+   "chunk_id": "rule:tariff-standin/§8",
+   "point": "§ 8",
+   "status": "covered",
+   "passages": [
+    "D-6.3"
+   ],
+   "note": "14 dager i prøvetiden, deretter én måned eller lengre etter loven."
+  },
+  {
+   "id": "tar-15",
+   "chunk_id": "rule:tariff-standin/§9",
+   "point": "§ 9",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingen årlig drøfting av opplæringsbehovet med de tillitsvalgte."
+  },
+  {
+   "id": "tar-16",
+   "chunk_id": "rule:tariff-standin/§10",
+   "point": "§ 10",
+   "status": "covered",
+   "passages": [
+    "D-1.4"
+   ],
+   "note": "Tillitsvalgte får fri uten trekk i lønn."
+  },
+  {
+   "id": "tar-17",
+   "chunk_id": "rule:tariff-standin/§10",
+   "point": "§ 10",
+   "status": "partial",
+   "passages": [
+    "D-1.4"
+   ],
+   "note": "Møte med de tillitsvalgte bare én gang i året, overenskomsten krever to."
+  }
+ ]
+}
