@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import Mock
 
 from rag.pdf import pdf_to_text
-from rag.rules import extract_requirements, split_clauses
+from rag.rules import duty_text, extract_requirements, split_clauses
 
 
 def tiny_pdf():
@@ -53,6 +53,13 @@ class RuleTests(unittest.TestCase):
         self.assertEqual(rows[-1]["id"], "bok-04")
         self.assertEqual([r["unquoted"] for r in rows], [False, True, True, True])
         self.assertTrue(all(not r["law_text"] for r in rows[1:]))
+
+    def test_notes_and_advice_are_hidden_from_the_model(self):
+        self.assertEqual(duty_text("A skal skje. B bør skje. MERKNAD C kan skje.\n\nD skal skje."),
+                         "A skal skje.\n\nD skal skje.")
+        model = Mock(return_value={"requirements": []})
+        extract_requirements(split_clauses("1 A\nPolicyen bør være kort.", "bok"), "Bok", model)
+        model.assert_not_called()
 
     def test_pdf(self):
         self.assertIn("Keep records.", pdf_to_text(tiny_pdf()))
