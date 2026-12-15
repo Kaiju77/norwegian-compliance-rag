@@ -1,0 +1,230 @@
+{
+ "handbook": "F",
+ "company": "Rekneskap Eksempel AS",
+ "employees": 25,
+ "sector": "regnskap",
+ "framework": "personvern",
+ "uses_cameras": false,
+ "public_body": false,
+ "third_country": false,
+ "requirements": [
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a5",
+   "point": "nr. 1 b, c",
+   "status": "partial",
+   "passages": [
+    "F-2.2",
+    "F-3.1"
+   ],
+   "note": "Opplysninger og formål er nevnt kort, men søknad, CV og kopier av sykmeldinger lagres uten formål eller begrensning."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a5",
+   "point": "nr. 1 e",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingen slettefrister; personalmapper arkiveres med regnskapsbilagene."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a6",
+   "point": "nr. 1",
+   "status": "missing",
+   "passages": [],
+   "note": "Behandlingsgrunnlag er ikke angitt."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/§6",
+   "point": "(1)",
+   "status": "covered",
+   "passages": [
+    "F-4.1"
+   ],
+   "note": "Helseopplysninger bare til sykefraværsoppfølging og tilrettelegging."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§9-3",
+   "point": "(1)",
+   "status": "missing",
+   "passages": [],
+   "note": "Søkere kan bli bedt om en generell helseattest, ikke bare det stillingen krever."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a10",
+   "point": "(1)",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingenting om politiattest."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/§12",
+   "point": "(1)",
+   "status": "covered",
+   "passages": [
+    "F-3.3"
+   ],
+   "note": "Fødselsnummer bare der sikker identifisering trengs; ansattnummer på interne lister."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a13",
+   "point": "nr. 1, 2",
+   "status": "partial",
+   "passages": [
+    "F-2.2"
+   ],
+   "note": "Skrivet sier hvilke opplysninger og formål, men ikke behandlingsgrunnlag, lagringstid, rettigheter eller klage."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a15",
+   "point": "nr. 1, 3",
+   "status": "covered",
+   "passages": [
+    "F-3.4"
+   ],
+   "note": "Ansatte kan se personalmappen og få kopi."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a12",
+   "point": "nr. 3",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingen svarfrist."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a16",
+   "point": "(1)",
+   "status": "covered",
+   "passages": [
+    "F-3.5"
+   ],
+   "note": "Feil i personalmappen rettes."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a17",
+   "point": "nr. 1",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingenting om sletting på forespørsel."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a30",
+   "point": "nr. 1",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingen protokoll."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a28",
+   "point": "nr. 1, 3",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingenting om databehandleravtaler."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a32",
+   "point": "nr. 1, 4",
+   "status": "partial",
+   "passages": [
+    "F-3.2",
+    "F-6.1"
+   ],
+   "note": "Papirmapper er låst inne, men elektroniske personalmapper på serveren er åpne for alle ansatte."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a33",
+   "point": "nr. 1, 5",
+   "status": "partial",
+   "passages": [
+    "F-6.2"
+   ],
+   "note": "Avvik meldes til daglig leder, men dokumenteres ikke og meldes ikke til Datatilsynet."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a34",
+   "point": "nr. 1",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingenting om å varsle ansatte ved brudd."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a35",
+   "point": "nr. 1",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingen vurdering av personvernkonsekvenser."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a37",
+   "point": "nr. 1",
+   "status": "not_applicable",
+   "passages": [],
+   "note": "Privat aksjeselskap, ikke offentlig organ."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a46",
+   "point": "nr. 1",
+   "status": "not_applicable",
+   "passages": [],
+   "note": "Alle systemer lagrer data i Norge."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§9-1",
+   "point": "(1)",
+   "status": "missing",
+   "passages": [],
+   "note": "Timelister sammenlignes med bilag for å måle effektivitet, uten vurdering av saklig grunn eller belastning."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§9-2",
+   "point": "(1), (3)",
+   "status": "missing",
+   "passages": [],
+   "note": "Kontrolltiltak drøftes ikke med tillitsvalgt og evalueres ikke."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§9-2",
+   "point": "(2)",
+   "status": "partial",
+   "passages": [
+    "F-5.3"
+   ],
+   "note": "Informasjon om formål og hvordan nye systemer virker, men ikke om varighet, og ikke knyttet til kontrolltiltak."
+  },
+  {
+   "chunk_id": "FOR-2018-07-02-1108/§2",
+   "point": "(1), (2)",
+   "status": "partial",
+   "passages": [
+    "F-5.2"
+   ],
+   "note": "Eksempelet (fravær) er lovlig, men «når det trengst» er videre enn vilkårene i forskriften."
+  },
+  {
+   "chunk_id": "FOR-2018-07-02-1108/§3",
+   "point": "(1), (3), (4)",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingen varsel, rett til å være til stede eller underretning ved innsyn."
+  },
+  {
+   "chunk_id": "FOR-2018-07-02-1108/§4",
+   "point": "(1), (2)",
+   "status": "missing",
+   "passages": [],
+   "note": "E-postkontoen står åpen i ett år og videresendes til daglig leder."
+  },
+  {
+   "chunk_id": "FOR-2018-07-02-1107/§4",
+   "point": "(1)",
+   "status": "not_applicable",
+   "passages": [],
+   "note": "Ingen kameraovervåking."
+  },
+  {
+   "chunk_id": "FOR-2018-07-02-1107/§6",
+   "point": "(1)",
+   "status": "not_applicable",
+   "passages": [],
+   "note": "Ingen kameraovervåking."
+  }
+ ]
+}

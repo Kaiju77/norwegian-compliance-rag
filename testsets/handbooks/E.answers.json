@@ -1,0 +1,253 @@
+{
+ "handbook": "E",
+ "company": "Konsulent Eksempel AS",
+ "employees": 80,
+ "sector": "IT-tjenester",
+ "framework": "personvern",
+ "uses_cameras": true,
+ "public_body": false,
+ "third_country": true,
+ "requirements": [
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a5",
+   "point": "nr. 1 b, c",
+   "status": "covered",
+   "passages": [
+    "E-2.1"
+   ],
+   "note": "Opplysninger og formål er listet, og bare det som trengs samles inn."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a5",
+   "point": "nr. 1 e",
+   "status": "partial",
+   "passages": [
+    "E-3.2",
+    "E-4.1"
+   ],
+   "note": "Søknader slettes etter seks måneder, men personalmappen oppbevares «så lenge det er hensiktsmessig» uten frist."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a6",
+   "point": "nr. 1",
+   "status": "covered",
+   "passages": [
+    "E-2.2"
+   ],
+   "note": "Behandlingsgrunnlag etter artikkel 6 er angitt for hver behandling."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/§6",
+   "point": "(1)",
+   "status": "covered",
+   "passages": [
+    "E-2.3"
+   ],
+   "note": "Helse- og fagforeningsopplysninger bare når det trengs for arbeidsrettslige plikter."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§9-3",
+   "point": "(1)",
+   "status": "missing",
+   "passages": [],
+   "note": "Alle søkere i andre intervju må oppgi sykefravær og sykdommer, mer enn stillingen krever."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a10",
+   "point": "(1)",
+   "status": "covered",
+   "passages": [
+    "E-2.5"
+   ],
+   "note": "Politiattest bare når lov eller forskrift gir hjemmel."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/§12",
+   "point": "(1)",
+   "status": "covered",
+   "passages": [
+    "E-2.4"
+   ],
+   "note": "Fødselsnummer bare for lønn, skatt, pensjon og forsikring."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a13",
+   "point": "nr. 1, 2",
+   "status": "covered",
+   "passages": [
+    "E-5.1"
+   ],
+   "note": "Personvernerklæring med alt artikkel 13 krever, også klage til Datatilsynet."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a15",
+   "point": "nr. 1, 3",
+   "status": "covered",
+   "passages": [
+    "E-5.2"
+   ],
+   "note": "Innsyn og kopi beskrevet."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a12",
+   "point": "nr. 3",
+   "status": "covered",
+   "passages": [
+    "E-5.2"
+   ],
+   "note": "Svar innen 30 dager."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a16",
+   "point": "(1)",
+   "status": "covered",
+   "passages": [
+    "E-5.3"
+   ],
+   "note": "Ansatte kan få feil rettet."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a17",
+   "point": "nr. 1",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingenting om at ansatte kan be om sletting."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a30",
+   "point": "nr. 1",
+   "status": "covered",
+   "passages": [
+    "E-6.3"
+   ],
+   "note": "HR-sjefen fører protokoll og gjennomgår den årlig."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a28",
+   "point": "nr. 1, 3",
+   "status": "partial",
+   "passages": [
+    "E-6.1"
+   ],
+   "note": "Databehandleravtale med lønnsbyrået, men avtalen med HR-systemet er ikke på plass."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a32",
+   "point": "nr. 1, 4",
+   "status": "covered",
+   "passages": [
+    "E-4.2"
+   ],
+   "note": "Tilgang etter behov, taushetserklæring, tekniske sikringstiltak."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a33",
+   "point": "nr. 1, 5",
+   "status": "partial",
+   "passages": [
+    "E-7.1"
+   ],
+   "note": "Avvik dokumenteres, men ingen frist på 72 timer for melding til Datatilsynet."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a34",
+   "point": "nr. 1",
+   "status": "missing",
+   "passages": [],
+   "note": "Ingenting om å varsle ansatte som rammes av et alvorlig brudd."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a35",
+   "point": "nr. 1",
+   "status": "partial",
+   "passages": [
+    "E-6.4"
+   ],
+   "note": "Vurdering gjort for kameraene, men ingen rutine for andre behandlinger med høy risiko; IT vurderer bare sikkerhet."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a37",
+   "point": "nr. 1",
+   "status": "not_applicable",
+   "passages": [],
+   "note": "Privat aksjeselskap, ikke offentlig organ."
+  },
+  {
+   "chunk_id": "LOV-2018-06-15-38/gdpr/a46",
+   "point": "nr. 1",
+   "status": "covered",
+   "passages": [
+    "E-6.2"
+   ],
+   "note": "Overføring til USA bygger på standard personvernbestemmelser."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§9-1",
+   "point": "(1)",
+   "status": "covered",
+   "passages": [
+    "E-8.1"
+   ],
+   "note": "Kontrolltiltak med saklig grunn og vurdert forholdsmessighet."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§9-2",
+   "point": "(1), (3)",
+   "status": "partial",
+   "passages": [
+    "E-8.2"
+   ],
+   "note": "Drøftes med tillitsvalgte før innføring, men ingen jevnlig evaluering."
+  },
+  {
+   "chunk_id": "LOV-2005-06-17-62/§9-2",
+   "point": "(2)",
+   "status": "covered",
+   "passages": [
+    "E-8.3"
+   ],
+   "note": "Informasjon om formål, gjennomføring og varighet før tiltak."
+  },
+  {
+   "chunk_id": "FOR-2018-07-02-1108/§2",
+   "point": "(1), (2)",
+   "status": "partial",
+   "passages": [
+    "E-9.1"
+   ],
+   "note": "Vilkårene for innsyn er riktige, men månedlig oversikt over hver ansatts nettbruk er overvåking forskriften forbyr."
+  },
+  {
+   "chunk_id": "FOR-2018-07-02-1108/§3",
+   "point": "(1), (3), (4)",
+   "status": "missing",
+   "passages": [],
+   "note": "Innsyn gjøres av IT og HR uten varsel, rett til å være til stede eller skriftlig underretning."
+  },
+  {
+   "chunk_id": "FOR-2018-07-02-1108/§4",
+   "point": "(1), (2)",
+   "status": "covered",
+   "passages": [
+    "E-9.2"
+   ],
+   "note": "E-post stenges siste dag og slettes innen tre måneder."
+  },
+  {
+   "chunk_id": "FOR-2018-07-02-1107/§4",
+   "point": "(1)",
+   "status": "covered",
+   "passages": [
+    "E-8.4"
+   ],
+   "note": "Skilt sier at stedet overvåkes, uten lyd, og hvem som er behandlingsansvarlig."
+  },
+  {
+   "chunk_id": "FOR-2018-07-02-1107/§6",
+   "point": "(1)",
+   "status": "missing",
+   "passages": [],
+   "note": "Opptak lagres i 30 dager, ikke slettet etter én uke."
+  }
+ ]
+}

@@ -69,6 +69,19 @@ class AnswerSheetTests(unittest.TestCase):
     def test_valid_fixture_has_no_errors(self):
         self.assertEqual(ts.validate_answer_sheet(self.sheet, PASSAGES, CHUNK_IDS), [])
 
+    def test_personvern_keys_size_and_unique(self):
+        self.assertEqual(len(ts.PERSONVERN_KEYS), 28)
+        self.assertEqual(len(set(ts.PERSONVERN_KEYS)), 28)
+
+    def test_framework_picks_the_key_list(self):
+        sheet = copy.deepcopy(self.sheet)
+        sheet["framework"] = "personvern"
+        errors = ts.validate_answer_sheet(sheet, PASSAGES, CHUNK_IDS)
+        self.assertTrue(any("not in the agreed requirement list" in e for e in errors))
+        self.assertTrue(any("missing from the sheet" in e for e in errors))
+        sheet["framework"] = "skatt"
+        self.assertEqual(ts.validate_answer_sheet(sheet, PASSAGES, CHUNK_IDS), ["sheet: unknown framework 'skatt'"])
+
     def _errors(self, mutate):
         sheet = copy.deepcopy(self.sheet)
         mutate(sheet)

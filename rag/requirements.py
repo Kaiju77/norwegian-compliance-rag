@@ -1,4 +1,4 @@
-"""Load and validate the hand-made HMS requirement list in ``requirements/``.
+"""Load and validate the hand-made requirement lists in ``requirements/`` (HMS, personvern).
 
 No network and no model calls. ``validate_requirements`` returns a list of
 error strings (an empty list means everything is fine).
@@ -12,7 +12,10 @@ FIELDS = (
     "id", "chunk_id", "point", "citation", "law_text",
     "requirement", "evidence", "applies_when", "url",
 )
-RULE_KEYS = ("min_employees", "special_danger", "note")
+# Company flags an applies_when rule may name. A flag missing from the company
+# info counts as True, so a requirement is never dropped by accident.
+FLAGS = ("special_danger", "uses_cameras", "public_body", "third_country")
+RULE_KEYS = ("min_employees",) + FLAGS + ("note",)
 
 
 def load_requirements(path):
@@ -29,14 +32,15 @@ def _rule_errors(rule):
     for key in rule:
         if key not in RULE_KEYS:
             errors.append(f"applies_when: unknown rule {key!r}")
-    if not any(k in rule for k in ("min_employees", "special_danger")):
-        errors.append("applies_when: needs min_employees or special_danger")
+    if not any(k in rule for k in ("min_employees",) + FLAGS):
+        errors.append("applies_when: needs min_employees or a company flag")
     if "min_employees" in rule:
         n = rule["min_employees"]
         if isinstance(n, bool) or not isinstance(n, int) or n < 1:
             errors.append("applies_when: min_employees must be a whole number >= 1")
-    if "special_danger" in rule and not isinstance(rule["special_danger"], bool):
-        errors.append("applies_when: special_danger must be true or false")
+    for flag in FLAGS:
+        if flag in rule and not isinstance(rule[flag], bool):
+            errors.append(f"applies_when: {flag} must be true or false")
     if not str(rule.get("note", "")).strip():
         errors.append("applies_when: needs a note")
     return errors
@@ -100,14 +104,15 @@ def validate_requirements(reqs, chunks_by_id, keys=REQUIRED_KEYS):
 def applies(req, company):
     """True if the requirement applies to a company (an answer sheet's fields).
 
-    Reads ``employees`` and the optional ``special_danger`` flag. A missing
-    flag counts as True, so a requirement is never dropped by accident.
+    Reads ``employees`` and the optional flags in ``FLAGS``. A missing flag
+    counts as True, so a requirement is never dropped by accident.
     """
     rule = req.get("applies_when")
     if not rule:
         return True
     if "min_employees" in rule and company.get("employees", 0) < rule["min_employees"]:
         return False
-    if "special_danger" in rule and bool(company.get("special_danger", True)) != rule["special_danger"]:
-        return False
+    for flag in FLAGS:
+        if flag in rule and bool(company.get(flag, True)) != rule[flag]:
+            return False
     return True

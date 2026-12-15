@@ -1,0 +1,504 @@
+[
+ {
+  "id": "pv-01",
+  "chunk_id": "LOV-2018-06-15-38/gdpr/a5",
+  "point": "nr. 1 b, c",
+  "citation": "personvernforordningen artikkel 5 nr. 1 bokstav b og c",
+  "law_text": [
+   "samles inn for spesifikke, uttrykkelig angitte og berettigede formål",
+   "være adekvate, relevante og begrenset til det som er nødvendig for formålene de behandles for"
+  ],
+  "requirement": "Handboka viser hvilke personopplysninger om ansatte og søkere som behandles, til hvilke formål, og at det ikke samles inn mer enn nødvendig.",
+  "evidence": [
+   "oversikt over opplysninger om ansatte",
+   "formål med behandlingen",
+   "ikke mer enn nødvendig"
+  ],
+  "applies_when": null,
+  "url": "https://lovdata.no/lov/2018-06-15-38/gdpr/a5"
+ },
+ {
+  "id": "pv-02",
+  "chunk_id": "LOV-2018-06-15-38/gdpr/a5",
+  "point": "nr. 1 e",
+  "citation": "personvernforordningen artikkel 5 nr. 1 bokstav e",
+  "law_text": [
+   "lagres slik at det ikke er mulig å identifisere de registrerte i lengre perioder enn det som er nødvendig for formålene som personopplysningene behandles for"
+  ],
+  "requirement": "Handboka fastsetter hvor lenge personalopplysninger (søknader, personalmapper, fraværsopplysninger) lagres, og når de slettes.",
+  "evidence": [
+   "slettefrister",
+   "lagringstid for søknader",
+   "sletting etter fratreden"
+  ],
+  "applies_when": null,
+  "url": "https://lovdata.no/lov/2018-06-15-38/gdpr/a5"
+ },
+ {
+  "id": "pv-03",
+  "chunk_id": "LOV-2018-06-15-38/gdpr/a6",
+  "point": "nr. 1",
+  "citation": "personvernforordningen artikkel 6 nr. 1",
+  "law_text": [
+   "Behandlingen er bare lovlig dersom og i den grad minst ett av følgende vilkår er oppfylt"
+  ],
+  "requirement": "Handboka angir behandlingsgrunnlaget (avtale, rettslig plikt, berettiget interesse, samtykke) for hver behandling av ansattopplysninger.",
+  "evidence": [
+   "behandlingsgrunnlag",
+   "arbeidsavtalen",
+   "rettslig forpliktelse",
+   "berettiget interesse"
+  ],
+  "applies_when": null,
+  "url": "https://lovdata.no/lov/2018-06-15-38/gdpr/a6"
+ },
+ {
+  "id": "pv-04",
+  "chunk_id": "LOV-2018-06-15-38/§6",
+  "point": "(1)",
+  "citation": "personopplysningsloven § 6",
+  "law_text": [
+   "kan behandles når det er nødvendig for å gjennomføre arbeidsrettslige plikter eller rettigheter"
+  ],
+  "requirement": "Handboka sier at helseopplysninger, fagforeningsmedlemskap og andre særlige kategorier bare behandles når det er nødvendig for arbeidsrettslige plikter eller rettigheter, for eksempel oppfølging av sykefravær.",
+  "evidence": [
+   "helseopplysninger",
+   "sykefraværsoppfølging",
+   "fagforeningsmedlemskap"
+  ],
+  "applies_when": null,
+  "url": "https://lovdata.no/lov/2018-06-15-38/§6"
+ },
+ {
+  "id": "pv-05",
+  "chunk_id": "LOV-2005-06-17-62/§9-3",
+  "point": "(1)",
+  "citation": "arbeidsmiljøloven § 9-3 første ledd",
+  "law_text": [
+   "Arbeidsgiver må ikke i utlysningen etter nye arbeidstakere eller på annen måte be om at søkerne skal gi andre helseopplysninger enn dem som er nødvendige for å utføre de arbeidsoppgaver som knytter seg til stillingen."
+  ],
+  "requirement": "Handboka sier at søkere ikke blir bedt om andre helseopplysninger enn dem som trengs for arbeidsoppgavene i stillingen.",
+  "evidence": [
+   "rekruttering",
+   "helseopplysninger fra søkere",
+   "nødvendig for stillingen"
+  ],
+  "applies_when": null,
+  "url": "https://lovdata.no/lov/2005-06-17-62/§9-3"
+ },
+ {
+  "id": "pv-06",
+  "chunk_id": "LOV-2018-06-15-38/gdpr/a10",
+  "point": "(1)",
+  "citation": "personvernforordningen artikkel 10",
+  "law_text": [
+   "skal bare utføres under en offentlig myndighets kontroll eller dersom behandlingen er tillatt i henhold til unionsretten eller medlemsstatenes nasjonale rett"
+  ],
+  "requirement": "Handboka sier at politiattest og andre opplysninger om straffedommer bare kreves der lov eller forskrift gir hjemmel for det.",
+  "evidence": [
+   "politiattest",
+   "hjemmel i lov",
+   "straffedommer"
+  ],
+  "applies_when": null,
+  "url": "https://lovdata.no/lov/2018-06-15-38/gdpr/a10"
+ },
+ {
+  "id": "pv-07",
+  "chunk_id": "LOV-2018-06-15-38/§12",
+  "point": "(1)",
+  "citation": "personopplysningsloven § 12 første ledd",
+  "law_text": [
+   "Fødselsnummer og andre entydige identifikasjonsmidler kan bare behandles når det er saklig behov for sikker identifisering og metoden er nødvendig for å oppnå slik identifisering."
+  ],
+  "requirement": "Handboka begrenser bruken av fødselsnummer til der det er saklig behov for sikker identifisering, som lønn, skatt og pensjon.",
+  "evidence": [
+   "fødselsnummer",
+   "lønn og skatt",
+   "ikke som ansattnummer"
+  ],
+  "applies_when": null,
+  "url": "https://lovdata.no/lov/2018-06-15-38/§12"
+ },
+ {
+  "id": "pv-08",
+  "chunk_id": "LOV-2018-06-15-38/gdpr/a13",
+  "point": "nr. 1, 2",
+  "citation": "personvernforordningen artikkel 13 nr. 1 og 2",
+  "law_text": [
+   "skal den behandlingsansvarlige på tidspunktet for innsamlingen av personopplysningene gi den registrerte følgende informasjon",
+   "formålene med den tiltenkte behandlingen av personopplysningene samt det rettslige grunnlaget for behandlingen"
+  ],
+  "requirement": "Ansatte og søkere får informasjon om hvem som er behandlingsansvarlig, formål, behandlingsgrunnlag, mottakere, lagringstid og rettighetene sine, for eksempel i en personvernerklæring.",
+  "evidence": [
+   "personvernerklæring for ansatte",
+   "informasjon ved ansettelse",
+   "rettigheter og klage til Datatilsynet"
+  ],
+  "applies_when": null,
+  "url": "https://lovdata.no/lov/2018-06-15-38/gdpr/a13"
+ },
+ {
+  "id": "pv-09",
+  "chunk_id": "LOV-2018-06-15-38/gdpr/a15",
+  "point": "nr. 1, 3",
+  "citation": "personvernforordningen artikkel 15 nr. 1 og 3",
+  "law_text": [
+   "Den registrerte skal ha rett til å få den behandlingsansvarliges bekreftelse på om personopplysninger om vedkommende behandles",
+   "Den behandlingsansvarlige skal gjøre tilgjengelig en kopi av personopplysningene som behandles."
+  ],
+  "requirement": "Handboka beskriver hvordan en ansatt ber om innsyn i opplysningene om seg selv og får en kopi.",
+  "evidence": [
+   "innsyn i personalmappen",
+   "kopi av opplysningene",
+   "hvem en ber om innsyn"
+  ],
+  "applies_when": null,
+  "url": "https://lovdata.no/lov/2018-06-15-38/gdpr/a15"
+ },
+ {
+  "id": "pv-10",
+  "chunk_id": "LOV-2018-06-15-38/gdpr/a12",
+  "point": "nr. 3",
+  "citation": "personvernforordningen artikkel 12 nr. 3",
+  "law_text": [
+   "uten ugrunnet opphold og senest én måned etter mottak av anmodningen"
+  ],
+  "requirement": "Handboka sier at krav om innsyn, retting og sletting besvares uten ugrunnet opphold og senest innen én måned.",
+  "evidence": [
+   "svarfrist",
+   "én måned",
+   "30 dager"
+  ],
+  "applies_when": null,
+  "url": "https://lovdata.no/lov/2018-06-15-38/gdpr/a12"
+ },
+ {
+  "id": "pv-11",
+  "chunk_id": "LOV-2018-06-15-38/gdpr/a16",
+  "point": "(1)",
+  "citation": "personvernforordningen artikkel 16",
+  "law_text": [
+   "Den registrerte skal ha rett til å få uriktige personopplysninger om seg selv rettet av den behandlingsansvarlige uten ugrunnet opphold."
+  ],
+  "requirement": "Handboka sier at ansatte kan få uriktige opplysninger om seg selv rettet.",
+  "evidence": [
+   "retting",
+   "uriktige opplysninger",
+   "oppdatere opplysninger"
+  ],
+  "applies_when": null,
+  "url": "https://lovdata.no/lov/2018-06-15-38/gdpr/a16"
+ },
+ {
+  "id": "pv-12",
+  "chunk_id": "LOV-2018-06-15-38/gdpr/a17",
+  "point": "nr. 1",
+  "citation": "personvernforordningen artikkel 17 nr. 1",
+  "law_text": [
+   "Den registrerte skal ha rett til å få personopplysninger om seg selv slettet av den behandlingsansvarlige uten ugrunnet opphold"
+  ],
+  "requirement": "Handboka sier at ansatte kan be om at opplysninger om seg selv slettes, og hvordan et slikt krav behandles.",
+  "evidence": [
+   "be om sletting",
+   "krav om sletting",
+   "rett til sletting"
+  ],
+  "applies_when": null,
+  "url": "https://lovdata.no/lov/2018-06-15-38/gdpr/a17"
+ },
+ {
+  "id": "pv-13",
+  "chunk_id": "LOV-2018-06-15-38/gdpr/a30",
+  "point": "nr. 1",
+  "citation": "personvernforordningen artikkel 30 nr. 1",
+  "law_text": [
+   "skal føre en protokoll over behandlingsaktiviteter som utføres under deres ansvar"
+  ],
+  "requirement": "Virksomheten fører en protokoll over behandlingene av personopplysninger om ansatte, og handboka sier hvem som holder den oppdatert.",
+  "evidence": [
+   "protokoll over behandlingsaktiviteter",
+   "behandlingsoversikt",
+   "ansvar for protokollen"
+  ],
+  "applies_when": null,
+  "url": "https://lovdata.no/lov/2018-06-15-38/gdpr/a30"
+ },
+ {
+  "id": "pv-14",
+  "chunk_id": "LOV-2018-06-15-38/gdpr/a28",
+  "point": "nr. 1, 3",
+  "citation": "personvernforordningen artikkel 28 nr. 1 og 3",
+  "law_text": [
+   "skal den behandlingsansvarlige bare bruke databehandlere som gir tilstrekkelige garantier",
+   "Behandling utført av en databehandler skal være underlagt en avtale eller et annet rettslig dokument"
+  ],
+  "requirement": "Handboka sier at leverandører som behandler ansattopplysninger på virksomhetens vegne (lønn, HR-system, IT-drift) har databehandleravtale.",
+  "evidence": [
+   "databehandleravtale",
+   "lønnsleverandør",
+   "HR-system"
+  ],
+  "applies_when": null,
+  "url": "https://lovdata.no/lov/2018-06-15-38/gdpr/a28"
+ },
+ {
+  "id": "pv-15",
+  "chunk_id": "LOV-2018-06-15-38/gdpr/a32",
+  "point": "nr. 1, 4",
+  "citation": "personvernforordningen artikkel 32 nr. 1 og 4",
+  "law_text": [
+   "gjennomføre egnede tekniske og organisatoriske tiltak for å oppnå et sikkerhetsnivå som er egnet med hensyn til risikoen",
+   "behandler nevnte opplysninger bare etter instruks fra den behandlingsansvarlige"
+  ],
+  "requirement": "Handboka beskriver sikringstiltak for personalopplysninger: hvem som har tilgang, tilgangsstyring og at ansatte med tilgang følger instruks.",
+  "evidence": [
+   "tilgangsstyring",
+   "bare de som trenger det",
+   "sikker lagring"
+  ],
+  "applies_when": null,
+  "url": "https://lovdata.no/lov/2018-06-15-38/gdpr/a32"
+ },
+ {
+  "id": "pv-16",
+  "chunk_id": "LOV-2018-06-15-38/gdpr/a33",
+  "point": "nr. 1, 5",
+  "citation": "personvernforordningen artikkel 33 nr. 1 og 5",
+  "law_text": [
+   "senest 72 timer etter å ha fått kjennskap til det, melde bruddet til vedkommende tilsynsmyndighet",
+   "Den behandlingsansvarlige skal dokumentere ethvert brudd på personopplysningssikkerheten"
+  ],
+  "requirement": "Handboka har en rutine for avvik: brudd på personopplysningssikkerheten dokumenteres og meldes til Datatilsynet innen 72 timer når det er risiko for de berørte.",
+  "evidence": [
+   "avviksrutine",
+   "72 timer",
+   "melding til Datatilsynet"
+  ],
+  "applies_when": null,
+  "url": "https://lovdata.no/lov/2018-06-15-38/gdpr/a33"
+ },
+ {
+  "id": "pv-17",
+  "chunk_id": "LOV-2018-06-15-38/gdpr/a34",
+  "point": "nr. 1",
+  "citation": "personvernforordningen artikkel 34 nr. 1",
+  "law_text": [
+   "skal den behandlingsansvarlige uten ugrunnet opphold underrette den registrerte om bruddet"
+  ],
+  "requirement": "Handboka sier at ansatte som rammes av et brudd med høy risiko for dem, blir varslet uten ugrunnet opphold.",
+  "evidence": [
+   "varsle de berørte",
+   "høy risiko",
+   "underrette ansatte"
+  ],
+  "applies_when": null,
+  "url": "https://lovdata.no/lov/2018-06-15-38/gdpr/a34"
+ },
+ {
+  "id": "pv-18",
+  "chunk_id": "LOV-2018-06-15-38/gdpr/a35",
+  "point": "nr. 1",
+  "citation": "personvernforordningen artikkel 35 nr. 1",
+  "law_text": [
+   "skal den behandlingsansvarlige før behandlingen foreta en vurdering av hvilke konsekvenser den planlagte behandlingen vil ha for personopplysningsvernet"
+  ],
+  "requirement": "Handboka krever en vurdering av personvernkonsekvenser (DPIA) før nye behandlinger med høy risiko, som overvåking eller systemer som kartlegger ansatte.",
+  "evidence": [
+   "vurdering av personvernkonsekvenser",
+   "DPIA",
+   "før nye systemer"
+  ],
+  "applies_when": null,
+  "url": "https://lovdata.no/lov/2018-06-15-38/gdpr/a35"
+ },
+ {
+  "id": "pv-19",
+  "chunk_id": "LOV-2018-06-15-38/gdpr/a37",
+  "point": "nr. 1",
+  "citation": "personvernforordningen artikkel 37 nr. 1",
+  "law_text": [
+   "Den behandlingsansvarlige og databehandleren skal utpeke et personvernombud når"
+  ],
+  "requirement": "Virksomheten har utpekt et personvernombud, og handboka gir kontaktopplysningene.",
+  "evidence": [
+   "personvernombud",
+   "kontaktopplysninger",
+   "utpekt"
+  ],
+  "applies_when": {
+   "public_body": true,
+   "note": "Gjelder offentlige organer, og virksomheter med overvåking eller særlige opplysninger i stor skala som kjernevirksomhet; regelen modellerer bare offentlige organer."
+  },
+  "url": "https://lovdata.no/lov/2018-06-15-38/gdpr/a37"
+ },
+ {
+  "id": "pv-20",
+  "chunk_id": "LOV-2018-06-15-38/gdpr/a46",
+  "point": "nr. 1",
+  "citation": "personvernforordningen artikkel 46 nr. 1",
+  "law_text": [
+   "kan en behandlingsansvarlig eller databehandler overføre personopplysninger til en tredjestat eller en internasjonal organisasjon bare dersom den behandlingsansvarlige eller databehandleren har gitt nødvendige garantier"
+  ],
+  "requirement": "Når ansattopplysninger lagres eller behandles utenfor EØS, sier handboka hvilket overføringsgrunnlag som brukes, for eksempel EUs standard personvernbestemmelser.",
+  "evidence": [
+   "overføring utenfor EØS",
+   "standard personvernbestemmelser",
+   "leverandør i tredjeland"
+  ],
+  "applies_when": {
+   "third_country": true,
+   "note": "Gjelder bare når virksomheten overfører personopplysninger til land utenfor EØS."
+  },
+  "url": "https://lovdata.no/lov/2018-06-15-38/gdpr/a46"
+ },
+ {
+  "id": "pv-21",
+  "chunk_id": "LOV-2005-06-17-62/§9-1",
+  "point": "(1)",
+  "citation": "arbeidsmiljøloven § 9-1 første ledd",
+  "law_text": [
+   "Arbeidsgiver kan bare iverksette kontrolltiltak overfor arbeidstaker når tiltaket har saklig grunn i virksomhetens forhold og det ikke innebærer en uforholdsmessig belastning for arbeidstakeren."
+  ],
+  "requirement": "Handboka sier at kontrolltiltak overfor ansatte bare innføres når de har saklig grunn og ikke er en uforholdsmessig belastning.",
+  "evidence": [
+   "kontrolltiltak",
+   "saklig grunn",
+   "forholdsmessig"
+  ],
+  "applies_when": null,
+  "url": "https://lovdata.no/lov/2005-06-17-62/§9-1"
+ },
+ {
+  "id": "pv-22",
+  "chunk_id": "LOV-2005-06-17-62/§9-2",
+  "point": "(1), (3)",
+  "citation": "arbeidsmiljøloven § 9-2 første og tredje ledd",
+  "law_text": [
+   "Arbeidsgiver plikter så tidlig som mulig å drøfte behov, utforming, gjennomføring og vesentlig endring av kontrolltiltak i virksomheten med arbeidstakernes tillitsvalgte.",
+   "Arbeidsgiver skal sammen med arbeidstakernes tillitsvalgte jevnlig evaluere behovet for de kontrolltiltak som iverksettes."
+  ],
+  "requirement": "Handboka sier at kontrolltiltak drøftes med de tillitsvalgte før de innføres, og at behovet evalueres jevnlig sammen med dem.",
+  "evidence": [
+   "drøfting med tillitsvalgte",
+   "jevnlig evaluering",
+   "kontrolltiltak"
+  ],
+  "applies_when": null,
+  "url": "https://lovdata.no/lov/2005-06-17-62/§9-2"
+ },
+ {
+  "id": "pv-23",
+  "chunk_id": "LOV-2005-06-17-62/§9-2",
+  "point": "(2)",
+  "citation": "arbeidsmiljøloven § 9-2 andre ledd",
+  "law_text": [
+   "Før tiltaket iverksettes, skal arbeidsgiver gi de berørte arbeidstakerne informasjon om:",
+   "formålet med kontrolltiltaket",
+   "kontrolltiltakets antatte varighet"
+  ],
+  "requirement": "Før et kontrolltiltak innføres, får de berørte ansatte informasjon om formålet, hvordan det gjennomføres og hvor lenge det skal vare.",
+  "evidence": [
+   "informasjon før kontrolltiltak",
+   "formål",
+   "varighet"
+  ],
+  "applies_when": null,
+  "url": "https://lovdata.no/lov/2005-06-17-62/§9-2"
+ },
+ {
+  "id": "pv-24",
+  "chunk_id": "FOR-2018-07-02-1108/§2",
+  "point": "(1), (2)",
+  "citation": "forskrift om innsyn i e-postkasse § 2",
+  "law_text": [
+   "Arbeidsgiver har bare rett til innsyn i opplysninger som er lagret på områder nevnt i § 1",
+   "Arbeidsgiver har ikke rett til å overvåke arbeidstakers bruk av elektronisk utstyr, herunder bruk av Internett"
+  ],
+  "requirement": "Handboka begrenser innsyn i e-post og personlige filområder til daglig drift eller begrunnet mistanke om grovt pliktbrudd, og sier at arbeidsgiver ikke overvåker ansattes bruk av Internett og utstyr utover nettverksdrift og sikkerhet.",
+  "evidence": [
+   "vilkår for innsyn i e-post",
+   "begrunnet mistanke",
+   "ingen overvåking av nettbruk"
+  ],
+  "applies_when": null,
+  "url": "https://lovdata.no/forskrift/2018-07-02-1108/§2"
+ },
+ {
+  "id": "pv-25",
+  "chunk_id": "FOR-2018-07-02-1108/§3",
+  "point": "(1), (3), (4)",
+  "citation": "forskrift om innsyn i e-postkasse § 3",
+  "law_text": [
+   "Arbeidstaker skal så langt som mulig varsles og få anledning til å uttale seg før arbeidsgiver gjennomfører innsyn.",
+   "Arbeidstaker skal så langt som mulig gis anledning til å være til stede under gjennomføringen av innsynet og har rett til å la seg bistå av tillitsvalgt eller annen representant.",
+   "skal arbeidstaker gis skriftlig underretning om dette så snart innsynet er gjennomført"
+  ],
+  "requirement": "Handboka sier at den ansatte varsles før innsyn i e-post, kan være til stede med tillitsvalgt, og får skriftlig beskjed etterpå hvis innsyn skjedde uten varsel.",
+  "evidence": [
+   "varsel før innsyn",
+   "rett til å være til stede",
+   "skriftlig underretning"
+  ],
+  "applies_when": null,
+  "url": "https://lovdata.no/forskrift/2018-07-02-1108/§3"
+ },
+ {
+  "id": "pv-26",
+  "chunk_id": "FOR-2018-07-02-1108/§4",
+  "point": "(1), (2)",
+  "citation": "forskrift om innsyn i e-postkasse § 4",
+  "law_text": [
+   "Arbeidstakers e-postkasse skal avsluttes ved arbeidsforholdets opphør",
+   "skal slettes innen rimelig tid etter arbeidsforholdets opphør"
+  ],
+  "requirement": "Handboka sier at e-postkassen stenges når arbeidsforholdet slutter, og at opplysninger som ikke trengs i driften slettes innen rimelig tid.",
+  "evidence": [
+   "e-post ved fratreden",
+   "stenges",
+   "sletting etter fratreden"
+  ],
+  "applies_when": null,
+  "url": "https://lovdata.no/forskrift/2018-07-02-1108/§4"
+ },
+ {
+  "id": "pv-27",
+  "chunk_id": "FOR-2018-07-02-1107/§4",
+  "point": "(1)",
+  "citation": "forskrift om kameraovervåking i virksomhet § 4",
+  "law_text": [
+   "skal det ved skilting eller på annen måte gjøres tydelig at stedet blir overvåket, om overvåkingen eventuelt inkluderer lydopptak og hvem som er behandlingsansvarlig"
+  ],
+  "requirement": "Handboka sier at kameraovervåkede steder er skiltet, med opplysning om eventuelt lydopptak og hvem som er behandlingsansvarlig.",
+  "evidence": [
+   "skilting",
+   "behandlingsansvarlig",
+   "lydopptak"
+  ],
+  "applies_when": {
+   "uses_cameras": true,
+   "note": "Gjelder bare når virksomheten har kameraovervåking."
+  },
+  "url": "https://lovdata.no/forskrift/2018-07-02-1107/§4"
+ },
+ {
+  "id": "pv-28",
+  "chunk_id": "FOR-2018-07-02-1107/§6",
+  "point": "(1)",
+  "citation": "forskrift om kameraovervåking i virksomhet § 6 første ledd",
+  "law_text": [
+   "Opptak skal slettes senest én uke etter at opptakene er gjort."
+  ],
+  "requirement": "Handboka sier at kameraopptak slettes senest etter én uke (inntil 30 dager bare når opptaket trolig skal til politiet).",
+  "evidence": [
+   "sletting av opptak",
+   "én uke",
+   "politiet"
+  ],
+  "applies_when": {
+   "uses_cameras": true,
+   "note": "Gjelder bare når virksomheten har kameraovervåking."
+  },
+  "url": "https://lovdata.no/forskrift/2018-07-02-1107/§6"
+ }
+]

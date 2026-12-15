@@ -12,6 +12,8 @@ Hand-made, fixed test data that every later step (search, gap check, answering) 
 - `rules/iso-standin.md` (dev) and `rules/tariff-standin.md` (test): two invented rule documents standing in for a licensed ISO standard and a tariff agreement (PLAN item 10). `rules/<doc>.requirements.json` is the hand list of requirements in each, in the `requirements/hms.json` format: `chunk_id` `rule:<doc>/<number>` (spaces removed, so `§ 3` → `rule:tariff-standin/§3`), `point` the clause number as written, `law_text` verbatim quotes from the clause. A clause may hold several requirements; clauses with none (scope, definitions, notes, annexes) are traps. Tune on the ISO stand-in only.
 - `handbooks/D.md`: an invented personnel handbook checked against both rule documents, not the law. `D.answers.json` names them under `sources` and keys each status by the hand list's `id` (`iso-01`…, `tar-01`…).
 
+- Personvern (PLAN item 11): `questions-personvern.jsonl` (q101–q130, 20 dev / 10 test) and handbooks `E.md` (dev) and `F.md` (test, held out) with answer sheets that carry `"framework": "personvern"` and are keyed by `PERSONVERN_KEYS` (the 28 entries of `requirements/personvern.json`). Sheets also carry the company flags `uses_cameras`, `public_body` and `third_country`. Tune on E and the dev questions only.
+
 ## The companies are invented
 
 All three companies and their handbooks are made up for testing. Every handbook starts with "SYNTETISK EKSEMPEL" and every company name contains "Eksempel". They are not real firms and nothing in them describes a real business.
@@ -22,6 +24,8 @@ All three companies and their handbooks are made up for testing. Every handbook 
 | B | Kafé Eksempel AS (café, catering) | 12 | Bokmål | Thin, many points missing |
 | C | Havbruk Eksempel AS (fish farming) | 45 | Nynorsk | Mixed |
 | D | Butikk Eksempel AS (sports shop chain) | 60 | Bokmål | Personnel handbook for the rule documents: 24 covered, 7 partial, 10 missing |
+| E | Konsulent Eksempel AS (IT services) | 80 | Bokmål | Privacy part of a personnel handbook, mixed: cameras, US cloud backup; 16 covered, 6 partial, 5 missing |
+| F | Rekneskap Eksempel AS (accounting office) | 25 | Nynorsk | Thin personnel handbook, no cameras: 4 covered, 6 partial, 14 missing |
 
 ## How it was made
 

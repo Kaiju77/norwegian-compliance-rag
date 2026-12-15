@@ -82,6 +82,14 @@ class RequirementTests(unittest.TestCase):
     def test_special_danger_defaults_to_true(self):
         self.assertTrue(rq.applies(self.reqs[2], {"employees": 3}))
 
+    def test_company_flags(self):
+        cams = {"applies_when": {"uses_cameras": True, "note": "Bare med kamera."}}
+        self.assertFalse(rq.applies(cams, {"employees": 10, "uses_cameras": False}))
+        self.assertTrue(rq.applies(cams, {"employees": 10, "uses_cameras": True}))
+        self.assertTrue(rq.applies(cams, {"employees": 10}))  # a missing flag counts as true
+        self.assertEqual(rq._rule_errors(cams["applies_when"]), [])
+        self.assertTrue(rq._rule_errors({"third_country": "ja", "note": "x"}))
+
 
 if __name__ == "__main__":
     unittest.main()

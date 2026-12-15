@@ -23,13 +23,17 @@ def main():
     errors = []
     base = ROOT / "testsets"
 
-    questions = ts.load_questions(base / "questions.jsonl")
-    errors += ts.validate_questions(questions, chunk_ids)
-    print(f"questions: {len(questions)}")
-    for field in ("language", "kind", "split"):
-        counts = Counter(q.get(field) for q in questions)
-        print(f"  by {field}: " + ", ".join(f"{k}={v}" for k, v in sorted(counts.items(), key=str)))
-
+    seen_ids = set()
+    for name in ("questions.jsonl", "questions-personvern.jsonl"):
+        questions = ts.load_questions(base / name)
+        errors += [f"{name}: {e}" for e in ts.validate_questions(questions, chunk_ids)]
+        clash = seen_ids & {q.get("id") for q in questions}
+        errors += [f"{name}: question id {qid} is also used in another file" for qid in sorted(clash)]
+        seen_ids |= {q.get("id") for q in questions}
+        print(f"{name}: {len(questions)}")
+        for field in ("language", "kind", "split"):
+            counts = Counter(q.get(field) for q in questions)
+            print(f"  by {field}: " + ", ".join(f"{k}={v}" for k, v in sorted(counts.items(), key=str)))
     rule_lists = {}
     for rule_path in sorted((base / "rules").glob("*.md")):
         doc = rule_path.stem

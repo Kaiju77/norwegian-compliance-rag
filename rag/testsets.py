@@ -38,6 +38,32 @@ REQUIRED_KEYS = (
     ]
 )
 
+# Personvern for employee data (PLAN item 11): keys of requirements/personvern.json.
+POL = "LOV-2018-06-15-38"
+GDPR = POL + "/gdpr/a"
+KAMERA = "FOR-2018-07-02-1107"
+EPOST = "FOR-2018-07-02-1108"
+PERSONVERN_KEYS = (
+    (f"{GDPR}5", "nr. 1 b, c"), (f"{GDPR}5", "nr. 1 e"), (f"{GDPR}6", "nr. 1"),
+    (f"{POL}/§6", "(1)"), (f"{AML}/§9-3", "(1)"), (f"{GDPR}10", "(1)"), (f"{POL}/§12", "(1)"),
+    (f"{GDPR}13", "nr. 1, 2"), (f"{GDPR}15", "nr. 1, 3"), (f"{GDPR}12", "nr. 3"),
+    (f"{GDPR}16", "(1)"), (f"{GDPR}17", "nr. 1"), (f"{GDPR}30", "nr. 1"), (f"{GDPR}28", "nr. 1, 3"),
+    (f"{GDPR}32", "nr. 1, 4"), (f"{GDPR}33", "nr. 1, 5"), (f"{GDPR}34", "nr. 1"), (f"{GDPR}35", "nr. 1"),
+    (f"{GDPR}37", "nr. 1"), (f"{GDPR}46", "nr. 1"),
+    (f"{AML}/§9-1", "(1)"), (f"{AML}/§9-2", "(1), (3)"), (f"{AML}/§9-2", "(2)"),
+    (f"{EPOST}/§2", "(1), (2)"), (f"{EPOST}/§3", "(1), (3), (4)"), (f"{EPOST}/§4", "(1), (2)"),
+    (f"{KAMERA}/§4", "(1)"), (f"{KAMERA}/§6", "(1)"),
+)
+
+# A framework is a requirement file and its key list. An answer sheet names its
+# framework in an optional "framework" field; a missing field means "hms".
+FRAMEWORK_KEYS = {"hms": REQUIRED_KEYS, "personvern": PERSONVERN_KEYS}
+
+
+def sheet_framework(sheet):
+    return sheet.get("framework", "hms")
+
+
 HANDBOOK_FIRST_LINE = "SYNTETISK EKSEMPEL – oppdiktet virksomhet, laget for testing."
 HANDBOOK_MIN_WORDS = 1500
 HANDBOOK_MAX_WORDS = 3000
@@ -117,6 +143,9 @@ def validate_answer_sheet(sheet, passage_ids, chunk_ids):
     for field in SHEET_FIELDS:
         if field not in sheet:
             errors.append(f"sheet: missing field '{field}'")
+    keys = FRAMEWORK_KEYS.get(sheet_framework(sheet))
+    if keys is None:
+        return errors + [f"sheet: unknown framework {sheet_framework(sheet)!r}"]
     seen = set()
     for i, req in enumerate(sheet.get("requirements", []), start=1):
         key = (req.get("chunk_id"), req.get("point"))
@@ -127,7 +156,7 @@ def validate_answer_sheet(sheet, passage_ids, chunk_ids):
         if key in seen:
             errors.append(f"{label}: duplicate requirement key")
         seen.add(key)
-        if key not in REQUIRED_KEYS:
+        if key not in keys:
             errors.append(f"{label}: key is not in the agreed requirement list")
         if req.get("chunk_id") not in chunk_ids:
             errors.append(f"{label}: unknown chunk id {req.get('chunk_id')}")
@@ -144,7 +173,7 @@ def validate_answer_sheet(sheet, passage_ids, chunk_ids):
         for pid in passages:
             if pid not in passage_ids:
                 errors.append(f"{label}: unknown passage id {pid}")
-    for key in REQUIRED_KEYS:
+    for key in keys:
         if key not in seen:
             errors.append(f"sheet: requirement {key[0]} {key[1]} is missing from the sheet")
     return errors
