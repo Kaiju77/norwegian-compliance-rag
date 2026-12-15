@@ -433,7 +433,7 @@ Second legal framework beside HMS (VISION 2026-12-14): check a company's personn
 
 **Done when:** all tests pass, both check scripts report 0 errors, RESULTS.md has gap scores for E and F and answer scores for the GDPR questions, and the demo shows them.
 
-**Open for Kai:** answers cite only the core laws (VISION 2026-12-13), and law search keeps 3 places for them (2026-12-12). For GDPR questions the core laws are the wrong ones. Proposed: the core set becomes per framework, and the question tab searches both sets (HMS core plus personvern core) so either kind of question finds its own law first.
+**Core laws per framework (Kai, 2026-12-15, VISION):** `CORE_DOCS` in `rag/answer.py` becomes a set per framework. Personvern core: `LOV-2018-06-15-38` (with its `gdpr/` chunks), `FOR-2018-07-02-1107`, `FOR-2018-07-02-1108`, and the chunks `LOV-2005-06-17-62/§9-*` (chunk-level, since the rest of aml is HMS core anyway). The question tab favours the union of both sets in `prefer_core` and `core_first`; the HMS scores must stay the same (rerun dev to check). Part of step 2.
 
 ## Proposal: HR, GDPR and ISO frameworks (2026-12-13, not decided)
 

@@ -41,6 +41,7 @@ It sets itself apart from generic "chat with your documents" tools in four ways:
 - 2026-12-14: When a rule document is uploaded, the model extracts its requirements and the user reviews and corrects that list (edit, delete, add) before the check runs. A wrong or missing requirement would silently spoil the report. (Kai: "whatever you recommend".)
 - 2026-12-14: Uploads may be PDF as well as Word and text, read with the `pypdf` package (pure Python, free). This replaces the 2026-12-12 "no PDF for now" for both handbooks and rule documents.
 - 2026-12-14: Of the HR/GDPR/drafting proposal, GDPR for employee data comes next (Kai: "whichever you prefer, GDPR maybe? But lets not start right away"). HR law and drafting wait. Not started: design waits for Kai to say go.
+- 2026-12-15: The core-law rule (2026-12-12, 2026-12-13) is per framework: HMS keeps arbeidsmiljøloven and internkontrollforskriften; personvern has personopplysningsloven with the GDPR, arbeidsmiljøloven kap. 9 and the camera and e-mail regulations. The question tab favours both sets, so each kind of question finds its own law first. (Kai: "Yes, per framework".)
 
 ## Still open
 - Interface: web page, Teams/Slack bot, or both.
