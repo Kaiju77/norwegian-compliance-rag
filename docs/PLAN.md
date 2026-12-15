@@ -410,6 +410,31 @@ PDF: Kai approved `pypdf` on 2026-12-14 (installed with pip).
 
 **Fix after testing (Claude, 2026-12-14).** Kai chose that findings from a rule list are named by the document, not the file: `document_title` in `rag/rules.py` takes the first unnumbered `#` heading before the first clause, the part before " – " ("Eksempelstandard ES 100"), else the file name. Word headings come through as `#` too. The list id (`doc`, used in clause ids and to refuse duplicates) still comes from the file name. `evaluate_rules.py` already passed this title to extraction, so the scores stand. 149 tests pass.
 
+### 11. Personvern for ansattdata (GDPR) (designed 2026-12-15)
+
+Second legal framework beside HMS (VISION 2026-12-14): check a company's personnel handbook against the privacy rules for employee data, with the same engine, citations on both sides and published scores.
+
+**Sources (already in `data/chunks.jsonl`, no download):** personopplysningsloven `LOV-2018-06-15-38` (34 §§) with the GDPR articles as their own chunks (`LOV-2018-06-15-38/gdpr/a1`…`a99`), arbeidsmiljøloven kap. 9 (kontrolltiltak, §§ 9-1 to 9-6), forskrift om kameraovervåking i virksomhet `FOR-2018-07-02-1107`, forskrift om arbeidsgivers innsyn i e-postkasse `FOR-2018-07-02-1108`.
+
+**Step 1, test data (Claude, written before any code, not tuned to it):**
+- `requirements/personvern.json`, about 24 hand-made requirements `pv-01`…, in the `hms.json` format (verbatim `law_text`, `requirement`, `evidence`, `applies_when`, `url`). Draft list: purposes and data minimisation (art. 5), storage times and deletion (art. 5 nr. 1 e, art. 17), legal basis per processing (art. 6), health and union data (art. 9, pol § 6), police certificates only where law requires (art. 10, pol § 11), fødselsnummer only when needed (pol § 12), information to employees (art. 13), access requests and the one-month reply (art. 12 nr. 3, art. 15), correction (art. 16), record of processing (art. 30), processor agreements with payroll/HR suppliers (art. 28), security and access control (art. 32), breach notice to Datatilsynet within 72 hours (art. 33) and to employees (art. 34), DPIA for monitoring (art. 35), data protection officer (art. 37, only for public bodies or large-scale monitoring), transfer outside the EEA (art. 44/46, only if used), control measures need a fair reason and must not be disproportionate (aml § 9-1), discussion with union representatives and information before (aml § 9-2), e-mail access only on the stated grounds, with notice and the right to be present (e-postforskriften §§ 2–3), mailbox closed when employment ends (§ 4), camera signs and deletion within one week (kameraforskriften §§ 4, 6; only if cameras are used).
+- Two invented personnel handbooks with answer sheets: E (dev, Bokmål, an IT services firm of 80 with cameras and a US cloud HR system, mixed) and F (test, held out, a 25-person accounting office in nynorsk, thin, no cameras). Same rules as A–D: "SYNTETISK EKSEMPEL", "Eksempel" in the name, sheet written after the handbook by reading the law text.
+- `testsets/questions-personvern.jsonl`: 30 questions (20 dev, 10 test) in the `questions.jsonl` format, Bokmål, nynorsk and English, with 4 `not_covered`.
+- `check_requirements.py` and `check_testsets.py` validate the new files.
+
+**Step 2, engine (Codex Astra 6.3):**
+- A framework is a name, a requirement file, a key list, a gap-check role sentence and a page label. `rag/testsets.py` gets `FRAMEWORKS = {"hms": ..., "personvern": ...}`; answer sheets gain an optional `framework` field (missing means `hms`, so A–D are untouched).
+- `applies_when` takes any boolean company flag besides `min_employees` (`uses_cameras`, `public_body`, `third_country`); a missing flag counts as true, as `special_danger` does now. `not_applicable_reason` gets a Bokmål sentence per flag.
+- Gap check: the system prompt takes the framework's role ("Du er en nøyaktig personvernrevisor …"); prompt otherwise unchanged.
+- Page: a "Personvern" checkbox beside HMS in the source list; handbooks E and F as examples; example scores show when only the example's own framework is chosen.
+- `gap_check.py --handbook E` and `evaluate_answers.py --questions testsets/questions-personvern.jsonl` work.
+
+**Step 3, scores and demo (Claude):** score E on dev and tune the prompt or list wording only on E; then score F and the test questions once, into RESULTS.md. Export E, F and the GDPR questions into `site/`, update the README, TESTING-NOTES lines for the page and the requirement list.
+
+**Done when:** all tests pass, both check scripts report 0 errors, RESULTS.md has gap scores for E and F and answer scores for the GDPR questions, and the demo shows them.
+
+**Open for Kai:** answers cite only the core laws (VISION 2026-12-13), and law search keeps 3 places for them (2026-12-12). For GDPR questions the core laws are the wrong ones. Proposed: the core set becomes per framework, and the question tab searches both sets (HMS core plus personvern core) so either kind of question finds its own law first.
+
 ## Proposal: HR, GDPR and ISO frameworks (2026-12-13, not decided)
 
 ISO and the company's own rules are decided (VISION 2026-12-14) and designed as item 10. HR law, GDPR and drafting are still open.
@@ -421,7 +446,7 @@ Raised by Kai after a friend at an IT services company asked about ISO complianc
 - **GDPR in HR (free data).** Personopplysningsloven with the GDPR text (on Lovdata) gives requirements for employee data: legal basis, information to employees, access, storage time, camera surveillance and email access (with the regulation on employer access to email). Same engine, own requirement list and test handbook.
 - **ISO (customer's own copy).** ISO 30201 (HR management system), ISO 45001/45003 (work environment, psychosocial risk), ISO/IEC 27001/27701 (security, privacy). ISO text is copyrighted and sold by Standard Norge, so it never goes in the repo or the demo: a customer loads their licensed copy and runs locally. Our requirement lists may give clause numbers and our own summaries only after the copyright question is checked. Gemini's list of HR standards (some years unverified) is a starting point.
 - **Drafting fixes for gaps.** For each `missing` or `partial` finding, the model drafts handbook text that would meet the requirement, quoting the law it rests on. Marked as a draft to be checked, not legal advice. Scored on the test handbooks: does the gap check judge the drafted text as `covered`?
-- **Decided 2026-12-14:** GDPR comes first (VISION); not started until Kai says go.
+- **Decided 2026-12-14:** GDPR comes first (VISION). Designed as item 11 (2026-12-15).
 - **Open questions for Kai:** whether ISO is worth it before someone with a licensed copy wants it; whether the page needs English beside Bokmål (the docs and code are already English).
 
 ## Later ideas (not scheduled)
