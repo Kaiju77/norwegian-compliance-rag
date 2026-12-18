@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HMS-kontroll</title>
+  <title>HMS og personvern</title>
   <link rel="stylesheet" href="./style.css">
   <script defer src="./app.js"></script>
 </head>
@@ -12,7 +12,7 @@
   <strong class="brand"><svg viewBox="0 0 32 36" width="32" height="36" aria-hidden="true">
     <path d="M3 3h19l7 7v23H3Z" fill="none" stroke="currentColor" stroke-width="2.5"/>
     <path d="M9 18l5 5 10-11" stroke="#6fe3c7" stroke-width="3" fill="none"/>
-  </svg> HMS-kontroll</strong>
+  </svg> HMS og personvern</strong>
   <nav aria-label="Velg verktøy">
     <button aria-pressed="true" id="gapTab">Gapanalyse</button>
     <button aria-pressed="false" id="rulesTab" hidden>Egne regelverk</button>
@@ -22,8 +22,8 @@
 </div></header>
 <main class="wrap" hidden>
 <aside id="banner" hidden>
-  <p lang="en">Explore three fictional workplace safety handbooks and compare AI answers with their sources.
-    <a href="https://github.com/Kaiju77/norwegian-compliance-rag#readme">Read how it works and see the scores</a>.</p>
+  <p>Utforsk håndbøkene og sammenlign svarene med kildene.
+    <a href="https://github.com/Kaiju77/norwegian-compliance-rag#readme">Les om metoden og se resultatene</a>.</p>
   <strong>Demo med forhåndsberegnede svar. Håndbøkene er oppdiktet. Svarene kommer fra en språkmodell og er ikke juridisk rådgivning.</strong>
   <p id="stamp"></p>
 </aside>
@@ -45,7 +45,8 @@
             </span>
             <small>Word (.docx), PDF, .md eller .txt · Maks 2 MB</small>
           </label>
-          <p id="synthetic" hidden>Syntetisk eksempel med oppdiktet virksomhet. Fasit vises når bare HMS er valgt.</p>
+          <p id="synthetic" hidden>Syntetisk eksempel med oppdiktet virksomhet.</p>
+          <p id="exampleScores" hidden></p>
         </div>
         <p id="own" hidden>Egne håndbøker: <a href="https://github.com/Kaiju77/norwegian-compliance-rag">last ned koden og kjør lokalt</a></p>
         <fieldset id="company">
@@ -64,6 +65,7 @@
       <fieldset id="sources" hidden>
         <legend>Regelverk</legend>
         <label><input type="checkbox" value="hms" checked> HMS · Arbeidsmiljøloven og internkontrollforskriften</label>
+        <label><input type="checkbox" value="personvern"> Personvern · Behandling av personopplysninger om ansatte</label>
         <div id="choices"></div>
       </fieldset>
       <div class="bar action" id="runBar">

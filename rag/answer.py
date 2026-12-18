@@ -56,18 +56,27 @@ CHECK_SYSTEM = (
 
 RRF_K = 60
 SEARCH_DEPTH = 50
-# Core laws (VISION 2026-12-12): arbeidsmiljøloven and internkontrollforskriften.
-CORE_DOCS = ("LOV-2005-06-17-62", "FOR-1996-12-06-1127")
+CORE_DOCS = {
+    "hms": {"LOV-2005-06-17-62", "FOR-1996-12-06-1127"},
+    "personvern": {"LOV-2018-06-15-38", "FOR-2018-07-02-1107", "FOR-2018-07-02-1108",
+                   "LOV-2005-06-17-62/§9-*"},
+}
+ALL_CORE = frozenset().union(*CORE_DOCS.values())
 CORE_SLOTS = 3
 
 
-def prefer_core(hits, k, slots=CORE_SLOTS, core_docs=CORE_DOCS):
+def is_core(chunk_id, core_docs=ALL_CORE):
+    return chunk_id.partition("/")[0] in core_docs or any(
+        pattern.endswith("*") and chunk_id.startswith(pattern[:-1]) for pattern in core_docs
+    )
+
+
+def prefer_core(hits, k, slots=CORE_SLOTS, core_docs=ALL_CORE):
     """Top k of ranked [(id, score)], with up to ``slots`` places kept for the best core-law chunks.
 
     Order stays the search order, so a core chunk only moves up, never past a better one.
     """
-    is_core = lambda i: i.split("/")[0] in core_docs
-    keep = {i for i, _ in [h for h in hits if is_core(h[0])][:slots]}
+    keep = {i for i, _ in [h for h in hits if is_core(h[0], core_docs)][:slots]}
     for i, _ in hits:
         if len(keep) >= k:
             break
@@ -75,9 +84,9 @@ def prefer_core(hits, k, slots=CORE_SLOTS, core_docs=CORE_DOCS):
     return [h for h in hits if h[0] in keep][:k]
 
 
-def core_first(sources, core_docs=CORE_DOCS):
+def core_first(sources, core_docs=ALL_CORE):
     """(sources, see_also): when a core law is cited, other laws move to see_also (VISION 2026-12-13)."""
-    core = [s for s in sources if s.split("/")[0] in core_docs]
+    core = [s for s in sources if is_core(s, core_docs)]
     if not core:
         return sources, []
     return core, [s for s in sources if s not in core]

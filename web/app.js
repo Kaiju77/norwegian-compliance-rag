@@ -59,7 +59,7 @@ async function start() {
   document.querySelector("main").hidden = false;
   examples = (demo || await api("examples")).examples;
   for (const e of examples) {
-    byId("source").add(new Option("Syntetisk eksempel " + e.id + " · " + e.name, e.id));
+    byId("source").add(new Option("Syntetisk eksempel " + e.id + " · " + e.name + " (" + (e.label || "HMS") + ")", e.id));
   }
   if (demo) byId("source").onchange();
   else {
@@ -67,6 +67,23 @@ async function start() {
     await refreshRules();
   }
 }
+
+function selectedSources() {
+  return Array.from(byId("sources").querySelectorAll(":checked"), input => input.value);
+}
+
+function updateScores() {
+  const example = examples.find(item => item.id === byId("source").value);
+  const sources = selectedSources();
+  const matches = example && sources.length === 1 && sources[0] === example.framework;
+  const preview = byId("exampleScores");
+  preview.hidden = !matches;
+  preview.textContent = matches ? "Fasit for " + example.label + " · " +
+    ["covered", "partial", "missing", "not_applicable"]
+      .map(key => labels[key] + " " + (example.counts[key] || 0)).join(" · ") : "";
+  byId("scores").hidden = !matches || report?.handbook !== example.id;
+}
+byId("sources").onchange = updateScores;
 
 byId("source").onchange = () => {
   const e = examples.find(item => item.id === byId("source").value);
@@ -80,6 +97,7 @@ byId("source").onchange = () => {
     render(e);
     return;
   }
+  updateScores();
   byId("name").value = e ? e.name : "";
   byId("employees").value = e ? e.employees : "";
   byId("danger").value = e ? (e.special_danger ? "yes" : "no") : "";
@@ -213,7 +231,7 @@ byId("analysis").onsubmit = async event => {
       throw new Error("Fyll ut navn, antall ansatte (heltall) og om det er særlig fare for liv eller helse.");
     }
     const body = example ? {example} : {company, filename: file.name, file: await readFile(file)};
-    body.sources = Array.from(byId("sources").querySelectorAll(":checked"), input => input.value);
+    body.sources = selectedSources();
     const {job} = await api("gap", body);
     running = true;
     report = null;
@@ -231,6 +249,7 @@ byId("analysis").onsubmit = async event => {
       if (data.status === "error") throw new Error(data.error);
       if (data.status === "done") {
         report = data.report;
+        updateScores();
         break;
       }
       await new Promise(resolve => setTimeout(resolve, 1000));
@@ -282,6 +301,7 @@ async function refreshRules(newDoc) {
     row.append(element("strong", label.textContent), button);
     byId("approved").append(row);
   }
+  updateScores();
 }
 
 function editClause([cid, point, heading, text], items) {

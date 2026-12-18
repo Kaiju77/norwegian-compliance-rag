@@ -1,6 +1,6 @@
-"""Gap check: judge a handbook against the HMS requirements with a local model.
+"""Gap check: judge a handbook against its framework's requirements with a local model.
 
-Usage: python scripts/gap_check.py --handbook A|B|C|all [--model qwen3.5:9b] [--k 8]
+Usage: python scripts/gap_check.py --handbook A|B|C|E|F|all [--model qwen3.5:9b] [--k 8]
 Needs Ollama running and the bge-m3 encoder (CPU). Writes
 data/results/gap_<model>_<handbook>.json and prints one line per requirement,
 then the scores when an answer sheet exists. Tune prompts on A and B only.
@@ -15,8 +15,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from rag.requirements import framework_requirements, sheet_company  # noqa: E402
 from rag import evaluate as ev  # noqa: E402
-from rag import requirements as rq  # noqa: E402
 from rag import testsets as ts  # noqa: E402
 from rag.embed import SbertEncoder  # noqa: E402
 from rag.gapcheck import check_handbook, handbook_searcher  # noqa: E402
@@ -43,13 +43,12 @@ def print_scores(hid, s):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--handbook", default="all", choices=["A", "B", "C", "all"])
+    p.add_argument("--handbook", default="all", choices=[*ts.EXAMPLES, "all"])
     p.add_argument("--model", default="qwen3.5:9b")
     p.add_argument("--k", type=int, default=8)
     args = p.parse_args()
-    hids = ["A", "B", "C"] if args.handbook == "all" else [args.handbook]
+    hids = ts.EXAMPLES if args.handbook == "all" else [args.handbook]
 
-    reqs = rq.load_requirements(ROOT / "requirements" / "hms.json")
     encoder = SbertEncoder("bge-m3")
     llm = OllamaChat(args.model)
     out = ROOT / "data" / "results"
@@ -60,7 +59,8 @@ def main():
         sheet = ts.load_answer_sheet(ROOT / "testsets" / "handbooks" / f"{hid}.answers.json")
         md = (ROOT / "testsets" / "handbooks" / f"{hid}.md").read_text(encoding="utf-8")
         searcher = handbook_searcher(encoder, split_passages(md))
-        company = {"employees": sheet["employees"], "special_danger": sheet.get("special_danger", True)}
+        company = sheet_company(sheet)
+        reqs = framework_requirements(ROOT, ts.sheet_framework(sheet))
         report = check_handbook(md, company, reqs, searcher, llm.complete_json, k=args.k)
         scores = ev.gap_scores(report, sheet)
         report.update({"handbook": hid, "model": args.model, "k": args.k, "scores": scores,

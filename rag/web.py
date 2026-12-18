@@ -6,6 +6,7 @@ import re
 import secrets
 import threading
 import time
+from collections import Counter
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -16,6 +17,8 @@ from rag.evaluate import gap_scores
 from rag.gapcheck import check_handbook
 from rag.handbooks import split_any
 from rag.pdf import pdf_to_text
+from rag.requirements import sheet_company
+from rag.testsets import FRAMEWORKS, sheet_framework
 from rag.rules import document_title, NUMBER, clause_id, extract_requirements, requirement, split_clauses
 
 HOST = "127.0.0.1"
@@ -64,7 +67,7 @@ def upload(body):
 def reviewed_list(source, items):
     """Validate portable lists and edits alike. Only source text can verify a quote."""
     doc, title, clauses = (source.get(k) for k in ("doc", "title", "clauses"))
-    if (not isinstance(doc, str) or not re.fullmatch(r"[\w.-]+", doc) or doc == "hms"
+    if (not isinstance(doc, str) or not re.fullmatch(r"[\w.-]+", doc) or doc in FRAMEWORKS
             or not isinstance(title, str) or not title.strip()
             or not isinstance(clauses, list) or not isinstance(items, list) or not items):
         raise ValueError("Velg en gyldig liste med minst ett krav.")
@@ -126,8 +129,9 @@ class App:
                         return 200, source
             if path == "/api/examples":
                 return 200, {"total": len(self.reqs), "examples": [
-                    {"id": hid, "name": sheet["company"], "employees": sheet["employees"],
-                     "special_danger": sheet.get("special_danger", True)}
+                    {"id": hid, "name": sheet["company"], **sheet_company(sheet),
+                     "framework": sheet_framework(sheet), "label": FRAMEWORKS[sheet_framework(sheet)].label,
+                     "counts": Counter(r["status"] for r in sheet["requirements"])}
                     for hid, (_, sheet) in self.examples.items()]}
             if path.startswith("/api/chunk/"):
                 cid = unquote(path.removeprefix("/api/chunk/"))
@@ -175,8 +179,8 @@ class App:
             text = upload(body)
             name = Path(body["filename"]).stem.strip() or "Regelverk"
             doc = re.sub(r"[^\w.-]+", "-", name).strip(".-") or "regelverk"
-            if doc == "hms":
-                doc = "hms-regler"
+            if doc in FRAMEWORKS:
+                doc += "-regler"
             with self.state_lock:
                 if doc in self.approved:
                     raise ValueError("Listen finnes allerede. Gi filen et annet navn.")
@@ -225,8 +229,8 @@ class App:
         reqs = []
         with self.state_lock:
             for doc in sources:
-                if doc == "hms":
-                    reqs.extend(self.reqs)
+                if doc in FRAMEWORKS:
+                    reqs.extend(r for r in self.reqs if r.get("framework", "hms") == doc)
                 elif doc in self.approved:
                     reqs.extend(self.approved[doc]["requirements"])
                 else:
@@ -237,7 +241,7 @@ class App:
             if not isinstance(hid, str) or hid not in self.examples or "file" in body:
                 raise ValueError("Velg ett av eksemplene.")
             markdown, sheet = self.examples[hid]
-            company = {"employees": sheet["employees"], "special_danger": sheet.get("special_danger", True)}
+            company = sheet_company(sheet)
         else:
             markdown = upload(body)
             company = body.get("company")
@@ -255,7 +259,7 @@ class App:
         with self.state_lock:
             self.jobs[key] = job
         args = (job, markdown, company, passages, hid or body.get("filename"),
-                sheet if sources == ["hms"] else None, reqs)
+                sheet if sheet and sources == [sheet_framework(sheet)] else None, reqs)
         threading.Thread(target=self.run, args=args, daemon=True).start()
         return key
 

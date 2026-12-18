@@ -19,8 +19,9 @@ from scripts.serve import load_app
 
 
 def export(app, questions, out, commit):
-    def check(markdown, company, passages):
-        return check_handbook(markdown, company, app.reqs, app.make_searcher(passages), app.complete_json)
+    def check(markdown, company, passages, framework):
+        reqs = [r for r in app.reqs if r.get("framework", "hms") == framework]
+        return check_handbook(markdown, company, reqs, app.make_searcher(passages), app.complete_json)
 
     def answer(text):
         return answer_question(text, app.law_searcher, app.chunks, app.complete_json)
@@ -42,7 +43,9 @@ def main():
     if args.questions_limit is not None and args.questions_limit < 0:
         parser.error("--questions-limit must be non-negative")
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    questions = load_questions(ROOT / "testsets/questions.jsonl")[:args.questions_limit]
+    questions = load_questions(ROOT / "testsets/questions.jsonl")
+    questions.extend(load_questions(ROOT / "testsets/questions-personvern.jsonl"))
+    questions = questions[:args.questions_limit]
     export(load_app(args.model), questions, args.out, commit)
     print(f"Wrote {args.out} with {len(questions)} questions.")
 

@@ -3,14 +3,17 @@
 from rag.answer import citation_line
 from rag.evaluate import answer_scores, gap_scores
 from rag.handbooks import split_any
+from rag.requirements import sheet_company
+from rag.testsets import FRAMEWORKS, sheet_framework
 
 
 def handbook(hid, markdown, sheet, requirements, check):
-    company = {"employees": sheet["employees"], "special_danger": sheet.get("special_danger", True)}
+    company = sheet_company(sheet)
+    framework = sheet_framework(sheet)
     passages = split_any(markdown)
     texts = {pid: text for pid, _, text in passages}
     expected = {(r["chunk_id"], r["point"]): r["status"] for r in sheet["requirements"]}
-    report = check(markdown, company, passages)
+    report = check(markdown, company, passages, framework)
     findings = []
     for f in report["findings"]:
         if f["status"] == "error":
@@ -21,6 +24,7 @@ def handbook(hid, markdown, sheet, requirements, check):
             "passages": [{**p, "text": texts[p["id"]]} for p in f["passages"]],
         })
     return {"id": hid, "name": sheet["company"], "sector": sheet.get("sector", ""), **company,
+            "framework": framework, "label": FRAMEWORKS[framework].label,
             "findings": findings, "scores": gap_scores(report, sheet)}
 
 
@@ -39,7 +43,7 @@ def prepared_question(q, answer):
 
 
 def build_demo(examples, requirements, questions, chunks, check, answer, *, model, date, commit):
-    """check(markdown, company, passages) returns a gap report, answer(text) an answer_question result."""
+    """check(markdown, company, passages, framework) returns a gap report, answer(text) an answer_question result."""
     names = {r["id"]: r["requirement"] for r in requirements}
     books = [handbook(hid, text, sheet, names, check) for hid, (text, sheet) in examples.items()]
     prepared = [prepared_question(q, answer) for q in questions]

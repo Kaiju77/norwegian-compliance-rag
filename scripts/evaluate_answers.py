@@ -40,6 +40,7 @@ def load_chunks(path):
 
 def main():
     p = argparse.ArgumentParser()
+    p.add_argument("--questions", type=Path, default=ROOT / "testsets" / "questions.jsonl")
     p.add_argument("--split", choices=["dev", "test"])
     p.add_argument("--judge", action="store_true", help="also judge answers against the reference")
     p.add_argument("--judge-only", type=Path, help="judge an earlier results file and write the verdicts into it")
@@ -52,7 +53,7 @@ def main():
     p.add_argument("--no-core", action="store_true", help="do not keep places for the core laws")
     p.add_argument("--limit", type=int, default=None)
     args = p.parse_args()
-    all_questions = ts.load_questions(ROOT / "testsets" / "questions.jsonl")
+    all_questions = ts.load_questions(args.questions)
     if args.judge_only:
         judge_only(args.judge_only, all_questions, OllamaChat(args.model))
         return

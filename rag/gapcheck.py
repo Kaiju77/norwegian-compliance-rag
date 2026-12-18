@@ -10,6 +10,7 @@ from rag.evaluate import requirement_query
 from rag.handbooks import split_any
 from rag.llm import ask_checked
 from rag.requirements import applies
+from rag.testsets import FRAMEWORKS
 
 STATUSES = ("covered", "partial", "missing")
 MAX_PASSAGE_CHARS = 1500
@@ -24,10 +25,8 @@ OUTPUT = (
 )
 
 
-SYSTEM = (
-    "Du er en nøyaktig HMS-revisor. Du vurderer om utdrag fra en HMS-håndbok oppfyller ett lovkrav. "
-    + OUTPUT
-)
+SYSTEMS = {name: framework.role + " " + OUTPUT for name, framework in FRAMEWORKS.items()}
+SYSTEM = SYSTEMS["hms"]
 RULE_SYSTEM = (
     "Du er en nøyaktig revisor. Du vurderer om utdrag fra en håndbok oppfyller ett krav. "
     + OUTPUT
@@ -51,6 +50,14 @@ def not_applicable_reason(req, company):
         reasons.append("Gjelder bare virksomheter med særlig fare for liv eller helse (virksomheten har ikke det)."
                        if rule["special_danger"] else
                        "Gjelder bare virksomheter uten særlig fare for liv eller helse (virksomheten har det).")
+    for flag, condition in (
+        ("uses_cameras", "bruker kameraovervåking"),
+        ("public_body", "er offentlige organer"),
+        ("third_country", "overfører personopplysninger til land utenfor EØS"),
+    ):
+        if flag in rule and bool(company.get(flag, True)) != rule[flag]:
+            negation = "" if rule[flag] else "ikke "
+            reasons.append(f"Gjelder bare virksomheter som {negation}{condition}.")
     return " ".join(reasons)
 
 
@@ -81,7 +88,7 @@ def judge_requirement(req, shown, complete_json):
         "citation": req["citation"], "url": req["url"], "law_text": list(req["law_text"]),
         "shown": [pid for pid, _, _ in shown],
     }
-    system = RULE_SYSTEM if req["chunk_id"].startswith("rule:") else SYSTEM
+    system = RULE_SYSTEM if req["chunk_id"].startswith("rule:") else SYSTEMS[req.get("framework", "hms")]
     reply, error = ask_checked(complete_json, system, build_prompt(req, shown), _check)
     if reply is None:
         return {**finding, "status": "error", "passages": [], "reason": "", "error": error,

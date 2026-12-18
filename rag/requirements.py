@@ -6,7 +6,7 @@ error strings (an empty list means everything is fine).
 
 import json
 
-from rag.testsets import REQUIRED_KEYS
+from rag.testsets import FRAMEWORKS, REQUIRED_KEYS
 
 FIELDS = (
     "id", "chunk_id", "point", "citation", "law_text",
@@ -21,6 +21,15 @@ RULE_KEYS = ("min_employees",) + FLAGS + ("note",)
 def load_requirements(path):
     with open(path, encoding="utf-8") as f:
         return json.load(f)
+
+
+def framework_requirements(root, name):
+    return [dict(req, framework=name) for req in load_requirements(root / FRAMEWORKS[name].file)]
+
+
+def sheet_company(sheet):
+    return {"employees": sheet["employees"], "special_danger": sheet.get("special_danger", True),
+            **{flag: sheet[flag] for flag in FLAGS if flag in sheet}}
 
 
 def _rule_errors(rule):

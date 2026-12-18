@@ -7,6 +7,7 @@ at once instead of stopping at the first one.
 
 import json
 import re
+from dataclasses import dataclass
 
 LANGUAGES = ("nb", "nn", "en")
 KINDS = ("lookup", "plain", "multi", "not_covered")
@@ -57,7 +58,25 @@ PERSONVERN_KEYS = (
 
 # A framework is a requirement file and its key list. An answer sheet names its
 # framework in an optional "framework" field; a missing field means "hms".
-FRAMEWORK_KEYS = {"hms": REQUIRED_KEYS, "personvern": PERSONVERN_KEYS}
+@dataclass(frozen=True)
+class Framework:
+    name: str
+    file: str
+    keys: tuple
+    role: str
+    label: str
+
+
+FRAMEWORKS = {
+    "hms": Framework("hms", "requirements/hms.json", REQUIRED_KEYS,
+                     "Du er en nøyaktig HMS-revisor. Du vurderer om utdrag fra en HMS-håndbok oppfyller ett lovkrav.",
+                     "HMS"),
+    "personvern": Framework("personvern", "requirements/personvern.json", PERSONVERN_KEYS,
+                            "Du er en nøyaktig personvernrevisor. Du vurderer om utdrag fra en personalhåndbok "
+                            "oppfyller ett lovkrav.", "Personvern"),
+}
+FRAMEWORK_KEYS = {name: framework.keys for name, framework in FRAMEWORKS.items()}
+EXAMPLES = "ABCEF"  # D has a separate answer sheet for uploaded rules.
 
 
 def sheet_framework(sheet):

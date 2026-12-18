@@ -13,8 +13,8 @@ sys.path.insert(0, str(ROOT))
 from rag.embed import EmbeddingIndex, SbertEncoder
 from rag.gapcheck import handbook_searcher
 from rag.llm import OllamaChat
-from rag.requirements import load_requirements
-from rag.testsets import load_answer_sheet
+from rag.requirements import framework_requirements
+from rag.testsets import EXAMPLES, FRAMEWORKS, load_answer_sheet
 from rag.web import App, Handler, HOST, PORT, LocalServer
 
 
@@ -22,10 +22,10 @@ def load_app(model):
     os.environ["HF_HUB_OFFLINE"] = "1"
     with (DATA / "chunks.jsonl").open(encoding="utf-8") as stream:
         chunks = {c["id"]: c for c in map(json.loads, stream)}
-    requirements = load_requirements(ROOT / "requirements/hms.json")
+    requirements = [req for name in FRAMEWORKS for req in framework_requirements(ROOT, name)]
     folder = ROOT / "testsets/handbooks"
     examples = {hid: ((folder / f"{hid}.md").read_text(encoding="utf-8"),
-                      load_answer_sheet(folder / f"{hid}.answers.json")) for hid in "ABC"}
+                      load_answer_sheet(folder / f"{hid}.answers.json")) for hid in EXAMPLES}
     encoder = SbertEncoder("bge-m3")
     searcher = EmbeddingIndex.load(DATA / "emb_bge_m3", encoder)
     chat = OllamaChat(model, url="http://127.0.0.1:11434")

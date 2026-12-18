@@ -65,6 +65,22 @@ class RouteTests(unittest.TestCase):
         self.assertNotIn("text", result["report"]["findings"][0]["passages"][0])
         self.assertEqual(result["report"]["company"], {"employees": 12, "special_danger": False})
 
+    def test_scores_require_only_the_examples_framework(self):
+        cid = "LOV-2018-06-15-38/gdpr/a15"
+        self.app.reqs.append(dict(REQ, framework="personvern", id="pv-01", chunk_id=cid))
+        sheet = dict(SHEET, framework="personvern", uses_cameras=False,
+                     requirements=[dict(SHEET["requirements"][0], chunk_id=cid)])
+        self.app.examples["E"] = ("# E-1 Rutiner\nTekst.", sheet)
+        for book, sources, scored in [
+            ("E", ["personvern"], True), ("E", ["hms"], False), ("B", ["personvern"], False),
+            ("E", ["hms", "personvern"], False), ("B", ["personvern", "hms"], False),
+        ]:
+            result = self.finish(self.start({"example": book, "sources": sources}))
+            self.assertEqual(result["status"], "done")
+            self.assertEqual(result["scores"] is not None, scored)
+            self.assertEqual(len(result["findings"]), len(sources))
+            self.assertEqual(result["findings"][0]["expected"] is not None, scored)
+
     def test_upload(self):
         self.app.complete_json = lambda *args: {"status": "partial", "passages": ["P1", "X"]}
         result = self.finish(self.start(upload(b"<b>abc</b>")))
