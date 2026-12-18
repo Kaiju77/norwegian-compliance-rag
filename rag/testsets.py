@@ -73,7 +73,10 @@ FRAMEWORKS = {
                      "HMS"),
     "personvern": Framework("personvern", "requirements/personvern.json", PERSONVERN_KEYS,
                             "Du er en nøyaktig personvernrevisor. Du vurderer om utdrag fra en personalhåndbok "
-                            "oppfyller ett lovkrav.", "Personvern"),
+                            "oppfyller ett lovkrav. Gå gjennom hver del av «Hva håndboka må vise» for seg: covered bare når "
+                            "hver del står i utdragene. En frist eller lagringstid som er lengre enn loven tillater, "
+                            "eller innsamling, tilgang eller overvåking som går lenger enn loven tillater, oppfyller "
+                            "ikke kravet. Det som er planlagt eller under arbeid, teller ikke.", "Personvern"),
 }
 FRAMEWORK_KEYS = {name: framework.keys for name, framework in FRAMEWORKS.items()}
 EXAMPLES = "ABCEF"  # D has a separate answer sheet for uploaded rules.

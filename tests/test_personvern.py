@@ -29,8 +29,7 @@ class FrameworkTests(unittest.TestCase):
         complete = Mock(return_value={"status": "missing"})
         for req, role in [
             (REQ, "Du er en nøyaktig HMS-revisor. Du vurderer om utdrag fra en HMS-håndbok oppfyller ett lovkrav."),
-            (dict(PV, framework="personvern"), "Du er en nøyaktig personvernrevisor. Du vurderer om utdrag "
-             "fra en personalhåndbok oppfyller ett lovkrav."),
+            (dict(PV, framework="personvern"), testsets.FRAMEWORKS["personvern"].role),
             (dict(PV, chunk_id="rule:x/1", framework="personvern"),
              "Du er en nøyaktig revisor. Du vurderer om utdrag fra en håndbok oppfyller ett krav."),
         ]:
