@@ -33,9 +33,8 @@ test("Fasit vises bare for eksempelets eget regelverk", async ({ page }) => {
   const preview = page.locator("#exampleScores");
   const scores = page.locator("#scores");
   await books.selectOption("E");
-  await expect(preview).toBeHidden();
-  await hms.uncheck();
-  await privacy.check();
+  await expect(privacy).toBeChecked();
+  await expect(hms).not.toBeChecked();
   await expect(preview).toBeVisible();
   await expect(preview).toContainText("Dekket 16");
   await page.locator("#run").click();
@@ -44,8 +43,9 @@ test("Fasit vises bare for eksempelets eget regelverk", async ({ page }) => {
   await hms.check();
   await expect(preview).toBeHidden();
   await expect(scores).toBeHidden();
-  await privacy.uncheck();
   await books.selectOption("A");
+  await expect(hms).toBeChecked();
+  await expect(privacy).not.toBeChecked();
   await expect(preview).toBeVisible();
   await expect(preview).toContainText("Fasit for HMS");
   await page.locator("#run").click();

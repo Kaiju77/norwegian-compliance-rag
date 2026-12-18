@@ -97,6 +97,11 @@ byId("source").onchange = () => {
     render(e);
     return;
   }
+  if (e) {
+    for (const input of byId("sources").querySelectorAll("input[type=checkbox]")) {
+      input.checked = input.value === e.framework;
+    }
+  }
   updateScores();
   byId("name").value = e ? e.name : "";
   byId("employees").value = e ? e.employees : "";
