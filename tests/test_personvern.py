@@ -28,7 +28,7 @@ class FrameworkTests(unittest.TestCase):
     def test_roles_preserve_output_and_citations(self):
         complete = Mock(return_value={"status": "missing"})
         for req, role in [
-            (REQ, "Du er en nøyaktig HMS-revisor. Du vurderer om utdrag fra en HMS-håndbok oppfyller ett lovkrav."),
+            (REQ, testsets.FRAMEWORKS["hms"].role),
             (dict(PV, framework="personvern"), testsets.FRAMEWORKS["personvern"].role),
             (dict(PV, chunk_id="rule:x/1", framework="personvern"),
              "Du er en nøyaktig revisor. Du vurderer om utdrag fra en håndbok oppfyller ett krav."),

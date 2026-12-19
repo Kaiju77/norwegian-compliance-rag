@@ -239,3 +239,16 @@ Utsira kommune's published personalhåndbok (2020, 65 pages, about 19,400 words,
 | Personvern | 1 / 0 / 27 | 0.929 | 0.963 (26 of 27) | 1.000 | 1.000 / 1.000 | 218 s |
 
 HMS misses: 7 sheet gaps called covered (hms-01, 02, 06, 12, 20, 23, 25). Three are close calls in the sheet (06/12: risk assessment is described in depth, but only for reorganisations; 23: whistleblowing has who and protection but no handling steps). Clear errors: hms-25 reads a line in the training plan as HMS courses held for leaders; hms-02 takes general training as HMS training. Strict the other way: hms-24 and hms-28 called partial for not saying the occupational health service is approved or the safety delegate elected. Citations are wide (precision 0.23): a long handbook gives many loosely related passages. Personvern: the handbook says almost nothing on privacy and the tool says so; one false «covered» (pv-03 takes «the rules build on the Hovedavtale and aml.» as a legal basis for processing).
+
+## 2026-12-19 - HMS role sentence: partial for one-case cover (after item 12), qwen3.5:9b
+
+One sentence added to the HMS role (the shared output text unchanged): «Hvis utdragene dekker kravet bare for én situasjon (for eksempel omorganisering), bare viser til et annet dokument, eller bare sier at noe er planlagt, er svaret partial, ikke covered.» Tuned on A and B only. A first, stricter wording («... oppfyller ikke kravet») pushed partials to missing (A 0.793, B 0.519) and was dropped.
+
+| handbook | accuracy before → after | gap recall before → after | gap precision before → after |
+|---|---|---|---|
+| A (dev) | 1.000 → 0.966 | 1.000 → 0.857 (6/7) | 1.000 → 1.000 |
+| B (dev) | 0.852 → 0.852 | 1.000 → 1.000 | 0.920 → 0.885 |
+| C (held out) | 0.793 → 0.897 | 0.778 → 0.889 (8/9) | 0.700 → 0.889 |
+| Utsira (real, 2nd run) | 0.517 → 0.586 | 0.720 → 0.800 (20/25) | 0.900 → 0.952 |
+
+A's lost gap is hms-07 (documentation; no written action plan), a borderline call. Utsira still called covered: hms-01, 02, 20, 23, 25 (hms-25: training-plan line read as courses held). hms-06 and hms-12 (risk assessment only for reorganisations) are now partial, as the sheet says. Citations still wide (precision 0.22). C and Utsira had been run before, so they are no longer untouched checks.

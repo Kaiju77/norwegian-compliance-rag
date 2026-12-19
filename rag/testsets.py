@@ -69,7 +69,9 @@ class Framework:
 
 FRAMEWORKS = {
     "hms": Framework("hms", "requirements/hms.json", REQUIRED_KEYS,
-                     "Du er en nøyaktig HMS-revisor. Du vurderer om utdrag fra en HMS-håndbok oppfyller ett lovkrav.",
+                     "Du er en nøyaktig HMS-revisor. Du vurderer om utdrag fra en HMS-håndbok oppfyller ett lovkrav. "
+                     "Hvis utdragene dekker kravet bare for én situasjon (for eksempel omorganisering), bare viser "
+                     "til et annet dokument, eller bare sier at noe er planlagt, er svaret partial, ikke covered.",
                      "HMS"),
     "personvern": Framework("personvern", "requirements/personvern.json", PERSONVERN_KEYS,
                             "Du er en nøyaktig personvernrevisor. Du vurderer om utdrag fra en personalhåndbok "
