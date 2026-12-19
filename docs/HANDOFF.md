@@ -23,6 +23,8 @@
 
 ## Next
 
+- 2026-12-19: Kai will ask a friend (IT services) to try a real handbook. It runs on Kai's PC with `python scripts/serve.py`; the handbook stays local and never goes into the repo, `testsets/` or the demo. Ask for: the handbook (.docx/.pdf), company facts (employees, særlig fare, cameras, transfers outside the EEA), and if possible a few gaps the friend already knows about, to compare against. When it comes back: note the findings in TESTING-NOTES (no company names), and fix only what generalises, tuned on dev handbooks.
+
 - 2026-12-12: all rechecks and the core-law line were run live and pass (TESTING-NOTES). The two older item 5 lines stay unticked; their findings are answered by the rechecks or listed as weaknesses.
 - Known weaknesses: nynorsk answers mix in Bokmål forms; moved exceptions are now struck by the ledd check (item 9), but it misses some (three broken replies on test); q059 (a question about one company) still answered; gap hms-09/hms-21 judgments on B.
 - 2026-12-13: published. Public repo https://github.com/Kaiju77/norwegian-compliance-rag (MIT; the author email is on every commit), demo https://kaiju77.github.io/norwegian-compliance-rag/ via `.github/workflows/pages.yml` (deploys `site/` on push to master). Live page checked: scores and 100 questions show.
