@@ -457,6 +457,7 @@ Raised by Kai after a friend at an IT services company asked about ISO complianc
 
 ## Later ideas (not scheduled)
 
+- Sharper gap-check reasons: name the concrete conflict («30 dager er lengre enn én uke»), not «mangler klausulen». Kai, 2026-12-19: vague reasons frustrate in compliance work; wait, easy to add later. Tune on dev handbooks only.
 - Show the version of the law in force on a given date.
 - Finanstilsynet circulars, Arbeidstilsynet guidance and other sources beyond Lovdata.
 - A company's own documents, with each user seeing only what they have access to.
