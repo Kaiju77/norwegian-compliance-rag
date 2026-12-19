@@ -68,7 +68,19 @@ details[open] summary:after {content:"−"}
 blockquote {border-left:3px solid #68b2a9;margin:12px 0;padding-left:14px}
 a {color:var(--teal)}
 .text {white-space:pre-wrap;color:inherit}
+#sources {margin-top:24px}
+#sources input {display:inline;width:auto;margin:0 6px 0 0;accent-color:var(--teal)}
+#ruleFiles input {position:static;opacity:1;height:auto;padding:8px}
+#approved .bar,.duty {border-top:1px solid var(--line);padding:16px 0}
+#rules .text,#approved,#choices,#clauses summary {overflow-wrap:anywhere}
+#rules textarea {resize:vertical}
+#rules summary {font-weight:600}
+#review {margin-top:32px}
+#review .detail {padding:16px 20px}
+#review .warning {margin:8px 0}
 @media(max-width:780px) {
+  nav {gap:4px;justify-content:space-between}
+  nav button {font-size:14px;padding-inline:0}
   header .bar {padding-top:16px;gap:0}
   nav {order:3;width:100%}
   .columns {grid-template-columns:1fr;gap:24px}

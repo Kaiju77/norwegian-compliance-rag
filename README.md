@@ -1,12 +1,12 @@
-# Norwegian workplace safety handbook checker
+# Norwegian handbook compliance checker
 
 [Explore the static demo](https://kaiju77.github.io/norwegian-compliance-rag/) · [Source code](https://github.com/Kaiju77/norwegian-compliance-rag) · [Full evaluation](docs/RESULTS.md)
 
-A safety officer can ask a chatbot about a rule they already know. A harder question is **which rules did our handbook overlook?** This project checks a handbook against 29 selected requirements from Norway’s Working Environment Act (*arbeidsmiljøloven*) and Internal Control Regulations (*internkontrollforskriften*). HMS is the Norwegian abbreviation for health, environment and safety.
+A safety officer can ask a chatbot about a rule they already know. A harder question is **which rules did our handbook overlook?** This project checks a handbook against 29 selected requirements from Norway’s Working Environment Act (*arbeidsmiljøloven*) and Internal Control Regulations (*internkontrollforskriften*). HMS is the Norwegian abbreviation for health, environment and safety. A second framework, *personvern* (employee privacy), checks personnel handbooks against 28 requirements from the Personal Data Act with the GDPR, the Working Environment Act chapter 9 on control measures, and the regulations on camera surveillance and on employer access to e-mail.
 
-On a held-out fictional handbook, the checker found **7 of 9 known gaps**. It marked the other two as covered. Open a finding to compare the legal text, the handbook passages and the model’s reasoning. Disagreements with the answer sheet are marked *Fasit*. The tool supports manual review and cannot certify compliance or give legal advice.
+On a held-out fictional HMS handbook, the checker found **7 of 9 known gaps**. It marked the other two as covered. On a held-out fictional personnel handbook it found **all 20 known privacy gaps**. Open a finding to compare the legal text, the handbook passages and the model’s reasoning. Disagreements with the answer sheet are marked *Fasit*. The tool supports manual review and cannot certify compliance or give legal advice.
 
-The demo contains three fictional companies and prepared questions in Bokmål, Nynorsk and English. The local version also accepts your own handbook and new questions.
+The demo contains five fictional companies (three HMS, two privacy) and 130 prepared questions in Bokmål, Nynorsk and English. The local version also accepts your own handbook and new questions.
 
 ## How it works
 
@@ -22,7 +22,7 @@ Lovdata archives → citable law chunks
 
 **Chunk.** The parser follows document structure and keeps the title, provision, text, stable identifier and Lovdata link together. Long provisions can span numbered parts. The parts retain the parent provision’s identity for scoring.
 
-**Search.** The two tasks use different indexes. For questions, bge-m3 retrieves law text. For English and Nynorsk, the system also searches a Bokmål rewrite and combines the rankings. It reserves up to three of eight places for the two core HMS sources. For handbooks, a hybrid of BM25 keyword search and bge-m3 retrieves passages for each predefined requirement.
+**Search.** The two tasks use different indexes. For questions, bge-m3 retrieves law text. For English and Nynorsk, the system also searches a Bokmål rewrite and combines the rankings. It reserves up to three of eight places for the core sources of both frameworks. For handbooks, a hybrid of BM25 keyword search and bge-m3 retrieves passages for each predefined requirement.
 
 **Review or answer.** Company facts determine which requirements apply. The local model (`qwen3.5:9b` through Ollama) judges each applicable requirement as covered, partial or missing. It sees up to eight handbook passages. For questions it sees up to eight law chunks. The code discards citations outside the supplied evidence and treats an answer without valid sources as unsupported.
 
@@ -30,7 +30,7 @@ Lovdata archives → citable law chunks
 
 ## Evaluation
 
-The hand-written set contains 100 questions with reference answers and relevant law IDs. It includes direct lookups, everyday wording, questions spanning provisions and 15 questions outside the collection. Development used 70 questions. The remaining 30 were held out and never used for tuning. Each invented handbook has a separate answer sheet recording expected statuses and supporting passage IDs. A and B were used for development and C was held out for the gap check.
+The hand-written HMS set contains 100 questions with reference answers and relevant law IDs. It includes direct lookups, everyday wording, questions spanning provisions and 15 questions outside the collection. Development used 70 questions. The remaining 30 were held out and never used for tuning. Each invented handbook has a separate answer sheet recording expected statuses and supporting passage IDs. A and B were used for development and C was held out for the gap check.
 
 ### Retrieval
 
@@ -56,9 +56,25 @@ A gap means partial or missing coverage. Recall measures how many known gaps wer
 | B · café and catering | 27 | 0.852 | 23/23 | 1.000 | 0.920 |
 | C · aquaculture (held out) | 29 | 0.793 | 7/9 | 0.778 | 0.700 |
 
+### Employee privacy (personvern)
+
+The privacy set was written the same way: 28 requirements with verbatim law text, two invented personnel handbooks with answer sheets, and 30 questions (20 dev, 10 held out). E (an IT consultancy with cameras and a US cloud HR system) was used for tuning. F (a small accounting office, in Nynorsk) and the test questions were run once. Only the gap check's role sentence was tuned on E; the answer prompt is the HMS one.
+
+| Handbook | Applicable | Accuracy | Gaps found | Gap recall | Gap precision |
+|---|---:|---:|---:|---:|---:|
+| E · IT consultancy (dev) | 27 | 0.815 | 8/11 | 0.727 | 1.000 |
+| F · accounting office (held out) | 24 | 0.708 | 20/20 | 1.000 | 0.952 |
+
+| Questions | n | Citation hit | Citation precision | `not_covered` precision | Language match |
+|---|---:|---:|---:|---:|---:|
+| Dev | 20 | 0.765 | 0.667 | 0.750 | 1.000 |
+| Test (held out) | 10 | 1.000 | 0.833 | 1.000 | 1.000 |
+
+Before tuning, the checker found only 5 of E's 11 gaps: it called a requirement covered when one part was met, and accepted a 30-day camera retention against the one-week limit. The tuned role sentence asks it to check each part and to treat a longer limit or wider monitoring than the law allows as a gap. The test set is small; one answer moves a score by 0.1.
+
 ### Cited answers
 
-Scores are from the [13 December 2026 runs](docs/RESULTS.md), after the change that keeps citations to the core laws. When an answer cites arbeidsmiljøloven or internkontrollforskriften, any other law it cites is shown under "Se også" and is not counted. Every reference in the test sets is a core law, so part of the precision gain comes from the test set itself. The test split was run once and was not tuned on. The demo was re-exported on 14 December with the subsection check described under "Where it fails". The model does not give the same answer twice, so its answers score slightly differently: citation hit 0.950 / precision 0.812 on dev and 0.920 / 0.758 on test, with the same `not_covered` scores.
+Scores are from the [13 December 2026 runs](docs/RESULTS.md), after the change that keeps citations to the core laws. When an answer cites arbeidsmiljøloven or internkontrollforskriften, any other law it cites is shown under "Se også" and is not counted. Every reference in the test sets is a core law, so part of the precision gain comes from the test set itself. The test split was run once and was not tuned on. The demo was last re-exported on 19 December, with the subsection check described under "Where it fails" and the privacy set. The model does not give the same answer twice, so its answers score slightly differently: citation hit 0.933 / precision 0.810 on dev and 0.920 / 0.758 on test.
 
 | Run | Questions | Citation hit | Citation precision | `not_covered` precision | Language match |
 |---|---:|---:|---:|---:|---:|
@@ -78,6 +94,7 @@ A **citation hit** means at least one cited provision matches the reference on a
 ## Where it fails
 
 - **False reassurance.** Two partially covered requirements in C were marked covered. Three synthetic handbooks provide little evidence about performance on real companies.
+- **Privacy false reassurance.** On E three gaps are still called covered: a health form asking job seekers for three years of sick leave, an impact assessment done once for cameras but not required for other systems, and control measures never re-evaluated. F's gaps were all found, but five partly covered requirements were called missing.
 - **Extra citations.** About one citation in four still falls outside the reference set, mostly another section of the same law. English answers cite the most extras (0.571 on test).
 - **Misplaced exceptions.** In q081 the model carried an exception into another subsection, claiming that three-to-six-month notice periods could be shortened by agreement. A prompt rule did not fix it. A second pass now checks each cited answer against the law text for this one error and may only strike words. Code refuses any rewrite that adds or changes text. It fixed q081 and raised the share of test answers judged as agreeing from 76 % to 80 %. Some rewrites are refused or fail, so the check does not catch every case. A citation hit cannot establish that the interpretation is correct.
 - **Mixed language.** Language match compares the detected answer language with the question label. An answer classified as Nynorsk can still contain Bokmål forms.

@@ -192,3 +192,39 @@ Demo re-export with the ledd check (2026-12-14, fresh answers to all 100 questio
 | tariff-standin, final | test | 17 | 11 | 0.588 | 0.909 | 0 | 10/17 (1.00 of matched) | 15/17 |
 
 Tuning on dev: the first prompt returned empty lists for plain «skal» clauses addressed to top management, new staff or a job, and for any clause that also held a «bør» sentence or a MERKNAD. The final prompt names those cases, and code hides notes and pure recommendations from the model (quotes are still checked against the full clause). Unmatched extractions on dev are mostly duties split finer than the hand list. Test recall is much lower than dev: the tariff text has a different style; it was not inspected, per the test-split rule.
+
+## 2026-12-18 - Personvern for ansattdata (item 11), qwen3.5:9b
+
+Second framework: 28 requirements (`requirements/personvern.json`), handbook E (dev, Bokmål, 80 staff, cameras, US cloud HR) and F (held out, nynorsk, 25 staff, thin), 30 questions q101–q130 (20 dev / 10 test). Same engine, models and settings as HMS; only the gap check's role sentence differs. The HMS prompt is unchanged byte for byte, so the HMS scores above stand.
+
+Gap check against the answer sheets (applicable requirements only; gap = partial or missing):
+
+| handbook | n | accuracy | gap recall | gap precision | passage precision | passage recall | errors |
+|---|---|---|---|---|---|---|---|
+| E, first role sentence (dev) | 27 | 0.704 | 0.455 (5/11) | 1.000 | 0.846 | 0.957 | 0 |
+| E, tuned role sentence (dev) | 27 | 0.815 | 0.727 (8/11) | 1.000 | 0.840 | 0.913 | 0 |
+| F (held out, run once) | 24 | 0.708 | 1.000 (20/20) | 0.952 | 1.000 | 0.333 | 0 |
+
+Confusion (gold row, predicted column: covered / partial / missing):
+
+| | E first | E tuned | F |
+|---|---|---|---|
+| gold covered | 16 / 0 / 0 | 16 / 0 / 0 | 3 / 0 / 1 |
+| gold partial | 4 / 2 / 0 | 2 / 3 / 1 | 0 / 1 / 5 |
+| gold missing | 2 / 2 / 1 | 1 / 1 / 3 | 0 / 1 / 13 |
+
+Tuning on E only: the first role sentence let the model call a requirement covered when one part was met (data processor agreement with the payroll firm but not the HR system, breach log without the 72 hours, evaluation of control measures) and accept a 30-day camera retention against one week. The tuned sentence tells it to check each part of «Hva håndboka må vise», that a longer time limit or wider collection, access or monitoring than the law allows does not meet the requirement, and that plans do not count. A longer second wording (each part joined by «og», "all cases") scored the same and was dropped. Still called covered on E: pv-05 (job seekers fill in a health form with sick leave history, judged needed for the job), pv-18 (DPIA done for the cameras, no rule for other high-risk systems), pv-22 (no regular evaluation with the union representatives). On F every gap is flagged; the misses are severity (five partials called missing) and one covered requirement called missing. Passage recall on F is low because a thin handbook gives few passages and the model cites none when it calls a requirement missing.
+
+Answers to the GDPR questions (`evaluate_answers.py --questions testsets/questions-personvern.jsonl --judge`). The answer prompt was not changed for personvern.
+
+| run | n | answerable | citation hit | citation precision | not_covered precision | not_covered recall | language match | judge agrees / partial / contradicts |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| dev | 20 | 17 | 0.765 | 0.667 | 0.750 | 1.000 | 1.000 | 0.688 / 0.188 / 0.125 |
+| dev nb | 14 | 12 | 0.833 | 0.786 | 1.000 | 1.000 | 1.000 | |
+| dev nn | 4 | 3 | 0.333 | 0.250 | 0.500 | 1.000 | 1.000 | |
+| dev en | 2 | 2 | 1.000 | 0.667 | — | — | 1.000 | |
+| test (held out, run once) | 10 | 9 | 1.000 | 0.833 | 1.000 | 1.000 | 1.000 | 0.778 / 0.111 / 0.111 |
+
+Dev misses: q119 (nynorsk) cites three unrelated regulations, q120 (nynorsk) is refused as not covered. Run time about 50 s per question with the ledd check and the judge. The sets are small (10 test questions), so one answer moves a score by 0.1.
+
+Demo re-export (2026-12-19, fresh answers to all 130 questions): gap scores for A, B, C, E, F are the same as above. HMS answers: dev hit 0.933 / precision 0.810, test 0.920 / 0.758. GDPR answers: dev 0.765 / 0.667, test 1.000 / 0.769 (one more extra citation than the scored run).

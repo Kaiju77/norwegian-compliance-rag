@@ -199,9 +199,11 @@ function render(job) {
     byId("counts").append(item);
   }
   if (demo) {
-    byId("progress").textContent = (job.sector ? job.sector + " · " : "")
-      + job.employees + " ansatte · Særlig fare for liv eller helse: "
-      + (job.special_danger ? "ja" : "nei");
+    const yes = flag => flag ? "ja" : "nei";
+    byId("progress").textContent = (job.sector ? job.sector + " · " : "") + job.employees + " ansatte · "
+      + (job.framework === "personvern"
+        ? "Kameraovervåking: " + yes(job.uses_cameras) + " · Overføring utenfor EØS: " + yes(job.third_country)
+        : "Særlig fare for liv eller helse: " + yes(job.special_danger));
   } else {
     const prefix = {queued: "I kø", running: "Analyserer", done: "Ferdig", error: "Avbrutt"};
     byId("progress").textContent = prefix[job.status] + " · " + job.progress + " av " + job.total + " krav";
