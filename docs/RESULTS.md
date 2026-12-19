@@ -228,3 +228,14 @@ Answers to the GDPR questions (`evaluate_answers.py --questions testsets/questio
 Dev misses: q119 (nynorsk) cites three unrelated regulations, q120 (nynorsk) is refused as not covered. Run time about 50 s per question with the ledd check and the judge. The sets are small (10 test questions), so one answer moves a score by 0.1.
 
 Demo re-export (2026-12-19, fresh answers to all 130 questions): gap scores for A, B, C, E, F are the same as above. HMS answers: dev hit 0.933 / precision 0.810, test 0.920 / 0.758. GDPR answers: dev 0.765 / 0.667, test 1.000 / 0.769 (one more extra citation than the scored run).
+
+## 2026-12-19 - Real handbook trial (item 12), qwen3.5:9b, held out, run once
+
+Utsira kommune's published personalhåndbok (2020, 65 pages, about 19,400 words, PDF read as an upload: 227 passages P1…P227). Hand sheets by Claude, written before the run, kept in `data/real/` (not in git). 41 employees, public body; cameras and EEA transfers unknown, set true. Only text in the handbook counts: much of its HMS work lives in a separate HMS binder it points to.
+
+| Framework | Sheet (covered / partial / missing) | Accuracy | Gap recall | Gap precision | Passage precision / recall | Time |
+|---|---|---|---|---|---|---|
+| HMS | 4 / 20 / 5 | 0.517 | 0.720 (18 of 25) | 0.900 | 0.232 / 0.457 | 257 s |
+| Personvern | 1 / 0 / 27 | 0.929 | 0.963 (26 of 27) | 1.000 | 1.000 / 1.000 | 218 s |
+
+HMS misses: 7 sheet gaps called covered (hms-01, 02, 06, 12, 20, 23, 25). Three are close calls in the sheet (06/12: risk assessment is described in depth, but only for reorganisations; 23: whistleblowing has who and protection but no handling steps). Clear errors: hms-25 reads a line in the training plan as HMS courses held for leaders; hms-02 takes general training as HMS training. Strict the other way: hms-24 and hms-28 called partial for not saying the occupational health service is approved or the safety delegate elected. Citations are wide (precision 0.23): a long handbook gives many loosely related passages. Personvern: the handbook says almost nothing on privacy and the tool says so; one false «covered» (pv-03 takes «the rules build on the Hovedavtale and aml.» as a legal basis for processing).

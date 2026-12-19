@@ -455,6 +455,8 @@ Second legal framework beside HMS (VISION 2026-12-14): check a company's personn
 
 **Check:** step 1 has unittest tests (quote mapping, file reading); no page change, so no Playwright script. Step 3 is the measurement itself.
 
+**Built (Claude, 2026-12-19).** `--file/--sheet/--tag` in `scripts/gap_check.py`, `quote_passages` in `rag/handbooks.py`, 164 tests. Sheets: HMS 4 covered / 20 partial / 5 missing, Personvern 1 / 0 / 27; employees 41 from the handbook's own age table. Results in RESULTS.md: Personvern gap recall 0.963, precision 1.000; HMS gap recall 0.720, precision 0.900, accuracy 0.517, citations wide. Decisions: (1) only text in the handbook counts; a bare pointer to the HMS binder is missing, a pointer with some content partial. (2) The PDF has no headings the splitter knows, so it is cut into 800-character passages, as an upload would be. Left: HMS generosity on long handbooks (partial called covered); a fix would go in the HMS prompt, tuned on A and B, with C and Utsira as checks.
+
 ## Proposal: HR, GDPR and ISO frameworks (2026-12-13, not decided)
 
 ISO and the company's own rules are decided (VISION 2026-12-14) and designed as item 10. HR law, GDPR and drafting are still open.
