@@ -52,9 +52,11 @@ A gap means partial or missing coverage. Recall measures how many known gaps wer
 
 | Handbook | Applicable | Accuracy | Gaps found | Gap recall | Gap precision |
 |---|---:|---:|---:|---:|---:|
-| A · construction | 29 | 1.000 | 7/7 | 1.000 | 1.000 |
-| B · café and catering | 27 | 0.852 | 23/23 | 1.000 | 0.920 |
-| C · aquaculture (held out) | 29 | 0.793 | 7/9 | 0.778 | 0.700 |
+| A · construction | 29 | 0.966 | 6/7 | 0.857 | 1.000 |
+| B · café and catering | 27 | 0.852 | 23/23 | 1.000 | 0.885 |
+| C · aquaculture (held out) | 29 | 0.897 | 8/9 | 0.889 | 0.889 |
+
+On a real, much longer municipal handbook the gap check was too generous: it called things covered that were covered only for one situation, or only by a pointer to another document. One sentence was added to the HMS prompt (tuned on A and B): such cover is partial. C went from 0.793 to 0.897 accuracy (7/9 to 8/9 gaps). C had been run once before this change, so it is a second look rather than a fully untouched test.
 
 ### Employee privacy (personvern)
 
