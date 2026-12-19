@@ -43,3 +43,31 @@ class HandbookTests(unittest.TestCase):
         self.assertEqual(read_docx(data.getvalue()), "# HMS\n\nØvelse\n\n###### År")
         with self.assertRaises(ValueError):
             read_docx(b"bad")
+
+
+class QuotePassagesTest(unittest.TestCase):
+    def test_maps_quotes_across_line_breaks_and_case(self):
+        from rag.handbooks import quote_passages
+        passages = [("P1", "", "Arbeidstiden er\n37,5 timer per uke."), ("P2", "", "Ferie etter ferieloven."),
+                    ("P3", "Overtid", "Overtid avtales med leder.")]
+        self.assertEqual(quote_passages(passages, ["arbeidstiden er 37,5 timer"]), ["P1"])
+        self.assertEqual(quote_passages(passages, ["Ferieloven", "overtid avtales"]), ["P2", "P3"])
+        self.assertEqual(quote_passages(passages, ["finnes ikke", " "]), [])
+
+
+class GapCheckFileTest(unittest.TestCase):
+    def test_reads_text_and_resolves_quotes(self):
+        import importlib.util, tempfile
+        from pathlib import Path
+        spec = importlib.util.spec_from_file_location("gap_check", Path(__file__).parent.parent / "scripts" / "gap_check.py")
+        gc = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(gc)
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "h.txt"
+            path.write_text("Vi har verneombud.\\n\\nOvertid avtales med leder.", encoding="utf-8")
+            text = gc.read_handbook(path)
+        passages = split_any(text)
+        sheet = {"requirements": [{"quotes": ["har verneombud"], "passages": []}, {"passages": ["X"]}]}
+        gc.resolve_quotes(sheet, passages)
+        self.assertEqual(sheet["requirements"][0]["passages"], [passages[0][0]])
+        self.assertEqual(sheet["requirements"][1]["passages"], ["X"])

@@ -441,6 +441,20 @@ Second legal framework beside HMS (VISION 2026-12-14): check a company's personn
 
 **Core laws per framework (Kai, 2026-12-15, VISION):** `CORE_DOCS` in `rag/answer.py` becomes a set per framework. Personvern core: `LOV-2018-06-15-38` (with its `gdpr/` chunks), `FOR-2018-07-02-1107`, `FOR-2018-07-02-1108`, and the chunks `LOV-2005-06-17-62/§9-*` (chunk-level, since the rest of aml is HMS core anyway). The question tab favours the union of both sets in `prefer_core` and `core_first`; the HMS scores must stay the same (rerun dev to check). Part of step 2.
 
+### 12. Trial on a real handbook: Utsira kommune (designed 2026-12-19)
+
+**Goal:** see whether the gap check holds up on a real, long handbook rather than our short synthetic ones. Kai chose Utsira kommune's published personalhåndbok (AMU vedtak 30.11.2020, 65 pages, about 19,400 words; Kvitsøy's 2025 handbook is no longer online).
+
+**Rules:** the PDF and everything derived from it live in `data/real/` (git-ignored): never in the repo, `testsets/`, the demo or the README text. It is held out: run once, no tuning on it. Weaknesses it shows are fixed only if they generalise, and tuned on the dev handbooks (A, B, E).
+
+**Steps:**
+1. `scripts/gap_check.py --file PATH --sheet PATH`: read a .pdf/.docx/.md/.txt like the web page does (`split_any`, so a PDF without ids becomes P1, P2, … passages, exactly what a user gets on upload), use the company facts and framework from the sheet, score against it. A sheet entry may give `quotes` (short verbatim snippets) instead of passage ids; the script maps them to the passages that contain them before scoring. Tests on fixtures.
+2. Claude reads the handbook and writes two hand answer sheets before any run: `data/real/utsira.hms.json` (29) and `data/real/utsira.personvern.json` (28). Company: Utsira kommune, public body, special danger yes (health and care, technical services), cameras and transfers outside the EEA unknown, so set to true (the requirement is then judged rather than skipped). Employee count from public sources.
+3. Run both once with qwen3.5:9b. Compare: status agreement, gaps found, false alarms, whether cited passages hold the quotes, run time on a long document.
+4. Write the numbers into RESULTS.md (no quotes from the handbook beyond what is needed), findings into TESTING-NOTES, decide with Kai what (if anything) to fix.
+
+**Check:** step 1 has unittest tests (quote mapping, file reading); no page change, so no Playwright script. Step 3 is the measurement itself.
+
 ## Proposal: HR, GDPR and ISO frameworks (2026-12-13, not decided)
 
 ISO and the company's own rules are decided (VISION 2026-12-14) and designed as item 10. HR law, GDPR and drafting are still open.

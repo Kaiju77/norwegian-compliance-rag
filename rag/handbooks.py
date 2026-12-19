@@ -76,3 +76,14 @@ def split_any(markdown):
             suffix = _suffix(j) if len(parts) > 1 else ""
             out.append((pid + suffix, match[1].strip(), part))
     return out
+
+
+def _squash(text):
+    return " ".join(text.split()).lower()
+
+
+def quote_passages(passages, quotes):
+    """Ids of the passages whose text contains any of the quotes (whitespace and case ignored)."""
+    wanted = [_squash(q) for q in quotes if q.strip()]
+    return [pid for pid, heading, text in passages
+            if any(q in _squash(f"{heading} {text}") for q in wanted)]
