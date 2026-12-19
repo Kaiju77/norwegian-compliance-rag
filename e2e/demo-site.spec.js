@@ -5,7 +5,7 @@ test.use({ baseURL: process.env.DEMO_URL || "http://127.0.0.1:8766", headless: t
 
 test("Demoen viser personvern-eksemplene og GDPR-spørsmålene", async ({ page }) => {
   await page.route("**/api/**", route => route.abort());
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.locator("#mode")).toHaveText("Demo");
   await expect(page.locator("#banner")).toContainText("employee privacy");
   const books = page.locator("#source");
