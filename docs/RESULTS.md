@@ -252,3 +252,21 @@ One sentence added to the HMS role (the shared output text unchanged): «Hvis ut
 | Utsira (real, 2nd run) | 0.517 → 0.586 | 0.720 → 0.800 (20/25) | 0.900 → 0.952 |
 
 A's lost gap is hms-07 (documentation; no written action plan), a borderline call. Utsira still called covered: hms-01, 02, 20, 23, 25 (hms-25: training-plan line read as courses held). hms-06 and hms-12 (risk assessment only for reorganisations) are now partial, as the sheet says. Citations still wide (precision 0.22). C and Utsira had been run before, so they are no longer untouched checks.
+
+## 2026-12-20 - Bigger local models: gemma4:12b and ministral-3:14b against qwen3.5:9b
+
+Same prompts, settings (k=8, temperature 0, num_ctx 8192) and answer sheets; only `--model` changes. The prompts were tuned with qwen on A, B and E, which favours qwen there; C, F and Utsira are the fairer comparison.
+
+| handbook | qwen3.5:9b acc / recall / prec | gemma4:12b | ministral-3:14b |
+|---|---|---|---|
+| A (dev) | 0.966 / 0.857 / 1.000 | 0.862 / 1.000 / 0.700 | 0.897 / 0.857 / 0.857 |
+| B (dev) | 0.852 / 1.000 / 0.885 | 0.852 / 1.000 / 0.920 | 0.815 / 1.000 / 0.852 |
+| C (held out) | 0.897 / 0.889 / 0.889 | 0.724 / 0.667 / 0.545 | 0.690 / 1.000 / 0.529 |
+| E (dev, personvern) | 0.815 / 0.727 / 1.000 | 0.926 / 1.000 / 0.917 | 0.741 / 1.000 / 0.786 |
+| F (held out, personvern) | 0.708 / 1.000 / 0.952 | 0.750 / 1.000 / 0.952 | 0.625 / 1.000 / 0.870 |
+| Utsira HMS (real) | 0.586 / 0.800 / 0.952 | 0.586 / 0.880 / 0.880 | 0.586 / 0.960 / 0.857 |
+| Utsira personvern (real) | 0.929 / 0.963 / 1.000 | 0.929 / 1.000 / 1.000 | 0.714 / 1.000 / 0.964 |
+
+Neither bigger model is better overall. Both are more cautious (higher gap recall, lower precision) and both drop sharply on C. gemma is best on the personvern handbooks but 2–6× slower on HMS (A 890 s against 144 s; its C run took 10 h for an unknown reason, probably the PC being busy or asleep). ministral is fast but over-strict on personvern. qwen3.5:9b stays.
+
+Utsira HMS stays at 0.586 with all three, and six errors are shared by all three: hms-04, 10, 27 (sheet partial, all say missing), hms-19, 25 (sheet missing, all say partial) and hms-28 (sheet covered, all say partial). Passage recall on Utsira is only 0.43–0.49 for all three. So the limit on the long real handbook is not the model: either the handbook search misses the right passages, or those sheet calls are debatable. Next: look at what the search returns for those six.
