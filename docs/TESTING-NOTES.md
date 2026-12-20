@@ -55,3 +55,6 @@ How to test: follow the run instructions in `CLAUDE.md`. For each unchecked `- [
   - 2026-12-19 Claude: runs fine on a 65-page PDF (about 4 min per framework). Personvern holds up (26 of 27 gaps). HMS is too generous on a long handbook: partial things called covered (7 of 25 gaps missed, 3 of them close calls), and a training-plan line read as training held (hms-25). Citations too wide (precision 0.23). Possible fix, tuned on dev only: «covered only for one case (e.g. reorganisations) is partial; a plan or a pointer to another document is not the duty met».
 - [x] HMS role sentence fix: `python scripts/gap_check.py --handbook all` and the Utsira HMS run; scores as in RESULTS.md (2026-12-19 HMS role sentence).
   - 2026-12-19 Claude: A 0.966, B 0.852, C 0.897, Utsira 0.586; 164 tests pass.
+- [x] PDF read by sections (item 13): `python -m unittest tests.test_pdf`, then the Utsira runs with `--tag utsira-hms-clean` / `utsira-pv-clean`; numbers in RESULTS.md (2026-12-20).
+  - 2026-12-20 Claude: 170 tests pass; HMS 0.586 unchanged, personvern 0.964.
+- [ ] eye: upload the Utsira PDF on the local page (`python scripts/serve.py`): findings show section names (for example «1.11 Tiltak i tilknytning til Internkontroll / HMS»), no page headers or contents lines in the cited text.

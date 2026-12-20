@@ -459,6 +459,20 @@ Second legal framework beside HMS (VISION 2026-12-14): check a company's personn
 
 **HMS fix built (Claude, 2026-12-19).** One sentence added to the HMS role in `rag/testsets.py`: cover for only one situation, a bare pointer to another document, or a plan, is partial, not covered. Tuned on A/B (A 1.000 → 0.966, B 0.852 unchanged); C 0.793 → 0.897, Utsira 0.517 → 0.586, gap recall 0.72 → 0.80 (RESULTS.md). Decisions: (1) This ends the «HMS prompt byte for byte» rule from item 11; the test now checks the framework's role, not a fixed string. (2) A stricter «oppfyller ikke kravet» wording was dropped: it turned partials into missing. Demo re-exported and README table updated the same day; `demo-site.spec.js` passes. Left: hms-25 (training plan read as training held) and wide citations on long handbooks.
 
+### 13. Read PDF handbooks by their sections (designed 2026-12-20)
+
+**Why:** on Utsira all three local models score 0.586 on HMS, and 15 of the 35 passages the answer sheet names never reach the model (RESULTS.md 2026-12-20). The PDF text keeps the page header and footer on every page and the table of contents, and numbered section titles («7.1 Prøvetiden») are not seen as headings, so the handbook is cut into blind 800-character pieces that mix contents, page furniture and two sections.
+
+**Change (in `rag/pdf.py` only, so uploads and `gap_check.py --file` both get it):** keep the pages apart, then
+1. drop lines that repeat on at least 30 % of the pages (and at least 3): headers and footers; drop lines that are only a page number;
+2. drop table-of-contents lines (a run of 5+ dots ending in a page number);
+3. turn a numbered title line into a Markdown heading: «7.0 Tittel» level 1, «7.1 Tittel» level 2, «15.6.1 Tittel» level 3; the title starts with a capital letter, is under 80 characters, has no dot run and does not end in «.», «,» or «:».
+`split_any` then splits by those headings as it already does for Word files (outline ids 1, 1.1, …, long sections cut at 1,500 characters with the heading kept).
+
+**Check:** unittest tests on small made-up page lists (header removed, contents removed, headings found, sentences and «1)» lists not taken as headings). No page change, so no Playwright script. Measure: passages the Utsira sheet names that reach the model (now 20/35), and Utsira HMS and personvern scores with qwen3.5:9b. A–F are Markdown, so unchanged. Utsira has been looked at, so it is no longer a clean held-out check; say so with the numbers.
+
+**Built (Claude, 2026-12-20).** `clean_pages` in `rag/pdf.py`, tests in `tests/test_pdf.py`, 170 tests pass. Utsira: HMS accuracy unchanged at 0.586 (also with k=12), personvern 0.929 → 0.964 (RESULTS.md). Decisions: (1) Kept although HMS did not move: PDF reports now cite real section names («1.11 Tiltak i tilknytning til Internkontroll / HMS») instead of P40, and page clutter is gone. (2) A bare number counts as a title only with a dot («3. Tittel»); numbered contents lines ending in a page number are dropped even without dots. (3) k stays 8. Left: one sheet quote sits in a section with no body text (hms-13), so it maps to no passage; the HMS ceiling on Utsira is the covered/partial line, not the search or the model.
+
 ## Proposal: HR, GDPR and ISO frameworks (2026-12-13, not decided)
 
 ISO and the company's own rules are decided (VISION 2026-12-14) and designed as item 10. HR law, GDPR and drafting are still open.

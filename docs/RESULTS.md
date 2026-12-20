@@ -270,3 +270,17 @@ Same prompts, settings (k=8, temperature 0, num_ctx 8192) and answer sheets; onl
 Neither bigger model is better overall. Both are more cautious (higher gap recall, lower precision) and both drop sharply on C. gemma is best on the personvern handbooks but 2–6× slower on HMS (A 890 s against 144 s; its C run took 10 h for an unknown reason, probably the PC being busy or asleep). ministral is fast but over-strict on personvern. qwen3.5:9b stays.
 
 Utsira HMS stays at 0.586 with all three, and six errors are shared by all three: hms-04, 10, 27 (sheet partial, all say missing), hms-19, 25 (sheet missing, all say partial) and hms-28 (sheet covered, all say partial). Passage recall on Utsira is only 0.43–0.49 for all three. So the limit on the long real handbook is not the model: either the handbook search misses the right passages, or those sheet calls are debatable. Next: look at what the search returns for those six.
+
+## 2026-12-20 - PDF read by sections (item 13), qwen3.5:9b, Utsira only
+
+The PDF reader now drops page headers/footers, page numbers and contents lines, and turns numbered titles into headings, so a PDF is split by section (174 passages with real section names instead of 227 blind 800-character pieces). A–F are Markdown and unaffected.
+
+| run | accuracy | gap recall | gap precision | passages named by the sheet within the top 8 |
+|---|---|---|---|---|
+| Utsira HMS, old reading | 0.586 | 0.800 | 0.952 | 20 / 35 |
+| Utsira HMS, by sections | 0.586 | 0.800 | 0.909 | 18 / 32 |
+| Utsira HMS, by sections, k=12 | 0.586 | 0.800 | 0.909 | – |
+| Utsira personvern, old reading | 0.929 | 0.963 | 1.000 | |
+| Utsira personvern, by sections | 0.964 | 1.000 | 0.964 | |
+
+HMS is unchanged and 12 passages do not help. The passages the search misses are thin mentions («Skadestatistikker» in a list, a general aim sentence) that rank 9th to 58th however the text is cut. With three models, two readings and two k values all at 0.586, the remaining HMS errors are the covered/partial line on a long, vaguely worded handbook, judged against one hand-made sheet: hms-01, 02, 06, 07, 12 called covered (sheet partial), hms-16, 19, 22, 25 called partial (sheet missing), hms-24, 28 partial (sheet covered). Several are close calls. Gap finding (recall 0.80, precision 0.91–0.95) holds. Personvern: pv-03's false «covered» is gone, but pv-06 (police certificate, covered) is now missed. The by-section runs took 18–20 min against 4 min before, with only 20 % more prompt tokens, so the PC was probably busy; not measured further. Utsira has now been looked at many times and is no longer a clean check.
